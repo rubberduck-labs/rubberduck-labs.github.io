@@ -395,7 +395,10 @@
         var ROBOT_LONG = {
           w: 'Nettleseren sier selv at den styres av et automatiseringsverktøy (navigator.webdriver).',
           h: 'Nettleseren kaller seg HeadlessChrome, altså en Chrome uten skjerm.',
-          z: 'Vinduet har ingen størrelse, typisk for en nettleser uten skjerm.'
+          z: 'Vinduet har ingen størrelse, typisk for en nettleser uten skjerm.',
+          c: 'Nettleseren fjernstyres via DevTools-protokollen, som Playwright og Puppeteer gjør. Slår også til når noen har DevTools åpent.',
+          g: 'Grafikken tegnes i programvare (SwiftShader, llvmpipe) i stedet for på et grafikkort, typisk for en virtuell maskin i skyen.',
+          u: 'Tidssonen er UTC, som på servere. Folk i Norge har Europe/Oslo.'
         };
         function robotLong(s) { return ROBOT_LONG[ROBOT_CODE(s)] || 'Ukjent grunn. Besøket ble registrert før vi lagret hvorfor.'; }
         function deviceCell(tr, v) {
