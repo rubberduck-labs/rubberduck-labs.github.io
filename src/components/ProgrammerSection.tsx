@@ -3,6 +3,7 @@ import { useHoliday } from '../hooks/useHoliday';
 import { PRIDE_COLORS } from '../utils/pride';
 import { ChristmasLights } from './ChristmasLights';
 import { SantaHat } from './SantaHat';
+import { ChristmasSweater } from './ChristmasSweater';
 
 interface ProgrammerSectionProps {
   setIsTerminalOpen: (isOpen: boolean) => void;
@@ -258,10 +259,12 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
                 dark:bg-[radial-gradient(closest-side,rgb(253_224_71/.5),rgb(253_224_71/.2)_55%,transparent)]
                 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
             />
+            {/* Julegenser i julemodus, bak tegningen så strekene ligger oppå (bare når han sitter der) */}
+            {isChristmas && currentImage === '/programmer.svg' && <ChristmasSweater />}
             <img
               src={currentImage}
               alt=""
-              className="w-full h-auto transition-opacity duration-500"
+              className="relative w-full h-auto transition-opacity duration-500"
             />
             {/* Nisselue i julemodus, bare når han sitter der (om natta er stolen tom) */}
             {isChristmas && currentImage === '/programmer.svg' && <SantaHat />}
