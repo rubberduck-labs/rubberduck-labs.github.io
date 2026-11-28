@@ -120,8 +120,12 @@ export function MachineView() {
   }, [page]);
 
   return (
-    <div className="min-h-screen bg-black font-mono text-[13px] leading-relaxed uppercase sm:text-[14px]" style={{ color: YELLOW }}>
-      <main className="mx-auto max-w-[760px] px-5 pb-16 pt-10 sm:pt-14">
+    <div className="machine-screen min-h-screen bg-black font-mono text-[13px] leading-relaxed uppercase sm:text-[14px]" style={{ color: YELLOW }}>
+      {/* Skannelinjer over hele skjermen, og et svart teppe som trekkes ned når siden lastes */}
+      <div aria-hidden="true" className="machine-scanlines pointer-events-none fixed inset-0 z-[80]" />
+      <div aria-hidden="true" className="machine-reveal pointer-events-none fixed inset-0 z-[79] bg-black" />
+      {/* key: flimrer på nytt ved hvert sidebytte */}
+      <main key={pathname} className="machine-flicker mx-auto max-w-[760px] px-5 pb-16 pt-10 sm:pt-14">
         <h1>
           <RouterLink to="/machine" aria-label="Rubberduck, maskinvisning">
             <pre
@@ -184,6 +188,13 @@ export function MachineView() {
         {page.blocks.map((b, i) => (
           <BlockView key={i} b={b} />
         ))}
+
+        {/* Slutten av «filen», som i en terminal */}
+        <p className={`mt-14 flex items-center gap-2 ${DIM}`}>
+          <span aria-hidden="true" className="h-px flex-1 bg-[#fde047]/40" />
+          <span>End of file</span>
+          <span aria-hidden="true" className="h-px flex-1 bg-[#fde047]/40" />
+        </p>
 
       </main>
       <footer className="mx-auto flex max-w-[760px] flex-col-reverse gap-4 border-t border-[#fde047]/30 px-5 py-6 sm:flex-row sm:items-center sm:justify-between">

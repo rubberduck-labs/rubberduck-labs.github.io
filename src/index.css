@@ -484,3 +484,44 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .balloon-float { animation: none; }
 }
+
+/* Maskinvisningen (machine/MachineView.tsx) ser ut som en gammel skjerm, som hos basement.studio:
+   svak glød rundt teksten, skannelinjer over alt, gul markering med svart tekst, et svart teppe som trekkes ned
+   i hakk når siden lastes, og et lite flimmer når man bytter side. Ingen bevegelse for dem som har bedt om mindre. */
+.machine-screen {
+  text-shadow: 0 0 6px rgba(253, 224, 71, 0.35);
+}
+
+.machine-screen ::selection {
+  background: #fde047;
+  color: #000;
+  text-shadow: none;
+}
+
+.machine-scanlines {
+  background: repeating-linear-gradient(rgba(0, 0, 0, 0.25) 0 1px, transparent 1px 3px);
+}
+
+@keyframes machine-reveal {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+
+.machine-reveal {
+  animation: machine-reveal 1.4s steps(32) forwards;
+}
+
+@keyframes machine-flicker {
+  0% { opacity: 0; }
+  50% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+.machine-flicker {
+  animation: machine-flicker 0.18s steps(3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .machine-reveal { display: none; }
+  .machine-flicker { animation: none; }
+}
