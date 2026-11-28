@@ -50,6 +50,13 @@ const HOLIDAYS: Record<HolidayKey, Holiday> = {
     lines: ['Knask', 'eller knep!'],
     scale: 1.9
   },
+  // 17. mai: flagget vaier på lampa i scenen, så her er det bare boblen.
+  syttendemai: {
+    name: 'SyttendeMai',
+    animation: null,
+    colors: [],
+    lines: ['Hurra for', '17. mai!']
+  },
   piday: {
     name: 'Pi Day',
     animation: piDayAnimation,

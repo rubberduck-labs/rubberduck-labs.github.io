@@ -7,6 +7,7 @@ import { ChristmasSweater } from './ChristmasSweater';
 import { DraculaCollar, DraculaCloak } from './DraculaCostume';
 import { BunnyEars } from './BunnyEars';
 import { EasterEgg } from './EasterEgg';
+import { NorwegianFlag } from './NorwegianFlag';
 
 interface ProgrammerSectionProps {
   setIsTerminalOpen: (isOpen: boolean) => void;
@@ -34,6 +35,7 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
   const isChristmas = holiday === 'christmas';
   const isHalloween = holiday === 'halloween';
   const isEaster = holiday === 'easter';
+  const isSyttendeMai = holiday === 'syttendemai';
   const [showThoughtBubble, setShowThoughtBubble] = useState(false);
   const [currentThoughtIndex, setCurrentThoughtIndex] = useState(0);
   const [isThoughtVisible, setIsThoughtVisible] = useState(true);
@@ -229,6 +231,9 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
 
           {/* Lamp container */}
           <div className="absolute right-[140px] bottom-[40px] flex flex-col items-center z-20">
+            {/* 17. mai: lampehodet og lyset forsvinner, og lampefoten blir en flaggstang (se Stand under) */}
+            {!isSyttendeMai && (
+            <>
             {/* Lamp head */}
             <div className="w-[80px] h-[60px] bg-black dark:bg-black rounded-[50%_50%_20%_20%] rotate-[25deg] border border-black z-90"></div>
             {/* Light cone */}
@@ -251,9 +256,12 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
               border-b-[16px] border-b-transparent
               transition-colors duration-[2000ms] animate-light-cone z-10"></div>
             )}
+            </>
+            )}
             {/* Stand, med lysslynge i julemodus */}
             <div className="relative z-20 w-[4px] h-[254px] bg-black dark:bg-black">
               {isChristmas && <ChristmasLights />}
+              {isSyttendeMai && <NorwegianFlag />}
             </div>
             {/* Base */}
             <div className="w-[90px] h-[4px] bg-black dark:bg-black rounded-[10px]"></div>

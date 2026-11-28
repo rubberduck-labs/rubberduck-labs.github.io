@@ -456,3 +456,17 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .dark .xmas-bulb { animation: none; }
 }
+
+/* 17. mai: flagget på lampa vaier svakt i vinden (NorwegianFlag.tsx) */
+.flag-wave {
+  animation: flag-wave 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes flag-wave {
+  from { transform: skewY(-3deg) scaleX(1); }
+  to { transform: skewY(3deg) scaleX(0.94); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flag-wave { animation: none; }
+}

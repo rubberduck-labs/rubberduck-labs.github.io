@@ -7,6 +7,7 @@ const MODES = [
   { name: 'newyear', description: 'Show New Year banner' },
   { name: 'halloween', description: 'Show Halloween banner' },
   { name: 'piday', description: 'Show Pi Day banner' },
+  { name: 'syttendemai', description: 'Show 17. mai flag' },
   { name: 'reset', description: 'Reset to automatic mode' },
 ];
 const VALID = MODES.map((m) => m.name);
@@ -47,7 +48,7 @@ function handleClick(e: Event) {
 
 export const holidayCommand: Command = {
   name: 'holiday',
-  description: 'Set holiday mode (christmas, pride, easter, newyear, halloween, piday, or reset)',
+  description: 'Set holiday mode (christmas, pride, easter, newyear, halloween, piday, syttendemai, or reset)',
   execute: async (args, { setLines }) => {
     currentSetLines = setLines;
     document.removeEventListener('click', handleClick);
