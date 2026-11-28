@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { Snow } from './components/Snow';
 import { Fireworks } from './components/Fireworks';
 import { PiBackground } from './components/PiBackground';
+import { EasterEggRow } from './components/EasterEggRow';
 import { SnowPile } from './components/SnowPile';
 import { useHoliday } from './hooks/useHoliday';
 import { HomePage } from './pages/HomePage';
@@ -109,6 +110,7 @@ function App() {
           </Routes>
         </main>
         {holiday === 'christmas' && <SnowPile />}
+        {holiday === 'easter' && <EasterEggRow />}
         <Footer />
         {holiday === 'christmas' && (
           <>

@@ -5,6 +5,8 @@ import { ChristmasLights } from './ChristmasLights';
 import { SantaHat } from './SantaHat';
 import { ChristmasSweater } from './ChristmasSweater';
 import { DraculaCollar, DraculaCloak } from './DraculaCostume';
+import { BunnyEars } from './BunnyEars';
+import { EasterEgg } from './EasterEgg';
 
 interface ProgrammerSectionProps {
   setIsTerminalOpen: (isOpen: boolean) => void;
@@ -31,6 +33,7 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
   const isPride = holiday === 'pride';
   const isChristmas = holiday === 'christmas';
   const isHalloween = holiday === 'halloween';
+  const isEaster = holiday === 'easter';
   const [showThoughtBubble, setShowThoughtBubble] = useState(false);
   const [currentThoughtIndex, setCurrentThoughtIndex] = useState(0);
   const [isThoughtVisible, setIsThoughtVisible] = useState(true);
@@ -215,6 +218,15 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
             </div>
           )}
 
+          {/* Påskeegg på gulvet rundt stolen og lampefoten, som en liten eggjakt */}
+          {isEaster && (
+            <>
+              <EasterEgg variant="pink" className="absolute bottom-[34px] left-[368px] z-30 w-[34px] rotate-[10deg]" />
+              <EasterEgg variant="blue" className="absolute bottom-[30px] left-[400px] z-30 w-[26px] rotate-[-14deg]" />
+              <EasterEgg variant="yellow" className="absolute bottom-[2px] left-[74px] z-30 w-[30px] rotate-[-8deg]" />
+            </>
+          )}
+
           {/* Lamp container */}
           <div className="absolute right-[140px] bottom-[40px] flex flex-col items-center z-20">
             {/* Lamp head */}
@@ -274,6 +286,8 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
             {isChristmas && currentImage === '/programmer.svg' && <SantaHat />}
             {/* Draculakappe over skulderen og medaljong, oppå tegningen */}
             {isHalloween && currentImage === '/programmer.svg' && <DraculaCloak />}
+            {/* Kaninører i påskemodus */}
+            {isEaster && currentImage === '/programmer.svg' && <BunnyEars />}
           </button>
         </div>
       </div>
