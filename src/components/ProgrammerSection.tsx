@@ -3,6 +3,7 @@ import { useHoliday } from '../hooks/useHoliday';
 import { PRIDE_COLORS } from '../utils/pride';
 import { ChristmasLights } from './ChristmasLights';
 import { LaptopGlow } from './LaptopGlow';
+import { SuitJacket, SuitTie } from './SyttendeMaiSuit';
 import { SantaHat } from './SantaHat';
 import { ChristmasSweater } from './ChristmasSweater';
 import { DraculaCollar, DraculaCloak } from './DraculaCostume';
@@ -287,6 +288,8 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
             />
             {/* 17. mai: lyset kommer fra laptopen når lampen er en flaggstang */}
             {isSyttendeMai && currentImage === '/programmer.svg' && <LaptopGlow />}
+            {/* 17. mai: blazer bak tegningen (slips og sløyfe oppå, under) */}
+            {isSyttendeMai && currentImage === '/programmer.svg' && <SuitJacket />}
             {/* Julegenser i julemodus, bak tegningen så strekene ligger oppå (bare når han sitter der) */}
             {isChristmas && currentImage === '/programmer.svg' && <ChristmasSweater />}
             {/* Draculakrage i halloweenmodus, bak tegningen og bare utenfor ham */}
@@ -296,6 +299,7 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
               alt=""
               className="relative w-full h-auto transition-opacity duration-500"
             />
+            {isSyttendeMai && currentImage === '/programmer.svg' && <SuitTie />}
             {/* Nisselue i julemodus, bare når han sitter der (om natta er stolen tom) */}
             {isChristmas && !party && currentImage === '/programmer.svg' && <SantaHat />}
             {/* Festhatt når «party on» er skrudd på i terminalen (erstatter nisseluen i jula) */}
