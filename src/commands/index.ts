@@ -13,6 +13,7 @@ import { addEmployeeCommand } from './add-employee';
 import { holidayCommand } from './holiday';
 import { fontCommand } from './font';
 import { canaryCommand } from './canary';
+import { partyCommand } from './party';
 
 export const commands: { [key: string]: Command } = {
   help: helpCommand,
@@ -29,4 +30,5 @@ export const commands: { [key: string]: Command } = {
   holiday: holidayCommand,
   font: fontCommand,
   canary: canaryCommand,
+  party: partyCommand,
 };

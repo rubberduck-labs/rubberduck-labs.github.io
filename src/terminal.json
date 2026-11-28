@@ -77,7 +77,8 @@
         "bgcolor.sh": { "type": "executable" },
         "add-employee.sh": { "type": "executable" },
         "holiday.sh": { "type": "executable" },
-        "font.sh": { "type": "executable" }
+        "font.sh": { "type": "executable" },
+        "party.sh": { "type": "executable" }
       }
     }
   }

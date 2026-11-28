@@ -1,4 +1,8 @@
-import { MemberImage } from "./MemberImage";
+import { MemberImage, IMAGE_BOX } from "./MemberImage";
+import { BirthdayDecorations } from "./BirthdayDecorations";
+import { BirthdayBalloons } from "./BirthdayBalloons";
+import { isBirthdayToday } from "../../utils/birthday";
+import { useParty } from "../../hooks/useParty";
 import { MemberNameCard } from "./MemberNameCard";
 import { FileText } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -28,6 +32,9 @@ function useSiteDark(): boolean {
 export const MemberCard = ({ member, setSelectedMember }: MemberCardProps) => {
   const [hikuOpen, setHikuOpen] = useState(false);
   const siteDark = useSiteDark();
+  const party = useParty();
+  const birthday = isBirthdayToday(member.birthday);
+  const festive = birthday || party;
   const hasHiku = member.name === 'Espen Schulstad';
   const [hikuNumber] = useState(() => 1 + Math.floor(Math.random() * 5)); // som tallene på brettet, 1 til 5
   // Dagens Hiku lastes først når noen åpner det. Skriptet monterer spillet i alle [data-hiku] på siden.
@@ -62,7 +69,11 @@ export const MemberCard = ({ member, setSelectedMember }: MemberCardProps) => {
     <div
       className={`group relative  rounded-xl overflow-visible  transition-all duration-300 lg:h-[500px] h-[300px]`}
     >
-      <MemberImage member={member} />
+      <MemberImage member={member} src={festive ? member.partyHat?.image : undefined} />
+      {/* Festhatt på bursdagen, og på alle når «party» er skrudd på i terminalen. Ballongene er bare for den som har bursdag.
+          Ligger på kortet, så ballongene kan sveve ut over kanten. */}
+      {festive && <BirthdayDecorations src={member.image} hat={member.partyHat} className={`${IMAGE_BOX} z-[12]`} />}
+      {birthday && <BirthdayBalloons />}
       <MemberNameCard member={member}>
         {hasHiku && (
             <button

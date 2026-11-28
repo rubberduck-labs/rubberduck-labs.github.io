@@ -470,3 +470,17 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .flag-wave { animation: none; }
 }
+
+/* Bursdagsballonger på teamsiden (Team/BirthdayDecorations.tsx) svever litt opp og ned */
+.balloon-float {
+  animation: balloon-float 3s ease-in-out infinite alternate;
+}
+
+@keyframes balloon-float {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .balloon-float { animation: none; }
+}

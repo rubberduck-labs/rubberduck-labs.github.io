@@ -33,6 +33,7 @@
     {
       "name": "Espen Schulstad",
       "image": "/espen-isolated.png",
+      "birthday": "11-22",
       "role": "Seniorkonsulent",
       "linkedin": "schulstad",
       "description": "Espen er en allsidig og erfaren fullstack-utvikler med solid bakgrunn innen arkitektur, integrasjon og utvikling av webapplikasjoner og API-er. Han har lang erfaring med store prosjekter innen logistikk, telekom og offentlig sektor.\n\nHan har vært en nøkkelperson i flere store prosjekter for Posten Norge, hvor han har hatt ansvar for checkout-løsninger, kundesystemer og miljø-API-er. Espen er opptatt av enkelhet, vedlikeholdbarhet og brukeropplevelse, og han har en pragmatisk tilnærming til teknologi.",
@@ -50,6 +51,7 @@
       "image": "/arild-isolated.png",
       "role": "Seniorkonsulent",
       "linkedin": "arild-greni-52503018",
+      "partyHat": { "image": "/arild-party.png", "x": 170, "y": 136, "width": 236, "height": 220, "rotate": 1.4 },
       "description": "Arild er en erfaren fullstack-utvikler med over 15 års erfaring innen utvikling av frontend, backend og mobilapplikasjoner. Han har jobbet som konsulent siden 2010 og har en sterk evne til å forstå kundenes behov og finne tekniske løsninger som gir verdi. Arild har hatt ledende roller som Tech Lead og mentor for yngre utviklere, og han trives i et hektisk miljø hvor samarbeid og teknisk innsikt er avgjørende.\n\nHan har bred erfaring med utvikling av moderne webapplikasjoner og komplekse backend-systemer, ofte i finanssektoren, der han har jobbet med onboarding-løsninger, meldingssystemer og bankinfrastruktur. Han har også erfaring fra telecom-bransjen og offentlig sektor.",
       "expertise": [
         "Fullstack-utvikling",

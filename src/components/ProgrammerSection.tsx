@@ -8,6 +8,8 @@ import { DraculaCollar, DraculaCloak } from './DraculaCostume';
 import { BunnyEars } from './BunnyEars';
 import { EasterEgg } from './EasterEgg';
 import { NorwegianFlag } from './NorwegianFlag';
+import { ProgrammerPartyHat } from './ProgrammerPartyHat';
+import { useParty } from '../hooks/useParty';
 
 interface ProgrammerSectionProps {
   setIsTerminalOpen: (isOpen: boolean) => void;
@@ -36,6 +38,7 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
   const isHalloween = holiday === 'halloween';
   const isEaster = holiday === 'easter';
   const isSyttendeMai = holiday === 'syttendemai';
+  const party = useParty();
   const [showThoughtBubble, setShowThoughtBubble] = useState(false);
   const [currentThoughtIndex, setCurrentThoughtIndex] = useState(0);
   const [isThoughtVisible, setIsThoughtVisible] = useState(true);
@@ -291,7 +294,9 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
               className="relative w-full h-auto transition-opacity duration-500"
             />
             {/* Nisselue i julemodus, bare når han sitter der (om natta er stolen tom) */}
-            {isChristmas && currentImage === '/programmer.svg' && <SantaHat />}
+            {isChristmas && !party && currentImage === '/programmer.svg' && <SantaHat />}
+            {/* Festhatt når «party on» er skrudd på i terminalen (erstatter nisseluen i jula) */}
+            {party && currentImage === '/programmer.svg' && <ProgrammerPartyHat />}
             {/* Draculakappe over skulderen og medaljong, oppå tegningen */}
             {isHalloween && currentImage === '/programmer.svg' && <DraculaCloak />}
             {/* Kaninører i påskemodus */}
