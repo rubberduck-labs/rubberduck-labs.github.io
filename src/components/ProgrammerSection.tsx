@@ -2,6 +2,7 @@ import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { useHoliday } from '../hooks/useHoliday';
 import { PRIDE_COLORS } from '../utils/pride';
 import { ChristmasLights } from './ChristmasLights';
+import { LaptopGlow } from './LaptopGlow';
 import { SantaHat } from './SantaHat';
 import { ChristmasSweater } from './ChristmasSweater';
 import { DraculaCollar, DraculaCloak } from './DraculaCostume';
@@ -234,7 +235,7 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
 
           {/* Lamp container */}
           <div className="absolute right-[140px] bottom-[40px] flex flex-col items-center z-20">
-            {/* 17. mai: lampehodet og lyset forsvinner, og lampefoten blir en flaggstang (se Stand under) */}
+            {/* 17. mai: lampehodet og lyset forsvinner, og lampefoten blir en flaggstang (se Stand under). Lyset kommer fra laptopen (LaptopGlow). */}
             {!isSyttendeMai && (
             <>
             {/* Lamp head */}
@@ -284,6 +285,8 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
                 dark:bg-[radial-gradient(closest-side,rgb(253_224_71/.5),rgb(253_224_71/.2)_55%,transparent)]
                 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
             />
+            {/* 17. mai: lyset kommer fra laptopen når lampen er en flaggstang */}
+            {isSyttendeMai && currentImage === '/programmer.svg' && <LaptopGlow />}
             {/* Julegenser i julemodus, bak tegningen så strekene ligger oppå (bare når han sitter der) */}
             {isChristmas && currentImage === '/programmer.svg' && <ChristmasSweater />}
             {/* Draculakrage i halloweenmodus, bak tegningen og bare utenfor ham */}
