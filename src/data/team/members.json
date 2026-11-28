@@ -5,6 +5,7 @@
       "image": "/cato-isolated.png",
       "role": "Daglig leder | Seniorkonsulent",
       "linkedin": "cato-hauge-7b80401",
+      "birthday": "12-23",
       "description": "Cato er en allsidig og erfaren systemutvikler som har hatt roller som utvikler, løsningsarkitekt, Scrum Master, Tech Lead og prosjektleder. Han har jobbet med utvikling og teknisk ledelse i store prosjekter, ofte med komplekse integrasjoner og tverrfaglige team.\n\nHan er dyktig på smidig utvikling, men også pragmatisk og løsningsorientert når det gjelder valg av metodikk og teknologi. Han har lang erfaring med teknisk koordinering, arkitekturdesign og forvaltning av komplekse systemer, særlig innen bank, finans og offentlig sektor.",
       "expertise": [
         "Systemutvikling",
@@ -20,6 +21,7 @@
       "image": "/kenneth-isolated.png",
       "role": "Seniorkonsulent",
       "linkedin": "kennethleineschulstad",
+      "birthday": "12-05",
       "description": "Kenneth er en senior fullstack-utvikler med over 20 års erfaring og spisskompetanse innen skyplattformer, mikrotjenester og sikkerhet. Han har jobbet med store offentlige systemer og har erfaring som utvikler, arkitekt og tech lead i en rekke komplekse prosjekter.\n\nHan har spesialisert seg på Kubernetes, hendelsesorienterte arkitekturer og API-utvikling. Kenneth er også en sterk tilhenger av domenedrevet design (DDD) og sikkerhetsstandarder som OAuth og OIDC. Han trives best i teknisk utøvende roller hvor han kan balansere pragmatikk med fremtidsrettet arkitektur.",
       "expertise": [
         "Skyplattformer",
@@ -51,6 +53,7 @@
       "image": "/arild-isolated.png",
       "role": "Seniorkonsulent",
       "linkedin": "arild-greni-52503018",
+      "birthday": "03-26",
       "partyHat": { "image": "/arild-party.png", "x": 170, "y": 136, "width": 236, "height": 220, "rotate": 1.4 },
       "description": "Arild er en erfaren fullstack-utvikler med over 15 års erfaring innen utvikling av frontend, backend og mobilapplikasjoner. Han har jobbet som konsulent siden 2010 og har en sterk evne til å forstå kundenes behov og finne tekniske løsninger som gir verdi. Arild har hatt ledende roller som Tech Lead og mentor for yngre utviklere, og han trives i et hektisk miljø hvor samarbeid og teknisk innsikt er avgjørende.\n\nHan har bred erfaring med utvikling av moderne webapplikasjoner og komplekse backend-systemer, ofte i finanssektoren, der han har jobbet med onboarding-løsninger, meldingssystemer og bankinfrastruktur. Han har også erfaring fra telecom-bransjen og offentlig sektor.",
       "expertise": [
@@ -68,6 +71,7 @@
       "image": "/oyvind-isolated.png",
       "role": "Seniorkonsulent",
       "linkedin": "øyvind-strømmen-27855146",
+      "birthday": "05-14",
       "description": "Hands-on cloud architect og seniorutvikler med bred erfaring innen utvikling av plattformer og applikasjoner. Øyvind er en leveranseorientert konsulent som tar ansvar fra idé til produksjon, og kombinerer pragmatisk problemløsning med høy kvalitet i kode og arkitektur. Han har spesialisert seg på moderne skyløsninger (Azure, AWS, GCP) og tilhørende teknologier som Kubernetes og Terraform.",
       "expertise": [
         "Skyarkitektur",
@@ -83,6 +87,7 @@
       "image": "/vegard-isolated.png",
       "role": "Seniorkonsulent",
       "linkedin": "vegardh",
+      "birthday": "01-30",
       "description": "Vegard er en frontend-spesialist med over 10 års erfaring innen utvikling av brukervennlige og tilgjengelige webapplikasjoner. Han har jobbet med både små og store prosjekter for kunder i offentlig sektor, finans og e-handel. Vegard har en sterk lidenskap for å skape gode brukeropplevelser og er spesielt opptatt av universell utforming, designsystemer og moderne webteknologier. Han holder jevnlig foredrag om tilgjengelighet på konferanser og internt hos kunder. Han har erfaring med å jobbe i tverrfaglige team og trives i miljøer hvor samarbeid og kontinuerlig læring er i fokus.",
       "expertise": [
         "Frontend-utvikling",
@@ -104,6 +109,7 @@
       "image": "./johannes-isolated.png",
       "role": "Seniorkonsulent",
       "linkedin": "johannes-moskvil-41a32716a",
+      "birthday": "11-21",
       "description": "Johannes er en fullstack-utvikler med spesiell lidenskap for frontend. Han har et sterkt fokus på testbar og lettlest kode og leverer brukervennlige og elegante løsninger. Han har erfaring som faggruppeleder for webutvikling og trives med å jobbe i team hvor kodekvalitet og arkitektur står i sentrum.\n\nHan har jobbet med store offentlige prosjekter, særlig innen NAV, hvor han har hatt ledende roller innen frontendutvikling. Han har også erfaring med backend-utvikling i Java og Kotlin og har jobbet mye med mikrotjenestearkitektur og event-drevne systemer.",
       "expertise": [
         "Frontend-utvikling",
