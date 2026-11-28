@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ModeToggle } from '../machine/ModeToggle';
 import { Instagram, Linkedin } from 'lucide-react';
 import { RubberDuckIcon } from './Icons/RubberDuckIcon';
 import { RubberDuckLogo } from './Icons/RubberDuckLogo';
@@ -74,9 +75,13 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-12 pt-6 border-t border-white/10 text-white/50">
-          © {year} Rubberduck Dev AS · Org.nr. 988 353 612 · Postboks 4814, 0422 Oslo
-        </p>
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-white/50">
+            © {year} Rubberduck Dev AS · Org.nr. 988 353 612 · Postboks 4814, 0422 Oslo
+          </p>
+          {/* Human/Machine: maskinversjonen av siden (/machine) */}
+          <ModeToggle />
+        </div>
       </div>
     </footer>
   );

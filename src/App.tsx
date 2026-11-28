@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from 'react';
-import { HashRouter as Router, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
+import { useState, useEffect, useRef, type ReactNode } from 'react';
+import { HashRouter as Router, Routes, Route, Navigate, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { Navigation } from './components/Navigation';
 import { Footer } from './components/Footer';
 import { Snow } from './components/Snow';
@@ -16,6 +16,9 @@ import { ImpactPage } from './pages/ImpactPage';
 import { HandbookPage } from './pages/HandbookPage';
 import { OppdragPage } from './pages/OppdragPage';
 import { IntervjuPage } from './pages/IntervjuPage';
+import { MachineView } from './machine/MachineView';
+import { machineFor } from './machine/content';
+import { isMachine, choseHuman } from './machine/isMachine';
 import { track } from './utils/track';
 
 // React Router bytter side uten å utløse hashchange, så menyklikk telles ikke av t.js alene. Her telles hvert sidebytte.
@@ -26,6 +29,24 @@ function RouteTracker() {
     track('pageview');
   }, [pathname]);
   return null;
+}
+
+// Maskiner (AI-agenter, testroboter) får maskinversjonen av siden de kom til (/machine/...) av seg selv,
+// med mindre de har trykket «Human». Bare ved første lasting, så bryteren alltid virker etterpå.
+function MachineRedirect() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (!pathname.startsWith('/machine') && isMachine() && !choseHuman()) navigate(machineFor(pathname), { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return null;
+}
+
+// Maskinsidene (/machine/...) har sin egen terminalvisning, uten meny, bunntekst og høytidspynt.
+function MachineGate({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  return pathname === '/machine' || pathname.startsWith('/machine/') ? <MachineView /> : <>{children}</>;
 }
 
 // Nytt sidebytte starter øverst. Tilbake- og frem-knappen (POP) lar nettleseren ta vare på rulleposisjonen.
@@ -97,7 +118,9 @@ function App() {
   return (
     <Router>
       <RouteTracker />
+      <MachineRedirect />
       <ScrollToTop />
+      <MachineGate>
       <div 
         className={`isolate min-h-screen transition-colors duration-300 ${holiday === 'piday' ? 'pi-day' : ''}`}
         style={{
@@ -135,6 +158,7 @@ function App() {
         {isNewYear && <Fireworks />}
         {holiday === 'piday' && <PiBackground />}
       </div>
+      </MachineGate>
     </Router>
   );
 }
