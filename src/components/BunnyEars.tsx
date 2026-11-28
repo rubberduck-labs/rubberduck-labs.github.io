@@ -1,6 +1,11 @@
-// Kaninører på utvikleren i påskemodus, på en smal hårbøyle. Tegnet i samme 300 × 300-rute som bildet av ham
-// og lagt oppå. Håret starter ved y ≈ 31; han lener seg fram, så ørene heller litt bakover.
+import { useId } from 'react';
+
+// Kaninører på utvikleren i påskemodus. Tegnet i samme 300 × 300-rute som bildet av ham og lagt oppå.
+// Ørene er klippet langs toppen av håret (y ≈ 34), så de ser ut til å vokse rett opp av hodet. De heller litt fra hverandre.
+const ABOVE_HAIR = 'M130 -40 H200 V40 L178 38.5 C172 34.5 166 33.5 160 34 C154 34.5 150 36 146 39 L130 42 Z';
+
 export function BunnyEars() {
+  const clipId = useId();
   return (
     <svg
       aria-hidden="true"
@@ -8,19 +13,22 @@ export function BunnyEars() {
       viewBox="0 0 300 300"
       className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
     >
-      <g stroke="#000" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
-        {/* Bakre øre, mer på skrå */}
-        <g transform="rotate(16 171 34)">
-          <path fill="#fff" d="M171 35 C165 26 164 12 166 3 C167 -2 175 -2 176 3 C178 12 177 26 171 35 Z" />
-          <path fill="#f9a8d4" strokeWidth="1.1" d="M171 30 C168 23 168 13 169 7 C170 4 172 4 173 7 C174 13 174 23 171 30 Z" />
+      <defs>
+        <clipPath id={clipId}>
+          <path d={ABOVE_HAIR} />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${clipId})`} stroke="#000" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
+        {/* Bakre øre */}
+        <g transform="rotate(14 169 37)">
+          <path fill="#fff" d="M169 40 C162 30 162 12 164 2 C165 -3 173 -3 174 2 C176 12 176 30 169 40 Z" />
+          <path fill="#f9a8d4" strokeWidth="1" d="M169 33 C166 25 166 13 167 7 C168 4 170 4 171 7 C172 13 172 25 169 33 Z" />
         </g>
         {/* Fremre øre */}
-        <g transform="rotate(-6 156 36)">
-          <path fill="#fff" d="M156 37 C150 28 149 13 151 4 C152 -1 160 -1 161 4 C163 13 162 28 156 37 Z" />
-          <path fill="#f9a8d4" strokeWidth="1.1" d="M156 32 C153 25 153 15 154 8 C155 5 157 5 158 8 C159 15 159 25 156 32 Z" />
+        <g transform="rotate(-8 157 37)">
+          <path fill="#fff" d="M157 40 C150 30 150 12 152 3 C153 -2 161 -2 162 3 C164 12 164 30 157 40 Z" />
+          <path fill="#f9a8d4" strokeWidth="1" d="M157 33 C154 25 154 14 155 8 C156 5 158 5 159 8 C160 14 160 25 157 33 Z" />
         </g>
-        {/* Hårbøylen over hodet */}
-        <path fill="none" strokeWidth="3.2" d="M145 44 C149 35 160 30 172 31 C177 32 180 35 182 40" />
       </g>
     </svg>
   );
