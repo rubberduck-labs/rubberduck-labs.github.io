@@ -4,6 +4,7 @@ import { PRIDE_COLORS } from '../utils/pride';
 import { ChristmasLights } from './ChristmasLights';
 import { SantaHat } from './SantaHat';
 import { ChristmasSweater } from './ChristmasSweater';
+import { DraculaCollar, DraculaCloak } from './DraculaCostume';
 
 interface ProgrammerSectionProps {
   setIsTerminalOpen: (isOpen: boolean) => void;
@@ -29,6 +30,7 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
   const holiday = useHoliday();
   const isPride = holiday === 'pride';
   const isChristmas = holiday === 'christmas';
+  const isHalloween = holiday === 'halloween';
   const [showThoughtBubble, setShowThoughtBubble] = useState(false);
   const [currentThoughtIndex, setCurrentThoughtIndex] = useState(0);
   const [isThoughtVisible, setIsThoughtVisible] = useState(true);
@@ -261,6 +263,8 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
             />
             {/* Julegenser i julemodus, bak tegningen så strekene ligger oppå (bare når han sitter der) */}
             {isChristmas && currentImage === '/programmer.svg' && <ChristmasSweater />}
+            {/* Draculakrage i halloweenmodus, bak tegningen og bare utenfor ham */}
+            {isHalloween && currentImage === '/programmer.svg' && <DraculaCollar />}
             <img
               src={currentImage}
               alt=""
@@ -268,6 +272,8 @@ export function ProgrammerSection({ setIsTerminalOpen }: ProgrammerSectionProps)
             />
             {/* Nisselue i julemodus, bare når han sitter der (om natta er stolen tom) */}
             {isChristmas && currentImage === '/programmer.svg' && <SantaHat />}
+            {/* Draculakappe over skulderen og medaljong, oppå tegningen */}
+            {isHalloween && currentImage === '/programmer.svg' && <DraculaCloak />}
           </button>
         </div>
       </div>
