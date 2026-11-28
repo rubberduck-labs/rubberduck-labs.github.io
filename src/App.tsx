@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { HashRouter as Router, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
 import { Navigation } from './components/Navigation';
 import { Footer } from './components/Footer';
@@ -8,6 +8,7 @@ import { PiBackground } from './components/PiBackground';
 import { EasterEggRow } from './components/EasterEggRow';
 import { SnowPile } from './components/SnowPile';
 import { useHoliday } from './hooks/useHoliday';
+import { isDarkInOslo } from './utils/osloDark';
 import { HomePage } from './pages/HomePage';
 import { TeamPage } from './pages/TeamPage';
 import { JobsPage } from './pages/JobsPage';
@@ -49,17 +50,30 @@ const PUMPKIN = { bg: '#f6a04d', nav: 'rgba(246, 160, 77, 0.9)' };
 function App() {
   const holiday = useHoliday();
   const theme = holiday === 'christmas' ? ICE_BLUE : holiday === 'halloween' ? PUMPKIN : YELLOW;
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => isDarkInOslo());
+  // Når noen har trykket på sol/måne-knappen selv, lar vi valget deres stå resten av besøket.
+  const chosenByVisitor = useRef(false);
+  const setDarkModeByVisitor = (value: boolean) => {
+    chosenByVisitor.current = true;
+    setDarkMode(value);
+  };
   const [backgroundColor, setBackgroundColor] = useState<string | null>(null);
   const [navBackgroundColor, setNavBackgroundColor] = useState<string>('rgba(253, 224, 71, 0.9)');
   const isNewYear = holiday === 'newyear';
   const dark = isNewYear ? MIDNIGHT : DARK;
 
-  // Initialize dark mode based on time of day
+  // Mørk modus følger mørket i Oslo gjennom året: på når sola er mer enn 6° under horisonten (se utils/osloDark).
+  // Sjekkes hvert minutt, så siden bytter av seg selv når det blir mørkt eller lyst mens den står åpen.
+  // Ikke på nyttår (den skal alltid være mørk) og ikke etter at den besøkende har valgt selv.
   useEffect(() => {
-    const hour = new Date().getHours();
-    setDarkMode(hour >= 19 || hour < 6);
-  }, []);
+    if (isNewYear) return;
+    const follow = () => {
+      if (!chosenByVisitor.current) setDarkMode(isDarkInOslo());
+    };
+    follow();
+    const timer = window.setInterval(follow, 60_000);
+    return () => window.clearInterval(timer);
+  }, [isNewYear]);
 
   // Fyrverkeri trenger mørk himmel, så nyttår starter i mørk modus. Bryteren virker fortsatt.
   useEffect(() => {
@@ -94,7 +108,7 @@ function App() {
       >
         <Navigation 
           darkMode={darkMode} 
-          setDarkMode={setDarkMode} 
+          setDarkMode={setDarkModeByVisitor} 
           navBackgroundColor={navBackgroundColor}
         />
         <main className="pt-20">
