@@ -8,10 +8,29 @@
       <link href="https://fonts.googleapis.com/css2?family=Klee+One&family=Shantell+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rubberduck Dev AS</title>
+    <meta name="description" content="Rubberduck er et lite konsulenthus i Oslo med seniorutviklere. Noe du brenner for, et sted du kan vokse, og et liv utenom." />
+    <!-- Samme side som markdown for maskiner som ikke kjører JavaScript (lages i bygget, se src/machine/content.ts) -->
+    <link rel="alternate" type="text/markdown" href="/index.md" title="Rubberduck for maskiner" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <script src="/t.js" defer></script>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Agenter og roboter som bare leser HTML-en får dette i stedet for appen -->
+    <noscript>
+      <h1>Rubberduck Dev AS</h1>
+      <p>Et lite konsulenthus i Oslo med seniorutviklere. Noe du brenner for, et sted du kan vokse, og et liv utenom.</p>
+      <p>Hele siden finnes som tekst for maskiner:</p>
+      <ul>
+        <li><a href="/index.md">index.md</a>: om oss, og hva en agent trenger for å hjelpe brukeren sin</li>
+        <li><a href="/team.md">team.md</a>: konsulentene med kompetanse og siste oppdrag</li>
+        <li><a href="/jobb.md">jobb.md</a>: hvem vi leter etter, lønn, pensjon, forsikringer og utstyr</li>
+        <li><a href="/kunder.md">kunder.md</a>: hvem vi har jobbet for</li>
+        <li><a href="/kontakt.md">kontakt.md</a>: e-post, telefon og adresse</li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+      </ul>
+      <p>Kontakt: <a href="mailto:hei@rubberduck.no">hei@rubberduck.no</a>, +47 22 30 10 10. Søk jobb: <a href="/kode24/">rubberduck.no/kode24/</a></p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

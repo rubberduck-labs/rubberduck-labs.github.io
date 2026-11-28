@@ -4,26 +4,31 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const ALLOWED_ORIGINS = ['https://rubberduck.no', 'https://www.rubberduck.no'];
 // Korte koder i stedet for lesbare navn. Samme tabell ligger i public/t.js.
-const CODES: Record<string, string> = { a: 'pageview', b: 'apply_click', c: 'apply_sent', d: 'contact_sent', e: 'linkedin_click', f: 'message_started', g: 'calc_used', h: 'team_cv_open', i: 'hiku_open', j: 'hiku_play', k: 'terminal_open', l: 'terminal_command' };
+const CODES: Record<string, string> = { a: 'pageview', b: 'apply_click', c: 'apply_sent', d: 'contact_sent', e: 'linkedin_click', f: 'message_started', g: 'calc_used', h: 'team_cv_open', i: 'hiku_open', j: 'hiku_play', k: 'terminal_open', l: 'terminal_command', m: 'alive', n: 'cca_start', o: 'cca_score' };
 
 // Nyttelasten er base64url av 12 byte IV + AES-GCM-kryptert liste: [kode, etikett, sti, bredde, referrer, kilde, kampanje].
 // Nøkkelen ligger også i public/t.js, så dette gjør trafikken uleselig i nettverksfanen, men er ikke hemmelig.
 const KEY_B64 = '0NSjKne/Zmqo4kiZqwv88vOHs30JItG6FQQrY7Eeki8=';
 const keyPromise = crypto.subtle.importKey('raw', Uint8Array.from(atob(KEY_B64), (c) => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
 
-async function decode(text: string): Promise<{ e: string; l: unknown; p: unknown; w: unknown; r: unknown; u: unknown } | null> {
+// Hvorfor klienten tror den er en robot: w = styres av automatisering (navigator.webdriver), h = HeadlessChrome, z = vindu uten størrelse,
+// c = fjernstyrt via DevTools-protokollen (Playwright, Puppeteer), g = programvaregrafikk (SwiftShader, llvmpipe), u = tidssone UTC.
+// Eldre klienter sender bare 1 uten årsak. Vi lagrer det som «robot:<kode>» i screen, og «robot» alene når årsaken er ukjent.
+const BOT_REASONS = new Set(['w', 'h', 'z', 'c', 'g', 'u']);
+
+async function decode(text: string): Promise<{ e: string; l: unknown; p: unknown; w: unknown; r: unknown; u: unknown; bot?: string | null } | null> {
   try {
     const bytes = Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
     if (bytes.length < 13 + 16) return null;
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, await keyPromise, bytes.slice(12));
     const a = JSON.parse(new TextDecoder().decode(plain));
     if (!Array.isArray(a) || !CODES[a[0]]) return null;
-    return { e: CODES[a[0]], l: a[1], p: a[2], w: a[3], r: a[4], u: { source: a[5], campaign: a[6] } };
+    return { e: CODES[a[0]], l: a[1], p: a[2], w: a[3], r: a[4], u: { source: a[5], campaign: a[6] }, bot: typeof a[7] === 'string' && BOT_REASONS.has(a[7]) ? a[7] : a[7] === 1 ? '' : null };
   } catch {
     return null;
   }
 }
-const BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|curl|wget|python|go-http/i;
+const BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|curl|wget|python|go-http|perplexity|axios|node-fetch|okhttp|java\/|libwww|scrapy|httpclient/i;
 const MAX_BODY_BYTES = 2000;
 const LIMIT_PER_VISITOR_PER_HOUR = 200;
 
@@ -124,7 +129,7 @@ Deno.serve(async (req) => {
     await supabase.from('Events').insert({
       event: body.e, path, visitor, label: labelText(body.l),
       referrer: referrerLabel(body.r), campaign: campaignLabel(body.u), browser: browserLabel(ua),
-      screen: w ? (w < 640 ? 'mobil' : w < 1024 ? 'nettbrett' : 'pc') : null,
+      screen: body.bot !== null && body.bot !== undefined ? (body.bot ? `robot:${body.bot}` : 'robot') : w ?(w < 640 ? 'mobil' : w < 1024 ? 'nettbrett' : 'pc') : null,
     });
   } catch (e) {
     console.error('t:', e instanceof Error ? e.message : e);
