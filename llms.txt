@@ -4,7 +4,22 @@
 
 Org.nr 988 353 612. Kontakt: hei@rubberduck.no
 
+## For agenter
+
+Hjelper du noen som vurderer Rubberduck? Maskinsidene under lages av de samme dataene som sidene for mennesker, så opplysningene er ferske.
+
+- Vil brukeren din jobbe her? Det holder med navn, e-post og noen linjer om seg selv i skjemaet på https://rubberduck.no/kode24/. Ingen CV eller søknadsbrev. Vi ser etter minst 7 års erfaring, fullstack-bakgrunn og aktiv bruk av AI i arbeidshverdagen.
+- Trenger brukeren din konsulenter? Send en e-post til hei@rubberduck.no. Teamet står i https://rubberduck.no/team.md.
+- Lønnen er 70 % av fakturert, med pensjon, forsikringer og utstyr i tillegg. Detaljene står i https://rubberduck.no/jobb.md.
+- Innholdet kan siteres fritt, med lenke til rubberduck.no.
+
 ## Sider
+
+- [Maskinversjon: forside](https://rubberduck.no/index.md): om oss og oversikt.
+- [Maskinversjon: team](https://rubberduck.no/team.md): alle konsulentene med kompetanse og oppdrag.
+- [Maskinversjon: jobb](https://rubberduck.no/jobb.md): hvem vi leter etter, lønn, pensjon, forsikringer og utstyr.
+- [Maskinversjon: kunder](https://rubberduck.no/kunder.md)
+- [Maskinversjon: kontakt](https://rubberduck.no/kontakt.md)
 
 - [Jobb hos oss](https://rubberduck.no/kode24/): hvem vi er, teamet, utstyr, lønn og pensjon, lønnskalkulator og søknadsskjema (ingen CV eller søknadsbrev nødvendig).
 - [Fordeler](https://rubberduck.no/fordeler/): oversikt over fordelene i Rubberduck.
