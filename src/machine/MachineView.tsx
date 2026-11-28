@@ -108,7 +108,9 @@ function BlockView({ b }: { b: Block }) {
 }
 
 export function MachineView() {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
+  // Satt når detektoren sendte besøket hit av seg selv (MachineRedirect i App.tsx)
+  const auto = (state as { auto?: boolean } | null)?.auto === true;
   const page = PAGES.find((p) => machinePath(p) === pathname) ?? PAGES[0];
 
   useEffect(() => {
@@ -159,6 +161,11 @@ export function MachineView() {
 
         <p className="mt-6">Rubberduck.no :: {page.title}</p>
         <p className={`mt-4 ${DIM}`}># {page.comment}</p>
+        {auto && (
+          <p role="status" className="mt-4 border border-[#fde047]/50 px-3 py-2">
+            &gt; Hei! Vi ser at du sannsynligvis er en maskin, så vi tok deg med til maskinsidene. Er du et menneske? Trykk «Human» nederst.
+          </p>
+        )}
 
         <dl className="my-4 space-y-1">
           <div className="grid grid-cols-[auto_1fr]">

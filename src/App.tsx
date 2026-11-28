@@ -37,7 +37,7 @@ function MachineRedirect() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   useEffect(() => {
-    if (!pathname.startsWith('/machine') && isMachine() && !choseHuman()) navigate(machineFor(pathname), { replace: true });
+    if (!pathname.startsWith('/machine') && isMachine() && !choseHuman()) navigate(machineFor(pathname), { replace: true, state: { auto: true } });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return null;
