@@ -79,7 +79,6 @@ function App() {
     setDarkMode(value);
   };
   const [backgroundColor, setBackgroundColor] = useState<string | null>(null);
-  const [navBackgroundColor, setNavBackgroundColor] = useState<string>('rgba(253, 224, 71, 0.9)');
   const isNewYear = holiday === 'newyear';
   const dark = isNewYear ? MIDNIGHT : DARK;
 
@@ -102,18 +101,15 @@ function App() {
   }, [isNewYear]);
 
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-      setNavBackgroundColor(dark.nav);
-    } else {
-      document.documentElement.classList.remove('dark');
-      if (backgroundColor) {
-        setNavBackgroundColor(backgroundColor.replace(')', ', 0.9)').replace('rgb', 'rgba'));
-      } else {
-        setNavBackgroundColor(theme.nav);
-      }
-    }
-  }, [darkMode, backgroundColor, theme.nav, dark.nav]);
+    document.documentElement.classList.toggle('dark', darkMode);
+  }, [darkMode]);
+
+  // Menyfargen regnes ut under tegningen, ikke i en effekt, så den har riktig høytidsfarge fra første bilde.
+  const navBackgroundColor = darkMode
+    ? dark.nav
+    : backgroundColor
+      ? backgroundColor.replace(')', ', 0.9)').replace('rgb', 'rgba')
+      : theme.nav;
 
   return (
     <Router>
