@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="What to remember about Claude models, prompting and context engineering for Claude Certified Architect – Professional.">
+<title>Models, prompting &amp; context – CCAR-P Study Guide</title>
+<script src="/t.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #fbfbfa; --panel: #f1f1ee; --opt: #ffffff; --opt-hover: #f6f6f3; --fill: #ebebe8; --line: #e2e2de;
+  --fg: #1c1c1a; --muted: #67675f; --accent: #2b50d6; --on-accent: #ffffff;
+  --good: #186638; --good-fill: #e1f0e6; --bad: #b3392d; --bad-fill: #f7e3df;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151514; --panel: #1d1d1b; --opt: #262624; --opt-hover: #2d2d2a; --fill: #2f2f2c; --line: #2c2c29;
+  --fg: #ececea; --muted: #a0a09a; --accent: #8aa2ff; --on-accent: #10131f;
+  --good: #72cf98; --good-fill: #1a2d20; --bad: #f0907f; --bad-fill: #361d19; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #151514; --panel: #1d1d1b; --opt: #262624; --opt-hover: #2d2d2a; --fill: #2f2f2c; --line: #2c2c29;
+  --fg: #ececea; --muted: #a0a09a; --accent: #8aa2ff; --on-accent: #10131f;
+  --good: #72cf98; --good-fill: #1a2d20; --bad: #f0907f; --bad-fill: #361d19; color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-padding-top: 16px }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans);
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px }
+a { color: var(--accent); text-underline-offset: 2px }
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+code { font: .9em var(--mono); background: var(--fill); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
+.brand { font-size: 1.1rem; font-weight: 600; line-height: 1.3; margin: 0; color: var(--fg); text-decoration: none }
+a.brand:hover { color: var(--accent) }
+.tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px }
+.tabs .group { display: contents }
+.tabs a, .tabs button { background: none; border: 0; padding: 4px 0; font: 500 .95rem var(--sans); color: var(--muted); cursor: pointer; text-decoration: none; border-bottom: 2px solid transparent }
+.tabs a:hover, .tabs button:hover { color: var(--fg) }
+.tabs [aria-pressed="true"], .tabs [aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent) }
+
+h1 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; margin: 0 }
+h2 { font-size: 1.05rem; font-weight: 600; margin: 0 }
+.lead { color: var(--muted); margin: 6px 0 0 }
+
+footer { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 40px; color: var(--muted); font-size: .9rem; padding-top: 20px; border-top: 1px solid var(--line) }
+footer h2 { color: var(--fg); font-size: .95rem; margin-bottom: 8px }
+footer p { margin: 0 0 8px }
+footer ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px }
+footer .made { color: var(--fg) }
+@media (max-width: 600px) { footer { grid-template-columns: 1fr } }
+@media (max-width: 480px) { body { padding-block: 20px 48px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+
+.topics { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; margin-top: -12px }
+.topics a { color: var(--muted); text-decoration: none; padding: 2px 0; border-bottom: 2px solid transparent }
+.topics a:hover { color: var(--fg) }
+.topics a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent) }
+main { display: flex; flex-direction: column; gap: 28px }
+.weight { color: var(--muted); font-weight: 500; font-size: 1rem; margin-left: 8px }
+section { display: flex; flex-direction: column; gap: 12px }
+.rules { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px }
+.rules li { background: var(--panel); border-radius: 6px; padding: 12px 16px }
+.rules b { font-weight: 600 }
+.pairs { width: 100%; border-collapse: collapse; font-size: .95rem }
+.pairs th { text-align: left; font-weight: 600; padding: 0 12px 8px 0; color: var(--muted); font-size: .85rem }
+.pairs td { padding: 10px 12px 10px 0; vertical-align: top; border-top: 1px solid var(--line) }
+.pairs td:first-child { width: 50% }
+.recall { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
+.recall details { background: var(--panel); border-radius: 6px; padding: 12px 16px }
+.recall summary { cursor: pointer; font-weight: 500 }
+.recall details p { margin: 8px 0 0; color: var(--fg) }
+.recall .reveal { color: var(--muted); font-weight: 400; font-size: .85rem; margin-left: 6px }
+.recall details[open] .reveal { display: none }
+.cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px }
+.btn { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 500; text-decoration: none; padding: 10px 18px; border-radius: 6px }
+.btn:hover { filter: brightness(1.08) }
+.pn { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .95rem }
+.overview { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
+.overview a { display: flex; justify-content: space-between; gap: 12px; background: var(--panel); border-radius: 6px; padding: 14px 16px; color: var(--fg); text-decoration: none; font-weight: 500 }
+.overview a:hover { background: var(--fill) }
+.overview span { color: var(--muted); font-weight: 400 }
+.claude { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
+.claude li { background: var(--panel); border-radius: 6px; padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 16px }
+.claude .what b { display: block; font-weight: 600 }
+.claude .what span { color: var(--muted); font-size: .9rem }
+.claude .act { display: flex; gap: 14px; align-items: center; font-size: .9rem }
+.claude button { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer }
+.claude textarea { flex-basis: 100%; width: 100%; font: .85rem var(--mono); background: var(--opt); color: var(--fg); border: 0; border-radius: 6px; padding: 10px }
+.facts { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px }
+@media print { .top, .topics, .cta, .pn { display: none } .recall details { break-inside: avoid } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/playground/cca/pro/">CCAR-P Practice Test</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="/playground/cca/pro/#quick">Quick 25</a>
+      <a href="/playground/cca/pro/#all">All questions</a>
+      <a href="/playground/cca/pro/guide/" aria-current="page">Study guide</a>
+      <a href="/playground/cca/guide/">Foundations</a>
+    </nav>
+  </header>
+  <nav class="topics" aria-label="Study guide topics"><a href="/playground/cca/pro/guide/">Overview</a><a href="/playground/cca/pro/guide/design/">Solution design</a><a href="/playground/cca/pro/guide/prompting-context/" aria-current="page">Models, prompting &amp; context</a><a href="/playground/cca/pro/guide/integration/">Integration</a><a href="/playground/cca/pro/guide/evaluation/">Evaluation &amp; optimization</a><a href="/playground/cca/pro/guide/governance/">Governance &amp; safety</a><a href="/playground/cca/pro/guide/stakeholders/">Stakeholders &amp; lifecycle</a><a href="/playground/cca/pro/guide/enablement/">Developer enablement</a></nav>
+  <main>
+    <div>
+      <h1>Models, prompting &amp; context<span class="weight">13% of the exam</span></h1>
+    </div>
+    <section aria-labelledby="remember"><h2 id="remember">Remember</h2><ul class="rules"><li><b>Cheapest tier that clears the quality bar.</b> Check quality, latency and cost per call against an eval. A bigger model is not the fix for a weak prompt. Be able to say why each rejected tier fails.</li><li><b>Diagnose the prompt before the model.</b> Output that varies usually means an underspecified scope, format or behaviour. State role, task, format and edge cases without boxing in legitimate variation.</li><li><b>The technique follows the failure.</b> Ambiguous cases: few-shot examples. Guaranteed shape: structured outputs. Hard multi-step reasoning: native thinking rather than "think step by step" text. Simple tasks: zero-shot.</li><li><b>Caching matches a prefix.</b> Stable content first (tools, system prompt, fixed documents), dynamic content last, a breakpoint after the stable part. A change before the breakpoint invalidates everything after it.</li><li><b>Cut tokens without cutting information.</b> Trim tool output to the fields that matter, drop stale turns and cache the shared prefix. Keep what the task needs.</li><li><b>Long sessions need a lifecycle.</b> Context editing clears stale tool results. The memory tool keeps facts across sessions. Compaction summarises when the window fills. Choose by what has to survive.</li><li><b>Reasoning effort is a dial.</b> Higher for hard, accuracy-critical steps. Lower for routine steps with a latency target.</li><li><b>Package reusable know-how.</b> Skills and modular prompts load on demand, so the base prompt stays small and the repeated part stays cacheable.</li></ul></section>
+    <section aria-labelledby="pairs"><h2 id="pairs">Don't mix up</h2><table class="pairs"><tbody><tr><td>Prompted reasoning: you ask for steps in the text.</td><td>Native thinking: the model reasons in a dedicated mode.</td></tr><tr><td>Context editing: removes stale tool output.</td><td>Compaction: summarises the whole conversation.</td></tr><tr><td>Memory tool: facts persist across sessions.</td><td>Context window: lasts one session.</td></tr><tr><td>Few-shot: teaches format and judgement.</td><td>Structured outputs: guarantee the schema.</td></tr></tbody></table></section>
+    <section aria-labelledby="recall"><h2 id="recall">Test yourself</h2><p class="lead" style="margin:0">Answer in your head, then check.</p><ul class="recall"><li><details><summary>The system prompt is identical on every call, yet the cache hit rate is 0%. What do you check?<span class="reveal">Show answer</span></summary><p>Whether something dynamic, such as a timestamp, sits before the breakpoint, whether the breakpoint is missing, or whether the prefix is too short to cache.</p></details></li><li><details><summary>Output format varies between runs. What is the cheapest fix?<span class="reveal">Show answer</span></summary><p>A clearer format spec plus two to four examples, or structured outputs if the shape must be guaranteed.</p></details></li><li><details><summary>An agent works for three hours and forgets early decisions. What helps?<span class="reveal">Show answer</span></summary><p>The memory tool for decisions, context editing for old tool results, and compaction as the backstop.</p></details></li><li><details><summary>Two million short tickets a day, 300 ms target. Which tier?<span class="reveal">Show answer</span></summary><p>The smallest tier that passes your eval.</p></details></li><li><details><summary>Does "think step by step" help when native thinking is on?<span class="reveal">Show answer</span></summary><p>Mostly it adds tokens. Let the thinking mode do the reasoning.</p></details></li></ul></section>
+    <section aria-labelledby="claude"><h2 id="claude">Study with Claude</h2><p class="lead" style="margin:0">Ready-made prompts. Open one in Claude, or copy it into your own chat.</p><ul class="claude"><li><span class="what"><b>Quiz me</b><span>Ten exam-style questions, one at a time, with a score.</span></span><span class="act"><button type="button" data-copy>Copy prompt</button><a href="https://claude.ai/new?q=I%27m%20studying%20for%20Anthropic%27s%20Claude%20Certified%20Architect%20%E2%80%93%20Professional%20exam%20%28CCAR-P%2C%20exam%20guide%20v1.1%2C%20effective%207%20December%202026%29.%20Quiz%20me%20on%20Claude%20models%2C%20prompting%20and%20context%20engineering.%20Ask%2010%20scenario-based%20multiple-choice%20questions%20like%20the%20exam%2C%20one%20at%20a%20time.%20Wait%20for%20my%20answer%20before%20you%20reveal%20the%20right%20one%2C%20explain%20it%20in%20two%20sentences%2C%20and%20keep%20score.%20Where%20Anthropic%27s%20current%20docs%20differ%20from%20the%20exam%20guide%2C%20say%20so.%0A%0AWhat%20I%20should%20know%3A%0A-%20Cheapest%20tier%20that%20clears%20the%20quality%20bar.%20Check%20quality%2C%20latency%20and%20cost%20per%20call%20against%20an%20eval.%20A%20bigger%20model%20is%20not%20the%20fix%20for%20a%20weak%20prompt.%20Be%20able%20to%20say%20why%20each%20rejected%20tier%20fails.%0A-%20Diagnose%20the%20prompt%20before%20the%20model.%20Output%20that%20varies%20usually%20means%20an%20underspecified%20scope%2C%20format%20or%20behaviour.%20State%20role%2C%20task%2C%20format%20and%20edge%20cases%20without%20boxing%20in%20legitimate%20variation.%0A-%20The%20technique%20follows%20the%20failure.%20Ambiguous%20cases%3A%20few-shot%20examples.%20Guaranteed%20shape%3A%20structured%20outputs.%20Hard%20multi-step%20reasoning%3A%20native%20thinking%20rather%20than%20%22think%20step%20by%20step%22%20text.%20Simple%20tasks%3A%20zero-shot.%0A-%20Caching%20matches%20a%20prefix.%20Stable%20content%20first%20%28tools%2C%20system%20prompt%2C%20fixed%20documents%29%2C%20dynamic%20content%20last%2C%20a%20breakpoint%20after%20the%20stable%20part.%20A%20change%20before%20the%20breakpoint%20invalidates%20everything%20after%20it.%0A-%20Cut%20tokens%20without%20cutting%20information.%20Trim%20tool%20output%20to%20the%20fields%20that%20matter%2C%20drop%20stale%20turns%20and%20cache%20the%20shared%20prefix.%20Keep%20what%20the%20task%20needs.%0A-%20Long%20sessions%20need%20a%20lifecycle.%20Context%20editing%20clears%20stale%20tool%20results.%20The%20memory%20tool%20keeps%20facts%20across%20sessions.%20Compaction%20summarises%20when%20the%20window%20fills.%20Choose%20by%20what%20has%20to%20survive.%0A-%20Reasoning%20effort%20is%20a%20dial.%20Higher%20for%20hard%2C%20accuracy-critical%20steps.%20Lower%20for%20routine%20steps%20with%20a%20latency%20target.%0A-%20Package%20reusable%20know-how.%20Skills%20and%20modular%20prompts%20load%20on%20demand%2C%20so%20the%20base%20prompt%20stays%20small%20and%20the%20repeated%20part%20stays%20cacheable." target="_blank" rel="noopener">Open in Claude</a></span><textarea hidden readonly rows="6" aria-label="Quiz me prompt">I&#x27;m studying for Anthropic&#x27;s Claude Certified Architect – Professional exam (CCAR-P, exam guide v1.1, effective 7 December 2026). Quiz me on Claude models, prompting and context engineering. Ask 10 scenario-based multiple-choice questions like the exam, one at a time. Wait for my answer before you reveal the right one, explain it in two sentences, and keep score. Where Anthropic&#x27;s current docs differ from the exam guide, say so.
+
+What I should know:
+- Cheapest tier that clears the quality bar. Check quality, latency and cost per call against an eval. A bigger model is not the fix for a weak prompt. Be able to say why each rejected tier fails.
+- Diagnose the prompt before the model. Output that varies usually means an underspecified scope, format or behaviour. State role, task, format and edge cases without boxing in legitimate variation.
+- The technique follows the failure. Ambiguous cases: few-shot examples. Guaranteed shape: structured outputs. Hard multi-step reasoning: native thinking rather than &quot;think step by step&quot; text. Simple tasks: zero-shot.
+- Caching matches a prefix. Stable content first (tools, system prompt, fixed documents), dynamic content last, a breakpoint after the stable part. A change before the breakpoint invalidates everything after it.
+- Cut tokens without cutting information. Trim tool output to the fields that matter, drop stale turns and cache the shared prefix. Keep what the task needs.
+- Long sessions need a lifecycle. Context editing clears stale tool results. The memory tool keeps facts across sessions. Compaction summarises when the window fills. Choose by what has to survive.
+- Reasoning effort is a dial. Higher for hard, accuracy-critical steps. Lower for routine steps with a latency target.
+- Package reusable know-how. Skills and modular prompts load on demand, so the base prompt stays small and the repeated part stays cacheable.</textarea></li><li><span class="what"><b>Explain the differences</b><span>Each pair with an example and a way to remember it.</span></span><span class="act"><button type="button" data-copy>Copy prompt</button><a href="https://claude.ai/new?q=I%27m%20studying%20for%20Anthropic%27s%20Claude%20Certified%20Architect%20%E2%80%93%20Professional%20exam%20%28CCAR-P%2C%20exam%20guide%20v1.1%2C%20effective%207%20December%202026%29.%20Explain%20the%20difference%20in%20each%20pair%20below%2C%20with%20one%20concrete%20example%20and%20a%20one-line%20way%20to%20remember%20it.%20Then%20test%20me%20on%20two%20of%20them.%0A%0A-%20Prompted%20reasoning%3A%20you%20ask%20for%20steps%20in%20the%20text.%20vs%20Native%20thinking%3A%20the%20model%20reasons%20in%20a%20dedicated%20mode.%0A-%20Context%20editing%3A%20removes%20stale%20tool%20output.%20vs%20Compaction%3A%20summarises%20the%20whole%20conversation.%0A-%20Memory%20tool%3A%20facts%20persist%20across%20sessions.%20vs%20Context%20window%3A%20lasts%20one%20session.%0A-%20Few-shot%3A%20teaches%20format%20and%20judgement.%20vs%20Structured%20outputs%3A%20guarantee%20the%20schema." target="_blank" rel="noopener">Open in Claude</a></span><textarea hidden readonly rows="6" aria-label="Explain the differences prompt">I&#x27;m studying for Anthropic&#x27;s Claude Certified Architect – Professional exam (CCAR-P, exam guide v1.1, effective 7 December 2026). Explain the difference in each pair below, with one concrete example and a one-line way to remember it. Then test me on two of them.
+
+- Prompted reasoning: you ask for steps in the text. vs Native thinking: the model reasons in a dedicated mode.
+- Context editing: removes stale tool output. vs Compaction: summarises the whole conversation.
+- Memory tool: facts persist across sessions. vs Context window: lasts one session.
+- Few-shot: teaches format and judgement. vs Structured outputs: guarantee the schema.</textarea></li><li><span class="what"><b>Give me a case</b><span>A realistic scenario to solve, then feedback.</span></span><span class="act"><button type="button" data-copy>Copy prompt</button><a href="https://claude.ai/new?q=I%27m%20studying%20for%20Anthropic%27s%20Claude%20Certified%20Architect%20%E2%80%93%20Professional%20exam%20%28CCAR-P%2C%20exam%20guide%20v1.1%2C%20effective%207%20December%202026%29.%20Give%20me%20a%20realistic%20architecture%20scenario%20like%20the%20exam%27s%2C%20with%20an%20artifact%20to%20reason%20from%20%28a%20design%2C%20a%20log%2C%20a%20trace%2C%20a%20config%20or%20eval%20results%29%2C%20that%20tests%20Claude%20models%2C%20prompting%20and%20context%20engineering.%20Let%20me%20propose%20an%20answer%2C%20then%20assess%20it%20against%20Anthropic%27s%20guidance%20and%20tell%20me%20what%20I%20missed." target="_blank" rel="noopener">Open in Claude</a></span><textarea hidden readonly rows="6" aria-label="Give me a case prompt">I&#x27;m studying for Anthropic&#x27;s Claude Certified Architect – Professional exam (CCAR-P, exam guide v1.1, effective 7 December 2026). Give me a realistic architecture scenario like the exam&#x27;s, with an artifact to reason from (a design, a log, a trace, a config or eval results), that tests Claude models, prompting and context engineering. Let me propose an answer, then assess it against Anthropic&#x27;s guidance and tell me what I missed.</textarea></li></ul></section>
+    <div class="cta"><a class="btn" href="/playground/cca/pro/#prompting-context">Practise this area</a><span class="lead" style="margin:0">All Models, prompting &amp; context questions in the test</span></div>
+    <nav class="pn" aria-label="Previous and next"><a href="/playground/cca/pro/guide/design/">← Solution design</a><a href="/playground/cca/pro/guide/integration/">Integration →</a></nav>
+  </main>
+  <footer>
+    <div>
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">Official exam guide</a> (PDF, CCAR-P v1.1)</li>
+        <li><a href="https://platform.claude.com/docs/en/home" target="_blank" rel="noopener">Claude</a>, <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code</a> and <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP</a> docs</li>
+        <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener">Writing tools for agents</a>, <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Multi-agent research</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About</h2>
+      <p>Unofficial. Checked against exam guide v1.1 (CCAR-P, effective 7 December 2026) and the docs on 2 December 2026.</p>
+      <p class="made">Made by <a href="https://rubberduck.no" target="_blank" rel="noopener">Rubberduck</a> ❤️ with Claude</p>
+    </div>
+  </footer>
+</div>
+<script>
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+  const text = b.closest("li").querySelector("textarea").value;
+  const done = () => { b.textContent = "Copied"; };
+  const fallback = () => { const ta = b.closest("li").querySelector("textarea"); ta.hidden = false; ta.focus(); ta.select(); b.textContent = "Select all and copy"; };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+}));
+</script>
+</body>
+</html>
