@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Unofficial practice questions for Claude Certified Architect – Professional (CCAR-P): a quick 25-question test and 36 questions across seven areas.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>CCAR-P Practice Test</title>
+<script src="/t.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #fbfbfa; --panel: #f1f1ee; --opt: #ffffff; --opt-hover: #f6f6f3; --fill: #ebebe8; --line: #e2e2de;
+  --fg: #1c1c1a; --muted: #67675f; --accent: #2b50d6; --on-accent: #ffffff;
+  --good: #186638; --good-fill: #e1f0e6; --bad: #b3392d; --bad-fill: #f7e3df;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151514; --panel: #1d1d1b; --opt: #262624; --opt-hover: #2d2d2a; --fill: #2f2f2c; --line: #2c2c29;
+  --fg: #ececea; --muted: #a0a09a; --accent: #8aa2ff; --on-accent: #10131f;
+  --good: #72cf98; --good-fill: #1a2d20; --bad: #f0907f; --bad-fill: #361d19; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #151514; --panel: #1d1d1b; --opt: #262624; --opt-hover: #2d2d2a; --fill: #2f2f2c; --line: #2c2c29;
+  --fg: #ececea; --muted: #a0a09a; --accent: #8aa2ff; --on-accent: #10131f;
+  --good: #72cf98; --good-fill: #1a2d20; --bad: #f0907f; --bad-fill: #361d19; color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-padding-top: 16px }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans);
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px }
+a { color: var(--accent); text-underline-offset: 2px }
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+code { font: .9em var(--mono); background: var(--fill); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
+.brand { font-size: 1.1rem; font-weight: 600; line-height: 1.3; margin: 0; color: var(--fg); text-decoration: none }
+a.brand:hover { color: var(--accent) }
+.tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px }
+.tabs .group { display: contents }
+.tabs a, .tabs button { background: none; border: 0; padding: 4px 0; font: 500 .95rem var(--sans); color: var(--muted); cursor: pointer; text-decoration: none; border-bottom: 2px solid transparent }
+.tabs a:hover, .tabs button:hover { color: var(--fg) }
+.tabs [aria-pressed="true"], .tabs [aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent) }
+
+h1 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; margin: 0 }
+h2 { font-size: 1.05rem; font-weight: 600; margin: 0 }
+.lead { color: var(--muted); margin: 6px 0 0 }
+
+footer { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 40px; color: var(--muted); font-size: .9rem; padding-top: 20px; border-top: 1px solid var(--line) }
+footer h2 { color: var(--fg); font-size: .95rem; margin-bottom: 8px }
+footer p { margin: 0 0 8px }
+footer ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px }
+footer .made { color: var(--fg) }
+@media (max-width: 600px) { footer { grid-template-columns: 1fr } }
+@media (max-width: 480px) { body { padding-block: 20px 48px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+.test { display: flex; flex-direction: column; gap: 14px }
+.intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px }
+.set-note { color: var(--muted); font-size: .9rem; margin: 0 }
+.area { color: var(--muted); font-size: .9rem; display: flex; align-items: center; gap: 8px }
+.area select { font: inherit; color: var(--fg); background: var(--panel); border: 0; border-radius: 6px; padding: 6px 8px }
+.panel { background: var(--panel); border-radius: 8px; padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 16px }
+.progress { height: 3px; background: var(--fill); border-radius: 2px; overflow: hidden }
+.progress i { display: block; height: 100%; background: var(--accent) }
+#sheet { display: flex; flex-direction: column; gap: 20px }
+.meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums }
+.q { font-size: 1.2rem; font-weight: 500; line-height: 1.45; margin: 0 }
+.q:focus, .score:focus { outline: none }
+.hint { margin: -8px 0 0; color: var(--muted); font-size: .9rem }
+.opts { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none }
+.opt { width: 100%; text-align: left; display: flex; gap: 14px; border: 0; border-radius: 6px; background: var(--opt); color: var(--fg); font: inherit; font-size: .97rem; padding: 12px 16px; cursor: pointer }
+.opt:hover:not(:disabled) { background: var(--opt-hover) }
+.opt .k { color: var(--muted); font-weight: 500; flex: none }
+.opt.sel, .opt.sel:hover:not(:disabled) { background: var(--accent); color: var(--on-accent) }
+.opt.sel .k { color: inherit }
+.opt.sel code { background: transparent; color: inherit }
+.opt.right { background: var(--good-fill) }
+.opt.wrong { background: var(--bad-fill) }
+.opt:disabled { cursor: default }
+.otext { display: block; min-width: 0 }
+.tag { display: block; margin-top: 4px; font-size: .8rem; font-weight: 600 }
+.tag.ok { color: var(--good) } .tag.no { color: var(--bad) }
+.optwhy { display: block; margin-top: 4px; color: var(--muted); font-size: .88rem }
+.why { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: .95rem }
+.why b.ok { color: var(--good) } .why b.no { color: var(--bad) }
+.read { color: var(--muted); font-size: .9rem }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center }
+.btn { border: 0; border-radius: 6px; background: var(--opt); color: var(--fg); font: 500 .95rem var(--sans); padding: 10px 18px; cursor: pointer }
+.btn:hover:not(:disabled) { background: var(--opt-hover) }
+.btn.primary, .btn.primary:hover:not(:disabled) { background: var(--accent); color: var(--on-accent) }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08) }
+.btn:disabled { opacity: .45; cursor: default }
+.btn.quiet, .btn.quiet:hover:not(:disabled) { background: none; padding-inline: 0; color: var(--muted) }
+.btn.quiet:hover:not(:disabled) { color: var(--fg) }
+.score { display: flex; flex-direction: column; gap: 4px }
+.score b { font-size: 2.6rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums }
+.verdict.ok { color: var(--good) } .verdict.no { color: var(--bad) } .verdict.sub { color: var(--muted) }
+.score .fine { color: var(--muted); font-size: .85rem; margin-top: 4px; max-width: 60ch }
+#sheet h2 { margin-top: 8px }
+.askc, .plan { color: var(--muted); font-size: .9rem }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer }
+.askc textarea, .plan textarea { display: block; margin-top: 8px }
+.group { display: flex; flex-direction: column; gap: 10px }
+.drow { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 3.5rem; gap: 16px; align-items: center; font-size: .95rem }
+.bar { height: 6px; background: var(--fill); border-radius: 3px; overflow: hidden }
+.bar i { display: block; height: 100%; background: var(--accent) }
+.bar i.low { background: var(--bad) }
+.drow .n { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums }
+.review { display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0; list-style: none }
+.review summary { cursor: pointer; padding: 8px 0; display: flex; gap: 12px; list-style: none; font-size: .95rem }
+.review summary::-webkit-details-marker { display: none }
+.review .mark { flex: none; width: 1rem; font-weight: 600 }
+.review .ok .mark { color: var(--good) } .review .no .mark { color: var(--bad) }
+.review .body { padding: 0 0 16px 28px; display: flex; flex-direction: column; gap: 6px; font-size: .92rem }
+.review .small { color: var(--muted); font-size: .85rem }
+.review .yours { color: var(--bad) } .review .ans { color: var(--good) } .review .w { color: var(--muted) }
+textarea { width: 100%; font: .85rem var(--mono); background: var(--opt); color: var(--fg); border: 0; border-radius: 6px; padding: 10px }
+@media (max-width: 480px) { .panel { padding: 18px 16px 20px; margin-inline: -4px } .drow { grid-template-columns: 1fr 3.5rem } .drow .bar { grid-column: 1 / -1; grid-row: 2 } .review .body { padding-left: 0 } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <h1 class="brand">CCAR-P Practice Test</h1>
+    <nav class="tabs" aria-label="Main">
+      <div class="group" id="sets" role="group" aria-label="Question set"></div>
+      <a href="/playground/cca/pro/guide/">Study guide</a>
+      <a href="/playground/cca/">Foundations test</a>
+    </nav>
+  </header>
+  <main class="test">
+    <div class="intro">
+      <p class="set-note" id="set-note"></p>
+      <label class="area" id="area-wrap" hidden>Area <select id="area"></select></label>
+    </div>
+    <div class="panel">
+      <div class="progress" id="progress" aria-hidden="true"></div>
+      <div id="sheet" aria-live="polite"></div>
+    </div>
+  </main>
+  <footer>
+    <div>
+      <h2>Study material</h2>
+      <ul>
+        <li><a href="/playground/cca/pro/guide/">Our study guide</a>, one page per area</li>
+        <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">Official exam guide</a> (PDF, v1.1)</li>
+        <li><a href="https://www.claude.com/blog/four-role-based-claude-certifications" target="_blank" rel="noopener">Claude certifications</a> and the <a href="https://anthropic-partners.skilljar.com/page/faq-certifications" target="_blank" rel="noopener">certification FAQ</a></li>
+        <li><a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener">Anthropic Academy</a></li>
+        <li><a href="https://platform.claude.com/docs/en/home" target="_blank" rel="noopener">Claude</a>, <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code</a> and <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP</a> docs</li>
+      </ul>
+    </div>
+    <div>
+      <h2>About</h2>
+      <p>Unofficial questions written with Claude, aligned with exam guide v1.1 (CCAR-P, effective 7 December 2026) and checked against the docs on 2 December 2026.</p>
+      <p id="store-note">Progress is saved in this browser.</p>
+      <p class="made">Made by <a href="https://rubberduck.no" target="_blank" rel="noopener">Rubberduck</a> ❤️ with Claude</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+const P = "https://platform.claude.com/docs/en/", C = "https://code.claude.com/docs/en/", E = "https://www.anthropic.com/engineering/", M = "https://modelcontextprotocol.io/";
+const Q = [{"d":0,"t":"1.1","s":null,"q":"A bank wants Claude to handle refund requests. Refunds under $30 are reversible and low risk. Refunds above $2,000 involve fraud checks and legal accountability. Which split is best?","o":["Claude resolves the small refunds on its own and prepares a case summary; a person approves the large ones.", "Claude decides every refund, and a person audits a sample once a month.", "A person handles every refund; Claude only answers general questions.", "Claude approves large refunds when it reports high confidence in its decision."],"w":"Delegate by reversibility, stakes and accountability. Small, reversible refunds can run automatically; large ones keep a human owner, with Claude doing the preparation. Self-reported confidence is not a control, and sending everything to a person gives up the benefit on low-risk work.","l":[["Building effective agents",E+"building-effective-agents"]]},
+{"d":0,"t":"1.2","s":null,"q":"A design lets users upload PDFs. One agent extracts fields and writes them to a shared database through a single service account, and a results page reads from that database. Tenants must never see each other's data. Which part of the design breaks that requirement?","o":["The shared service account reads and writes without tenant scoping, so one tenant's query can return another tenant's rows.", "The upload step, because PDFs can be large.", "The agent, because one model call cannot extract several fields.", "The results page, because it shows too many rows at once."],"w":"Access control has to hold at the data layer. A shared account with no tenant filter fails the stated trust condition first, whatever the load. The other options are performance or capability worries that the scenario does not raise.","l":[["Building effective agents",E+"building-effective-agents"]]},
+{"d":0,"t":"1.3","s":null,"q":"An insurer must process each claim with the same five steps, log every step for auditors, and keep model discretion to a minimum. Which pattern fits?","o":["A workflow in which code runs the five steps in order and calls Claude within each one.", "An autonomous agent that plans its own steps and decides when it is done.", "A group of subagents that debate and vote on each claim.", "One long prompt that describes all five steps and lets Claude run them in a single reply."],"w":"When the steps are fixed and must be auditable, let code own the control flow and use Claude inside each step. An agent chooses its own steps, which is the opposite of what the auditors need.","l":[["Building effective agents",E+"building-effective-agents"]]},
+{"d":0,"t":"1.4","s":null,"n":2,"q":"An orchestrator splits a 200-page contract review across subagents by page range. Reviews miss clauses that depend on definitions from earlier pages. Which changes address this? Select TWO.","o":["Split by section or clause type, and give every subagent the definitions section.", "Add a synthesis step that checks cross-references and flags any that stay unresolved.", "Raise <code>max_tokens</code> for each subagent.", "Let the subagents read each other's context directly.", "Use a larger model for the orchestrator only."],"w":"The failure is at the task boundary: the subagents lack the context they need and nothing checks the joins. Fix the split, pass what each one needs in its prompt, and verify cross-references at synthesis. <code>max_tokens</code> limits output, and subagents do not share context.","l":[["How we built our multi-agent research system",E+"multi-agent-research-system"],["Subagents in the Agent SDK",C+"agent-sdk/subagents"]]},
+{"d":0,"t":"1.5","s":null,"q":"Your SLA ceiling is 4 seconds at p95 and $0.05 per ticket. Proposal A drafts replies for human agents: 20% less handling time, 3 s p95, $0.02 per ticket. Proposal B resolves tickets on its own: an estimated 35% deflection, but 7 s p95 and $0.15 per ticket. Which do you pick?","o":["A, because it delivers a measurable gain inside both ceilings.", "B, because its upside is larger.", "Both, because the gains add up.", "Neither, until a faster model exists."],"w":"Choose the option with the best measurable outcome that stays under the stated cost and SLA ceilings. B misses both, so a bigger projected gain does not rescue it.","l":[["Define success criteria",P+"test-and-evaluate/define-success"]]},
+{"d":0,"t":"1.6","s":null,"q":"A healthcare customer must keep prompts in one EU region and buys all AI through Amazon Bedrock under an existing agreement. Your design uses a feature that is in beta on the Anthropic API. What do you do first?","o":["Check whether the feature is available on Bedrock in that region, and redesign or renegotiate if it is not.", "Use the Anthropic API for everything, since new features arrive there first.", "Assume the surfaces have the same features and proceed.", "Send only the beta feature's requests to the Anthropic API, with the same patient data."],"w":"Residency and contract constraints decide the surface. Feature availability can differ between surfaces, so verify it before committing. Moving patient data to another surface breaks the stated constraints.","l":[["Claude on Amazon Bedrock",P+"build-with-claude/claude-on-amazon-bedrock"]]},
+{"d":1,"t":"2.1","s":null,"q":"A moderation step sorts 5 million short messages a day into six labels. p95 latency must stay under 400 ms and the budget is tight. On your eval set the smallest tier is within one point of the largest. Which tier do you choose?","o":["The smallest tier, because it meets quality at the lowest latency and cost.", "The largest tier, because it is the safest choice.", "The middle tier, because it balances everything.", "The largest tier, with every response cached."],"w":"Pick the cheapest tier that clears the quality bar. Short, varied messages will not repeat, so caching responses does not help, and the largest tier costs more and is slower for no measured gain.","l":[["Models overview",P+"about-claude/models/overview"]]},
+{"d":1,"t":"2.2","s":null,"q":"A support bot's system prompt says only \"Be helpful and professional.\" Replies vary in length, the bot sometimes promises refunds it cannot give, and it answers unrelated questions. What is the best revision?","o":["State the scope (billing questions), what it may and may not promise, the reply format and length, and what to do when a question is out of scope.", "Write the rules in capital letters and add \"NEVER\" before each.", "Add twenty example conversations that cover every possible case.", "Set the temperature to zero."],"w":"The prompt is underspecified on scope, format and behaviour. Name them clearly without boxing in legitimate variation. Capital letters add noise, twenty examples over-constrain, and temperature does not add missing instructions.","l":[["Prompting best practices",P+"build-with-claude/prompt-engineering/claude-prompting-best-practices"]]},
+{"d":1,"t":"2.3","s":null,"q":"Claude extracts invoice fields correctly 90% of the time. Most failures are invoices with ambiguous dates such as 03/04/2026. What is the cheapest effective change?","o":["Add two or three examples of ambiguous dates with the correct reading and a short reason.", "Ask for step-by-step reasoning on every field, on every invoice.", "Switch to the largest tier for all invoices.", "Tell the model to \"be careful with dates\"."],"w":"Few-shot examples are the targeted fix for an ambiguous-case failure and cost few tokens. Reasoning on every field and a bigger tier spend more than the problem needs, and a vague warning adds no information.","l":[["Use examples (multishot prompting)",P+"build-with-claude/prompt-engineering/multishot-prompting"]]},
+{"d":1,"t":"2.4","s":null,"q":"Each call sends a 12,000-token policy document followed by the user's question. The prompt starts with <code>Current time: &lt;timestamp&gt;</code>. The cache hit rate is close to zero. What is the fix?","o":["Move the timestamp after the policy document and place the cache breakpoint after the policy.", "Raise <code>max_tokens</code>.", "Put the user's question first so that it is cached.", "Place the breakpoint at the very end of the prompt."],"w":"The cache matches a prefix. A timestamp at the start changes every call and invalidates everything after it. Stable content goes first, dynamic content last, with the breakpoint after the stable part.","l":[["Prompt caching",P+"build-with-claude/prompt-caching"]]},
+{"d":1,"t":"2.5","s":null,"n":2,"q":"A coding agent works for several hours. Its context fills with old test output, and it forgets decisions it made early on. Which TWO changes help most?","o":["Turn on context editing so stale tool results are cleared.", "Save key decisions with the memory tool and read them back when needed.", "Set reasoning effort to the maximum so it remembers more.", "Restart the agent every ten minutes with no handoff.", "Move all tool output into the system prompt."],"w":"Context editing removes what is no longer useful, and the memory tool keeps what must survive. Effort does not extend memory, a restart with no handoff loses everything, and a system prompt full of tool output makes the problem worse.","l":[["Context editing",P+"build-with-claude/context-editing"],["Memory tool",P+"agents-and-tools/tool-use/memory-tool"]]},
+{"d":2,"t":"3.1","s":null,"q":"A code-review subagent has these tools: read repository, write repository, run shell, send email and query the production database. It only comments on pull requests. What do you do?","o":["Give it read access to the diff and a comment tool, and remove the rest.", "Keep all tools and add \"only use the tools you need\" to the prompt.", "Keep repository read and write, and remove only email.", "Move every credential to a shared account that the reviewer controls."],"w":"Least privilege means each agent gets only the tools its role needs, scoped narrowly. A prompt line is not a control, and every extra tool adds context cost and attack surface.","l":[["Writing effective tools for agents",E+"writing-tools-for-agents"]]},
+{"d":2,"t":"3.2","s":null,"q":"An MCP server for the HR system runs with an admin token. Any employee can ask the agent about salaries. What is the main risk, and what is the fix?","o":["The agent acts with admin rights for any user (a confused deputy). Pass the user's identity and enforce their permissions at the server.", "The token lives too long. Rotate it every month.", "Only prompt injection matters here. Add a system prompt rule.", "The token is visible. Put it in the system prompt so that it is hidden."],"w":"The problem is privilege, not secrecy: whoever can talk to the agent borrows the admin token. Check the user's rights at the server. Rotation helps hygiene but not this, and a system prompt is the wrong place for a secret.","l":[["MCP architecture overview",M+"docs/learn/architecture"]]},
+{"d":2,"t":"3.3","s":null,"q":"A legal Q&A system is accurate enough, but p95 latency is 14 seconds against a 6-second target. It retrieves 40 passages and uses the largest tier. Which change relieves the binding constraint at the least cost to accuracy?","o":["Cache the stable prefix, keep only the top reranked passages, and test a smaller tier on the eval set.", "Retrieve 80 passages to improve recall.", "Raise the reasoning effort so each answer is checked.", "Remove citations to shorten the output."],"w":"Latency is the binding constraint, so reduce what each call has to read and compute, then verify quality on the eval set. More passages and more effort add latency, and dropping citations removes a quality feature.","l":[["Prompt caching",P+"build-with-claude/prompt-caching"],["Effort",P+"build-with-claude/effort"]]},
+{"d":2,"t":"3.4","s":null,"q":"Overnight an agent's email tool began returning <code>200 OK</code> with an empty body. The agent reported \"sent\" for 3,000 emails and none left the system. Which monitoring would have caught it?","o":["Outcome checks that compare tool calls with downstream effects, such as delivered counts, and alert on a mismatch.", "Alerts on the tool's HTTP error rate.", "A dashboard of token usage per hour.", "A weekly sample of conversations to check tone."],"w":"Nothing failed at the HTTP level, so error-rate alerts stay quiet. Monitor the outcome: did the thing the agent claims to have done actually happen?","l":[["Building effective agents",E+"building-effective-agents"]]},
+{"d":2,"t":"3.5","s":null,"q":"A company has 20 million support articles that rarely change, around 200 recurring question types, and a 2-second latency target. Which retrieval architecture fits?","o":["A pre-built RAG pipeline with contextual retrieval, hybrid search and reranking.", "The whole corpus in context.", "Agentic search with tools only, with no index.", "A single large prompt that holds the 200 most common answers."],"w":"A large, stable corpus with predictable queries and a tight latency target favours an index built ahead of time. Twenty million articles cannot fit in context, and agentic search over an unindexed corpus is slower per query.","l":[["Long context prompting tips",P+"build-with-claude/prompt-engineering/long-context-tips"]]},
+{"d":2,"t":"3.6","s":null,"q":"An internal tool with six operations must be usable from Claude Code, a chat app and a custom agent. Which connection mechanism fits?","o":["Expose it once as an MCP server that every client can use.", "Write a separate custom integration for each client.", "Paste the API documentation into each system prompt.", "Hand off to another agent for every call."],"w":"MCP is the standard way to expose one tool interface to many clients. Per-client integrations multiply the maintenance, and pasting docs into prompts does not give the model a callable tool.","l":[["Connect Claude Code to tools via MCP",C+"mcp"]]},
+{"d":2,"t":"3.8","s":null,"q":"Your agent calls a <code>create_shipment</code> tool. The API sometimes returns <code>503</code> after it has already created the shipment, and retries produce duplicates. What is the fix?","o":["Send an idempotency key per intended shipment, so a retry returns the same one.", "Disable retries.", "Retry faster, so the second call lands before the first completes.", "Ask the model to check whether it already created the shipment before retrying."],"w":"Retrying is right for transient errors, but side-effecting tools need idempotency so a retry cannot repeat the effect. Disabling retries trades duplicates for lost work, and asking the model is not deterministic.","l":[["Errors",P+"api/errors"],["Rate limits",P+"api/rate-limits"]]},
+{"d":3,"t":"4.1","s":null,"q":"After a release, a RAG assistant gave confident answers that cited documents which did not contain the claim. The eval suite measured similarity to a gold answer and latency. Which dimension was missing?","o":["Groundedness: whether each claim is supported by the retrieved sources.", "Cost per query.", "Output length.", "More cases of the same similarity metric."],"w":"Similarity to a gold answer can pass while citations are invented. A groundedness check on claim and source would have caught it before release.","l":[["Reduce hallucinations",P+"test-and-evaluate/strengthen-guardrails/reduce-hallucinations"]]},
+{"d":3,"t":"4.2","s":null,"q":"You must decide whether a cheaper tier can take over invoice processing. What should the evaluation use?","o":["Real invoice samples that match the deployed mix, scored on whether the booked fields are correct, plus edge cases.", "Public benchmark scores for both tiers.", "A judge's rating of how well the replies are written.", "Latency alone."],"w":"Derive the criterion from the business outcome: correct fields on the documents you actually receive. Benchmarks and writing quality do not measure that, and latency says nothing about correctness.","l":[["Create strong empirical evaluations",P+"test-and-evaluate/develop-tests"]]},
+{"d":3,"t":"4.3","s":null,"q":"Your LLM judge compares two answers and picks the first one 70% of the time. Human reviewers split evenly. Which correction fits?","o":["Run every pair twice with the order swapped, and count only wins that hold in both orders.", "Tell the judge to be more careful.", "Make the rubric longer.", "Use the same model that wrote the answers as the judge."],"w":"That is position bias. Swapping the order and requiring a consistent result removes it. Using the answering model as judge adds self-preference bias.","l":[["Create strong empirical evaluations",P+"test-and-evaluate/develop-tests"]]},
+{"d":3,"t":"4.4","s":null,"q":"You compare prompts A and B on 40 cases. The budget is 400 model calls in total. Which design gives an interpretable comparison?","o":["Run both prompts on all 40 cases, five trials each, and compare per-case means and the spread.", "Run A on 20 cases and B on the other 20, once each.", "Run each prompt on all 40 cases once, and pick the higher score.", "Run each prompt 20 times on 10 cases."],"w":"Use the same cases for both configurations and repeat each one, so the effect of the prompt can be separated from run-to-run variance. Different cases per prompt, or a single run, confuse the two.","l":[["Create strong empirical evaluations",P+"test-and-evaluate/develop-tests"]]},
+{"d":3,"t":"4.5","s":null,"q":"A trace shows a user asking about a refund policy. The retrieval step returned documents about shipping, and the model answered with a plausible but invented policy. What is the root cause and fix?","o":["A retrieval failure that led to a hallucination. Fix retrieval, and make the model say so when it finds nothing relevant.", "A model mismatch. Move to a larger tier.", "A prompt failure. Add \"be accurate\" to the system prompt.", "A tool error. Add retries to the search call."],"w":"Read the trace: the right context never arrived. Fix the stage that failed, and handle the empty case explicitly. A bigger model would still be answering without the policy.","l":[["Reduce hallucinations",P+"test-and-evaluate/strengthen-guardrails/reduce-hallucinations"]]},
+{"d":3,"t":"4.7","s":null,"q":"A model version you use will be retired in ten weeks. The replacement regresses on 4% of your eval cases, mostly format errors. What is the best response?","o":["Keep the current version pinned, fix the prompts for the format errors, re-baseline the evals on the new version, and migrate before the date.", "Switch immediately and accept the regression.", "Ignore it, because newer versions are always better.", "Wait until after the retirement date and then react."],"w":"Use the timeline: pin so production stays stable, re-tune prompts against the observed regressions, re-baseline, and cut over with margin. Waiting for retirement removes the choice.","l":[["Models overview",P+"about-claude/models/overview"]]},
+{"d":4,"t":"5.1","s":null,"q":"Users try to misuse a coding assistant to produce malware through a tool that runs code. You cannot block all code requests. Where should the control sit?","o":["At the execution tool: run code in a sandbox with no network and resource limits, and screen requests for clear misuse.", "In one line of the system prompt.", "Block every request that involves code.", "A check on the reply text after the code has run."],"w":"Put the control where the misuse path passes, and keep the legitimate use working. A sandbox limits what any code can do, and screening adds another layer. A prompt line alone is not enforced, and blocking all code breaks the product.","l":[["Mitigate jailbreaks and prompt injections",P+"test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"]]},
+{"d":4,"t":"5.2","s":null,"n":2,"q":"A research agent reads web pages and has a tool that sends email. Which TWO controls best reduce prompt-injection risk?","o":["Treat page content as data, and require human approval for any email to a new recipient.", "Remove the email tool, or restrict it to a fixed list of recipients.", "Tell the model to ignore instructions in pages, as the only control.", "Summarise each page with the same model, then trust the summary.", "Visit only well-known websites."],"w":"Injected text on a page can steer the agent. Stop it from acting on untrusted content: limit what the tools can do and gate sensitive actions. A prompt reminder helps but is not a control, and a summary by the same model can carry the injection along.","l":[["Mitigate jailbreaks and prompt injections",P+"test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"]]},
+{"d":4,"t":"5.3","s":null,"q":"A public chatbot can call a refund tool. Which risk deserves the top ranking?","o":["Manipulation of the refund tool by any user: high impact and reachable by anyone.", "Token cost of long conversations.", "Small differences in tone between replies.", "A model version being retired next year."],"w":"Rank by exposure: how likely and how damaging, for this deployment. A tool that moves money, reachable by the public, is the largest attack surface here. The others are real but smaller.","l":[["Mitigate jailbreaks and prompt injections",P+"test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"]]},
+{"d":4,"t":"5.4","s":null,"q":"An agent drafts supplier payments and can submit them. Most are under $500 to known suppliers. Where does the human checkpoint belong?","o":["Before submission for payments above a threshold or to new payees; small payments to known payees run with an audit log.", "After submission, as a weekly review of all payments.", "Before every payment, whatever its size.", "Nowhere, because the model can say when it is unsure."],"w":"Gate before the irreversible action and base the gate on stakes. That keeps the high-risk path safe without stalling the routine one. A review after the fact cannot undo a payment.","l":[["Building effective agents",E+"building-effective-agents"]]},
+{"d":4,"t":"5.5","s":null,"q":"A regulated customer must show that EU personal data stays in the EU and is not retained by the provider. Which set of controls evidences that?","o":["An EU-region deployment, a zero-data-retention arrangement, PII redaction before calls where possible, and audit logs.", "A privacy statement in the system prompt.", "Encryption in your own app only.", "Deleting conversations once a month."],"w":"Pick controls that produce evidence for the obligation: where data is processed, whether it is kept, what is sent, and who did what. A statement in a prompt proves nothing.","l":[["Claude on Amazon Bedrock",P+"build-with-claude/claude-on-amazon-bedrock"]]},
+{"d":4,"t":"5.6","s":null,"q":"A resume screener passes one group less often. You replace only the name in identical resumes, and the pass rate stays the same. What is the most likely conclusion and next step?","o":["The name is not driving it. Compare the groups' data and proxy features, and check that the eval set is representative.", "There is no bias, so close the investigation.", "Remove the group variable from the dataset and consider it fixed.", "Add \"be fair\" to the prompt."],"w":"A counterfactual test that changes only the attribute shows whether the attribute drives the result. When it does not, the source is elsewhere: data distribution, proxy features or evaluation design. Dropping a column does not remove proxies.","l":[["Create strong empirical evaluations",P+"test-and-evaluate/develop-tests"]]},
+{"d":5,"t":"6.1","s":null,"q":"Discovery notes say: \"The assistant must always give the correct answer to tax questions, and responses must be identical for identical inputs.\" What do you do?","o":["Flag both as unsupportable, and propose a measured accuracy target, human review for high-risk cases and validation for consistency.", "Accept both and set the temperature to zero.", "Accept both and add a disclaimer in the footer.", "Reject the project."],"w":"Absolute promises about correctness and identical output are not something the architecture can guarantee. Turn them into targets you can measure, with a human fallback where the cost of error is high.","l":[["Define success criteria",P+"test-and-evaluate/define-success"]]},
+{"d":5,"t":"6.2","s":null,"q":"A draft architecture decision record says: \"We chose the largest tier because it is the most accurate, so errors will be rare.\" The stakeholder constraint is a cost ceiling. Which revision is best?","o":["State measured accuracy and cost per ticket for each tier against the ceiling, plus the residual error rate and its mitigation.", "Add that the model is state of the art.", "Remove the cost section.", "Add a guarantee that errors will not occur."],"w":"A good ADR addresses the stakeholder constraint and makes the trade-off and the remaining risk explicit, using measured numbers instead of certainty about model behaviour.","l":[["Define success criteria",P+"test-and-evaluate/define-success"]]},
+{"d":5,"t":"6.3","s":null,"q":"A handoff package has an architecture diagram, the repository link and the prompt files. The operations team will run the system. What is the most important missing piece?","o":["A runbook with alerts, rollback steps, owners, quotas, model deprecation dates and how to re-run the evals.", "More detail on how the model was trained.", "A larger version of the architecture diagram.", "The author's phone number."],"w":"The receiving team needs what lets them operate and change the system: what to watch, what to do when it breaks, and what changes on a schedule such as model retirement.","l":[["Models overview",P+"about-claude/models/overview"]]},
+{"d":6,"t":"7.1","s":null,"q":"One team built a Claude Code workflow: a skill, a hook that blocks secrets in commits, and an MCP configuration. How do you roll it out to 40 teams so the hook cannot be skipped?","o":["Package it as a plugin in the organisation's marketplace and enforce the hook through managed settings.", "Email the files and ask each team to copy them.", "Put the hook in each developer's personal settings.", "Describe it in each repository's CLAUDE.md."],"w":"A plugin bundles what the team proved and is easy to distribute. What must always hold, such as the hook, is enforced centrally. CLAUDE.md is guidance, and personal settings can be changed by each user.","l":[["Plugins",C+"plugins"],["Settings",C+"settings"]]},
+{"d":6,"t":"7.2","s":null,"q":"A CI job should fix lint errors and run the tests, nothing else, with no person present. Which configuration fits?","o":["A headless run with an allow list for file edits and the lint and test commands, everything else denied, on a sandboxed runner.", "<code>bypassPermissions</code> on the shared runner.", "Default mode, where a person approves each prompt.", "Plan mode, so that it can only read."],"w":"Unattended runs need hard limits: narrow allowed tools, a deny list and isolation. <code>bypassPermissions</code> removes the checks, default mode would wait forever for a person, and plan mode cannot make the fixes.","l":[["Permissions",C+"permissions"],["Run Claude Code programmatically (headless)",C+"headless"],["Sandboxing",C+"sandboxing"]]},
+{"d":6,"t":"7.3","s":null,"q":"A team's pull requests are mostly AI-written, reviewed by another AI agent and then merged automatically. Which control keeps a human owner for the code?","o":["Require a named human reviewer to approve before merge, and keep the AI review as an extra signal.", "Add a second AI reviewer.", "Require longer pull request descriptions.", "Ask the AI to label the lines it wrote."],"w":"Accountability means a person who understands the change and is answerable for it. Another AI reviewer or a label does not give anyone that ownership.","l":[["Best practices for Claude Code",C+"best-practices"]]}];
+const DOMAINS = ["Solution design", "Models & prompting", "Integration", "Evaluation", "Governance & safety", "Stakeholders", "Dev enablement"];
+const WEIGHTS = [18, 13, 21, 17, 16, 7, 8];
+const QUICK_QUOTA = [5, 3, 5, 4, 4, 2, 2];
+const ANCHORS = ["design", "prompting-context", "integration", "evaluation", "governance", "stakeholders", "enablement"];
+const SCENARIOS = ["", "Customer support agent", "Claude Code for a team", "Multi-agent research", "Developer tools", "Claude Code in CI", "Data extraction"];
+const GUIDE = "/playground/cca/pro/guide/";
+const AREA_HASH = ANCHORS;
+const KEY = "ccap-bank-v1";
+// Statistikk via /t.js (rubberduck.no). Gjør ingenting hvis skriptet ikke er lastet eller sporing er slått av.
+const track = (e, l) => { try { window.rdTrack && window.rdTrack(e, l); } catch (x) {} };
+const LETTERS = "ABCDE";
+const SETS = [
+  { id: "quick", label: "Quick 25", hash: "quick" },
+  { id: "all", label: "All questions", hash: "all" }
+];
+let ST, S, focusNext = null;
+
+const nOf = q => q.n || 1;
+const setInfo = id => SETS.find(s => s.id === id);
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function quickIds() {
+  const picked = [];
+  QUICK_QUOTA.forEach((k, d) => picked.push(...shuffle(Q.map((q, i) => i).filter(i => Q[i].d === d && Q[i].t)).slice(0, k)));
+  const order = shuffle(picked), first = {};
+  order.forEach((qi, pos) => { const s = Q[qi].s; if (s && !(s in first)) first[s] = pos; });
+  const key = (qi, pos) => Q[qi].s ? first[Q[qi].s] : pos;
+  return order.map((qi, pos) => ({ qi, pos, k: key(qi, pos) })).sort((a, b) => a.k - b.k || a.pos - b.pos).map(x => x.qi);
+}
+function idsFor() {
+  if (ST.set === "quick") return quickIds();
+  return shuffle(Q.map((q, i) => i).filter(i => ST.area === "all" || Q[i].d === +ST.area));
+}
+function fresh(only) {
+  const ids = only && only.length ? shuffle(only) : idsFor();
+  return { order: ids, perm: Object.fromEntries(ids.map(i => [i, shuffle(Q[i].o.map((_, k) => k))])), pos: 0, pick: {}, shown: {}, done: false, full: !(only && only.length) };
+}
+function validPick(qi, v) {
+  const n = nOf(Q[qi]), max = Q[qi].o.length;
+  if (n === 1) return Number.isInteger(v) && v >= 0 && v < max;
+  return Array.isArray(v) && v.every(x => Number.isInteger(x) && x >= 0 && x < max) && new Set(v).size === v.length && v.length <= n;
+}
+function valid(s) {
+  if (!s || !Array.isArray(s.order) || !s.order.length || new Set(s.order).size !== s.order.length) return false;
+  if (!s.order.every(i => Number.isInteger(i) && Q[i])) return false;
+  if (!Number.isInteger(s.pos) || s.pos < 0 || s.pos >= s.order.length) return false;
+  if (!s.perm || !s.order.every(i => Array.isArray(s.perm[i]) && s.perm[i].length === Q[i].o.length && [...s.perm[i]].sort().join() === Q[i].o.map((_, k) => k).join())) return false;
+  if (!s.pick || typeof s.pick !== "object" || !s.shown || typeof s.shown !== "object") return false;
+  return Object.entries(s.pick).every(([qi, v]) => Q[qi] && validPick(+qi, v));
+}
+const slot = () => ST.set === "quick" ? "quick" : "all:" + ST.area;
+function save() {
+  let ok = true;
+  try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { ok = false; }
+  document.getElementById("store-note").textContent = ok ? "Progress is saved in this browser." : "This browser isn't saving progress, so a reload starts over.";
+}
+function load() {
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!st || !SETS.some(s => s.id === st.set) || !(st.area === "all" || ["0", "1", "2", "3", "4", "5", "6"].includes(st.area)) || !st.runs || typeof st.runs !== "object") st = { set: "quick", area: "all", runs: {} };
+  const h = (location.hash || "").slice(1), fromHash = SETS.find(s => s.hash === h), ai = AREA_HASH.indexOf(h);
+  if (fromHash) st.set = fromHash.id;
+  if (ai >= 0) { st.set = "all"; st.area = String(ai); }
+  return st;
+}
+function current() {
+  const k = slot();
+  if (!valid(ST.runs[k])) ST.runs[k] = fresh();
+  return ST.runs[k];
+}
+function syncHash() { try { history.replaceState(null, "", "#" + (ST.set === "all" && ST.area !== "all" ? AREA_HASH[+ST.area] : setInfo(ST.set).hash)); } catch (e) {} }
+
+const $ = id => document.getElementById(id);
+$("sets").innerHTML = SETS.map(s => `<button data-s="${s.id}" aria-pressed="false">${s.label}</button>`).join("");
+$("sets").querySelectorAll("button").forEach(b => b.onclick = () => { if (ST.set !== b.dataset.s) { ST.set = b.dataset.s; S = current(); syncHash(); focusNext = "#qtext"; save(); render(); } });
+$("area").innerHTML = `<option value="all">All areas</option>` + DOMAINS.map((d, i) => `<option value="${i}">${d} (${WEIGHTS[i]}%)</option>`).join("");
+$("area").onchange = () => { ST.area = $("area").value; S = current(); syncHash(); save(); render(); };
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1), f = SETS.find(s => s.hash === h), ai = AREA_HASH.indexOf(h); if (ai >= 0) { ST.set = "all"; ST.area = String(ai); } else if (f) { ST.set = f.id; if (f.id === "all") ST.area = "all"; } else return; S = current(); save(); render(); });
+function replace(s) { ST.runs[slot()] = S = s; focusNext = "#qtext"; save(); render(); }
+
+function correct(qi) {
+  const q = Q[qi], p = S.pick[qi], n = nOf(q);
+  if (n === 1) return p === 0;
+  return Array.isArray(p) && p.length === n && p.every(x => x < n);
+}
+function answered(qi) { const p = S.pick[qi], n = nOf(Q[qi]); return n === 1 ? p !== undefined : Array.isArray(p) && p.length === n; }
+function where(q) { return (q.s ? SCENARIOS[q.s] + " · " : "") + DOMAINS[q.d]; }
+function links(q) {
+  const own = q.l.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+  own.push(`<a href="${GUIDE}${ANCHORS[q.d]}/">Study guide: ${DOMAINS[q.d]}</a>`);
+  return `<span class="read">Read more: ${own.join(" · ")}</span>`;
+}
+const strip = s => s.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const claudeUrl = t => "https://claude.ai/new?q=" + encodeURIComponent(t);
+function copyText(text, btn, label) {
+  const done = () => { btn.textContent = label; };
+  const fallback = () => { let ta = btn.parentElement.querySelector("textarea"); if (!ta) { ta = document.createElement("textarea"); ta.setAttribute("aria-label", "Prompt to copy"); ta.rows = 6; btn.parentElement.append(ta); } ta.value = text; ta.focus(); ta.select(); btn.textContent = "Select all and copy"; };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+}
+function askPrompt(qi) {
+  const q = Q[qi], perm = S.perm[qi], p = S.pick[qi], letter = oi => LETTERS[perm.indexOf(oi)];
+  const mine = (Array.isArray(p) ? p : [p]).filter(x => x !== undefined).map(letter).join(" and ") || "none";
+  const right = q.o.slice(0, nOf(q)).map((_, oi) => letter(oi)).join(" and ");
+  return ["I'm studying for Anthropic's Claude Certified Architect – Professional exam (CCAR-P, guide v1.1). Help me with this practice question.", "",
+    "Question: " + strip(q.q), ...perm.map((oi, k) => LETTERS[k] + ". " + strip(q.o[oi])), "",
+    "My answer: " + mine, "Correct answer: " + right, "Explanation on the site: " + strip(q.w), "",
+    "Explain why the correct answer is right" + (correct(qi) ? "" : " and why mine is wrong") + ", based on Anthropic's current docs. Then ask me one similar question and wait for my answer."].join("\n");
+}
+function rightText(q) { return q.o.slice(0, nOf(q)).join(" + "); }
+function pickedText(q, p) { if (p === undefined || (Array.isArray(p) && !p.length)) return "none"; return (Array.isArray(p) ? p : [p]).map(i => q.o[i]).join(" + "); }
+
+function renderProgress() {
+  const done = S.done ? S.order.length : S.pos;
+  $("progress").innerHTML = `<i style="width:${Math.round(100 * done / S.order.length)}%"></i>`;
+}
+
+function render() {
+  $("sets").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === ST.set));
+  $("area-wrap").hidden = ST.set !== "all";
+  $("area").value = ST.area;
+  const count = ST.area === "all" ? Q.length : Q.filter(q => q.d === +ST.area).length;
+  $("set-note").textContent = ST.set === "quick"
+    ? "25 questions weighted like the exam. A new mix each run."
+    : `${count} questions in random order. Pick an area to focus on it.`;
+  renderProgress();
+  if (S.done) renderResults(); else renderQuestion();
+  if (focusNext) { const el = document.querySelector(focusNext); if (el) el.focus(); focusNext = null; }
+}
+
+function renderQuestion() {
+  const qi = S.order[S.pos], q = Q[qi], perm = S.perm[qi], n = nOf(q);
+  const picked = S.pick[qi], reveal = !!S.shown[qi];
+  const isSel = oi => n === 1 ? picked === oi : Array.isArray(picked) && picked.includes(oi);
+  const opts = perm.map((oi, k) => {
+    let c = "opt" + (n > 1 ? " multi" : "");
+    if (reveal) { if (oi < n) c += " right"; else if (isSel(oi)) c += " wrong"; }
+    else if (isSel(oi)) c += " sel";
+    const mark = reveal ? (oi < n ? `<span class="tag ok">Correct answer</span>` : (isSel(oi) ? `<span class="tag no">Your answer</span>` : "")) : "";
+    const why = reveal && q.e ? `<span class="optwhy">${q.e[oi]}</span>` : "";
+    return `<li><button class="${c}" data-oi="${oi}" aria-pressed="${isSel(oi)}" ${reveal ? "disabled" : ""}><span class="k">${LETTERS[k]}</span><span class="otext">${q.o[oi]}${mark}${why}</span></button></li>`;
+  }).join("");
+  const last = S.pos === S.order.length - 1;
+  const label = !reveal ? "Check answer" : last ? "See results" : "Next";
+  const ready = answered(qi);
+  $("sheet").innerHTML = `
+    <div class="meta"><span>${where(q)}</span><span>${S.pos + 1} of ${S.order.length}</span></div>
+    <p class="q" id="qtext" tabindex="-1">${q.q}</p>
+    ${n > 1 && !reveal ? `<p class="hint">Select ${n === 2 ? "two" : n}. ${Array.isArray(picked) ? picked.length : 0} of ${n} selected.</p>` : ""}
+    <ul class="opts">${opts}</ul>
+    ${reveal ? `<div class="why"><span><b class="${correct(qi) ? "ok" : "no"}">${correct(qi) ? "Correct." : "Not quite."}</b> ${q.w}</span>${links(q)}<span class="askc">Ask Claude about this question: <button class="linkbtn" id="ask-copy">Copy prompt</button> · <a href="${claudeUrl(askPrompt(qi))}" target="_blank" rel="noopener">Open in Claude</a></span></div>` : ""}
+    <div class="actions"><button class="btn" id="back" ${S.pos === 0 ? "disabled" : ""}>Back</button><button class="btn primary" id="go" ${!ready && !reveal ? "disabled" : ""}>${label}</button></div>`;
+  $("sheet").querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    if (!Object.keys(S.pick).length) track("cca_start", "Pro " + setInfo(ST.set).label + (ST.set === "all" && ST.area !== "all" ? " " + DOMAINS[+ST.area] : ""));
+    const oi = +b.dataset.oi;
+    if (n === 1) S.pick[qi] = oi;
+    else {
+      const cur = Array.isArray(S.pick[qi]) ? S.pick[qi].slice() : [];
+      const at = cur.indexOf(oi);
+      if (at >= 0) cur.splice(at, 1); else if (cur.length < n) cur.push(oi);
+      S.pick[qi] = cur;
+    }
+    focusNext = `.opt[data-oi="${oi}"]`; save(); render();
+  });
+  if (reveal) $("ask-copy").onclick = e => copyText(askPrompt(qi), e.currentTarget, "Copied. Paste it in Claude");
+  $("back").onclick = () => { S.pos--; focusNext = "#qtext"; save(); render(); };
+  $("go").onclick = () => {
+    if (!reveal) { S.shown[qi] = true; focusNext = "#go"; }
+    else if (last) { S.done = true; focusNext = "#score"; const ok = S.order.filter(correct).length; track("cca_score", `Pro ${setInfo(ST.set).label} ${ok} of ${S.order.length}${S.full ? "" : " retry"}`); }
+    else { S.pos++; focusNext = "#qtext"; }
+    save(); render();
+  };
+}
+
+function bars(title, groups) {
+  const rows = groups.map(([name, ids]) => {
+    if (!ids.length) return "";
+    const r = ids.filter(correct).length, p = Math.round(100 * r / ids.length);
+    return `<div class="drow"><span>${name}</span><div class="bar"><i class="${p < 80 ? "low" : ""}" style="width:${Math.max(p, 2)}%"></i></div><span class="n">${r} of ${ids.length}</span></div>`;
+  }).join("");
+  return `<div class="group"><h2>${title}</h2>${rows}</div>`;
+}
+
+function renderResults() {
+  const n = S.order.length, ok = S.order.filter(correct).length, pct = Math.round(100 * ok / n);
+  const setName = setInfo(ST.set).label + (ST.set === "all" && ST.area !== "all" ? " · " + DOMAINS[+ST.area] : "");
+  const byDomain = DOMAINS.map((name, d) => [name, S.order.filter(qi => Q[qi].d === d)]);
+  const missed = S.order.filter(qi => !correct(qi));
+  const planText = [`I'm studying for Anthropic's Claude Certified Architect – Professional exam (CCAR-P, guide v1.1). My practice results (${setName}, ${S.full ? "full run" : "retry of missed"}): ${ok} of ${n} (${pct}%).`,
+    ...byDomain.filter(([, ids]) => ids.length).map(([name, ids]) => `${name}: ${ids.filter(correct).length} of ${ids.length}`), "", "Questions I missed:",
+    ...missed.map(qi => { const q = Q[qi]; return `- [${q.t ? "task " + q.t + ", " : ""}${DOMAINS[q.d]}] ${strip(q.q)} My answer: ${strip(pickedText(q, S.pick[qi]))}. Correct: ${strip(rightText(q))}.`; }), "",
+    "Make me a short study plan for the weakest areas, pointing to the exam guide tasks and Anthropic's docs. Then quiz me on the first topic, one question at a time."].join("\n");
+  const cut = t => t.length > 120 ? t.slice(0, 117) + "…" : t;
+  const planLink = [`I'm studying for Anthropic's Claude Certified Architect – Professional exam (CCAR-P, guide v1.1). My practice results (${setName}): ${ok} of ${n} (${pct}%).`,
+    ...byDomain.filter(([, ids]) => ids.length).map(([name, ids]) => `${name}: ${ids.filter(correct).length} of ${ids.length}`), "", "Questions I missed:",
+    ...missed.map(qi => { const q = Q[qi]; return `- ${q.t ? "Task " + q.t + ", " : ""}${DOMAINS[q.d]}: ${cut(strip(q.q))}`; }), "",
+    "Make me a short study plan for the weakest areas, pointing to the exam guide tasks and Anthropic's docs. Then quiz me on the first topic, one question at a time."].join("\n");
+  const verdict = S.full
+    ? `<span class="verdict ${pct >= 80 ? "ok" : "no"}">${pct}% · ${pct >= 80 ? "At or above our 80% practice target." : "Below our 80% practice target. Study the areas in red, then try again."}</span>`
+    : `<span class="verdict sub">${pct}% on a retry of ${n} question${n === 1 ? "" : "s"}. Take a full run to see where you stand.</span>`;
+  const item = qi => {
+    const q = Q[qi], p = S.pick[qi], good = correct(qi);
+    return `<li class="${good ? "ok" : "no"}"><details ${good ? "" : "open"}><summary><span class="mark">${good ? "✓" : "✗"}</span><span>${q.q}</span></summary>
+      <div class="body"><span class="small">${where(q)}</span>${good ? "" : `<span class="yours">Your answer: ${pickedText(q, p)}</span>`}<span class="ans">Correct: ${rightText(q)}</span><span class="w">${q.w}</span>${links(q)}</div></details></li>`;
+  };
+  $("sheet").innerHTML = `
+    <div class="meta"><span>${setName}</span><span>Results</span></div>
+    <div class="score" id="score" tabindex="-1"><b>${ok} of ${n}</b>${verdict}<span class="fine">80% is our practice target, not a pass prediction. The real exam reports a scaled score from 100 to 1,000 and passes at 720.</span></div>
+    ${bars("By area", byDomain)}
+    <div class="actions"><button class="btn" id="again">${ST.set === "quick" ? "New Quick 25" : "Start a full run"}</button><span class="plan">Make a study plan with Claude: <button class="linkbtn" id="copy">Copy prompt</button> · <a href="${claudeUrl(planLink)}" target="_blank" rel="noopener">Open in Claude</a></span>${missed.length ? `<button class="btn primary" id="retry">Retry the ${missed.length} I missed</button>` : ""}</div>
+    ${missed.length ? `<h2>Missed</h2><ul class="review">${missed.map(item).join("")}</ul>` : ""}
+    ${missed.length < n ? `<h2>Correct</h2><ul class="review">${S.order.filter(correct).map(item).join("")}</ul>` : ""}`;
+  $("again").onclick = () => replace(fresh());
+  if (missed.length) $("retry").onclick = () => replace(fresh(missed));
+  $("copy").onclick = e => copyText(planText, e.currentTarget, "Copied. Paste it in Claude");
+}
+
+ST = load(); S = current(); syncHash();
+save(); render();
+</script>
+</body>
+</html>

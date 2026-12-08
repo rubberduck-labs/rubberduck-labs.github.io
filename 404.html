@@ -398,7 +398,8 @@
           z: 'Vinduet har ingen størrelse, typisk for en nettleser uten skjerm.',
           c: 'Nettleseren fjernstyres via DevTools-protokollen, som Playwright og Puppeteer gjør. Slår også til når noen har DevTools åpent.',
           g: 'Grafikken tegnes i programvare (SwiftShader, llvmpipe) i stedet for på et grafikkort, typisk for en virtuell maskin i skyen.',
-          u: 'Tidssonen er UTC, som på servere. Folk i Norge har Europe/Oslo.'
+          u: 'Tidssonen er UTC, som på servere. Folk i Norge har Europe/Oslo.',
+          s: 'Svarte på robotundersøkelsen med et rent HTTP-kall, uten nettleser. Har den lest llms.txt eller index.md først, ser vi ikke det.'
         };
         function robotLong(s) { return ROBOT_LONG[ROBOT_CODE(s)] || 'Ukjent grunn. Besøket ble registrert før vi lagret hvorfor.'; }
         function deviceCell(tr, v) {

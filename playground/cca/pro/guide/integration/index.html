@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="What to remember about Integration for Claude Certified Architect – Professional.">
+<title>Integration – CCAR-P Study Guide</title>
+<script src="/t.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #fbfbfa; --panel: #f1f1ee; --opt: #ffffff; --opt-hover: #f6f6f3; --fill: #ebebe8; --line: #e2e2de;
+  --fg: #1c1c1a; --muted: #67675f; --accent: #2b50d6; --on-accent: #ffffff;
+  --good: #186638; --good-fill: #e1f0e6; --bad: #b3392d; --bad-fill: #f7e3df;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151514; --panel: #1d1d1b; --opt: #262624; --opt-hover: #2d2d2a; --fill: #2f2f2c; --line: #2c2c29;
+  --fg: #ececea; --muted: #a0a09a; --accent: #8aa2ff; --on-accent: #10131f;
+  --good: #72cf98; --good-fill: #1a2d20; --bad: #f0907f; --bad-fill: #361d19; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #151514; --panel: #1d1d1b; --opt: #262624; --opt-hover: #2d2d2a; --fill: #2f2f2c; --line: #2c2c29;
+  --fg: #ececea; --muted: #a0a09a; --accent: #8aa2ff; --on-accent: #10131f;
+  --good: #72cf98; --good-fill: #1a2d20; --bad: #f0907f; --bad-fill: #361d19; color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-padding-top: 16px }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans);
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px }
+a { color: var(--accent); text-underline-offset: 2px }
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+code { font: .9em var(--mono); background: var(--fill); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
+.brand { font-size: 1.1rem; font-weight: 600; line-height: 1.3; margin: 0; color: var(--fg); text-decoration: none }
+a.brand:hover { color: var(--accent) }
+.tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px }
+.tabs .group { display: contents }
+.tabs a, .tabs button { background: none; border: 0; padding: 4px 0; font: 500 .95rem var(--sans); color: var(--muted); cursor: pointer; text-decoration: none; border-bottom: 2px solid transparent }
+.tabs a:hover, .tabs button:hover { color: var(--fg) }
+.tabs [aria-pressed="true"], .tabs [aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent) }
+
+h1 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; margin: 0 }
+h2 { font-size: 1.05rem; font-weight: 600; margin: 0 }
+.lead { color: var(--muted); margin: 6px 0 0 }
+
+footer { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 40px; color: var(--muted); font-size: .9rem; padding-top: 20px; border-top: 1px solid var(--line) }
+footer h2 { color: var(--fg); font-size: .95rem; margin-bottom: 8px }
+footer p { margin: 0 0 8px }
+footer ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px }
+footer .made { color: var(--fg) }
+@media (max-width: 600px) { footer { grid-template-columns: 1fr } }
+@media (max-width: 480px) { body { padding-block: 20px 48px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+
+.topics { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; margin-top: -12px }
+.topics a { color: var(--muted); text-decoration: none; padding: 2px 0; border-bottom: 2px solid transparent }
+.topics a:hover { color: var(--fg) }
+.topics a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent) }
+main { display: flex; flex-direction: column; gap: 28px }
+.weight { color: var(--muted); font-weight: 500; font-size: 1rem; margin-left: 8px }
+section { display: flex; flex-direction: column; gap: 12px }
+.rules { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px }
+.rules li { background: var(--panel); border-radius: 6px; padding: 12px 16px }
+.rules b { font-weight: 600 }
+.pairs { width: 100%; border-collapse: collapse; font-size: .95rem }
+.pairs th { text-align: left; font-weight: 600; padding: 0 12px 8px 0; color: var(--muted); font-size: .85rem }
+.pairs td { padding: 10px 12px 10px 0; vertical-align: top; border-top: 1px solid var(--line) }
+.pairs td:first-child { width: 50% }
+.recall { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
+.recall details { background: var(--panel); border-radius: 6px; padding: 12px 16px }
+.recall summary { cursor: pointer; font-weight: 500 }
+.recall details p { margin: 8px 0 0; color: var(--fg) }
+.recall .reveal { color: var(--muted); font-weight: 400; font-size: .85rem; margin-left: 6px }
+.recall details[open] .reveal { display: none }
+.cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px }
+.btn { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 500; text-decoration: none; padding: 10px 18px; border-radius: 6px }
+.btn:hover { filter: brightness(1.08) }
+.pn { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .95rem }
+.overview { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
+.overview a { display: flex; justify-content: space-between; gap: 12px; background: var(--panel); border-radius: 6px; padding: 14px 16px; color: var(--fg); text-decoration: none; font-weight: 500 }
+.overview a:hover { background: var(--fill) }
+.overview span { color: var(--muted); font-weight: 400 }
+.claude { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
+.claude li { background: var(--panel); border-radius: 6px; padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 16px }
+.claude .what b { display: block; font-weight: 600 }
+.claude .what span { color: var(--muted); font-size: .9rem }
+.claude .act { display: flex; gap: 14px; align-items: center; font-size: .9rem }
+.claude button { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer }
+.claude textarea { flex-basis: 100%; width: 100%; font: .85rem var(--mono); background: var(--opt); color: var(--fg); border: 0; border-radius: 6px; padding: 10px }
+.facts { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px }
+@media print { .top, .topics, .cta, .pn { display: none } .recall details { break-inside: avoid } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/playground/cca/pro/">CCAR-P Practice Test</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="/playground/cca/pro/#quick">Quick 25</a>
+      <a href="/playground/cca/pro/#all">All questions</a>
+      <a href="/playground/cca/pro/guide/" aria-current="page">Study guide</a>
+      <a href="/playground/cca/guide/">Foundations</a>
+    </nav>
+  </header>
+  <nav class="topics" aria-label="Study guide topics"><a href="/playground/cca/pro/guide/">Overview</a><a href="/playground/cca/pro/guide/design/">Solution design</a><a href="/playground/cca/pro/guide/prompting-context/">Models, prompting &amp; context</a><a href="/playground/cca/pro/guide/integration/" aria-current="page">Integration</a><a href="/playground/cca/pro/guide/evaluation/">Evaluation &amp; optimization</a><a href="/playground/cca/pro/guide/governance/">Governance &amp; safety</a><a href="/playground/cca/pro/guide/stakeholders/">Stakeholders &amp; lifecycle</a><a href="/playground/cca/pro/guide/enablement/">Developer enablement</a></nav>
+  <main>
+    <div>
+      <h1>Integration<span class="weight">21% of the exam</span></h1>
+    </div>
+    <section aria-labelledby="remember"><h2 id="remember">Remember</h2><ul class="rules"><li><b>Least privilege per agent.</b> Give each agent only the tools its role needs and scope each tool narrowly (read-only, one table, one repository). Remove unused connections: each one costs context and widens the attack surface.</li><li><b>Credentials stay out of prompts and tool arguments.</b> The tool server holds scoped, short-lived credentials. Use delegation per user rather than one shared powerful account.</li><li><b>Watch for the confused deputy.</b> A server with broad rights acts for whoever can reach the agent. Enforce the user's permissions, not only the agent's.</li><li><b>Relieve the binding constraint.</b> If accuracy binds: better retrieval or a stronger tier. If latency binds: caching, smaller context, a smaller tier, parallel calls. Choose the change that costs the other side least.</li><li><b>Silent failures need outcome monitoring.</b> Log every tool call and trace subagent steps. Alert on whether the effect happened, not only on HTTP status.</li><li><b>Retrieval follows the corpus and the queries.</b> Pre-built RAG for a large, stable corpus with predictable queries. Agentic search when queries vary or the data changes. Full corpus in context only when it fits and calls are few. With an index: contextual retrieval, hybrid search, reranking and a fallback.</li><li><b>Connection follows the constraints.</b> MCP for a reusable interface across clients. A direct API or CLI call when it is simple, fast and yours. Agent-to-agent handoff when another agent owns the work and its state.</li><li><b>Discover progressively.</b> Expose names and short descriptions first and load detail on demand (Skills, tool search) when there are many tools or large documents. Load everything up front only when it is small and always needed.</li><li><b>Reliability controls.</b> Back off with jitter on 429 and 5xx and honour <code>retry-after</code>. Give side-effecting tools idempotency keys so a retry cannot repeat the effect. Add fallback routing for sustained failure.</li></ul></section>
+    <section aria-labelledby="pairs"><h2 id="pairs">Don't mix up</h2><table class="pairs"><tbody><tr><td>Retry with backoff: handles transient errors.</td><td>Idempotency key: makes the retry safe for side effects.</td></tr><tr><td>Pre-built RAG: indexed ahead of time.</td><td>Agentic search: the agent explores at query time.</td></tr><tr><td>MCP: one interface for many clients.</td><td>Direct API or CLI: simplest for one caller.</td></tr><tr><td>Progressive discovery: load on demand.</td><td>Up-front loading: everything in context.</td></tr><tr><td>429: slow down and wait.</td><td>5xx: retry, then fall back.</td></tr></tbody></table></section>
+    <section aria-labelledby="recall"><h2 id="recall">Test yourself</h2><p class="lead" style="margin:0">Answer in your head, then check.</p><ul class="recall"><li><details><summary>A payment tool times out, the agent retries and the customer is charged twice. Fix?<span class="reveal">Show answer</span></summary><p>An idempotency key for each intended payment, so the retry returns the same result.</p></details></li><li><details><summary>A support agent only reads orders but holds write access to the whole database. What do you do?<span class="reveal">Show answer</span></summary><p>Replace it with a read-only, scoped tool (or a view) and remove the write access.</p></details></li><li><details><summary>Answers are accurate but take 12 s and latency is the binding constraint. First change?<span class="reveal">Show answer</span></summary><p>Cache the stable prefix, trim context, try a smaller tier or parallelise tool calls. Not deeper retrieval.</p></details></li><li><details><summary>An agent reported success for weeks while a queue dropped jobs. What would have caught it?<span class="reveal">Show answer</span></summary><p>An outcome check that compares what the agent says it did with what happened downstream.</p></details></li><li><details><summary>There are 200 tools in context. What now?<span class="reveal">Show answer</span></summary><p>Progressive discovery, such as tool search, so only the relevant tools load.</p></details></li></ul></section>
+    <section aria-labelledby="claude"><h2 id="claude">Study with Claude</h2><p class="lead" style="margin:0">Ready-made prompts. Open one in Claude, or copy it into your own chat.</p><ul class="claude"><li><span class="what"><b>Quiz me</b><span>Ten exam-style questions, one at a time, with a score.</span></span><span class="act"><button type="button" data-copy>Copy prompt</button><a href="https://claude.ai/new?q=I%27m%20studying%20for%20Anthropic%27s%20Claude%20Certified%20Architect%20%E2%80%93%20Professional%20exam%20%28CCAR-P%2C%20exam%20guide%20v1.1%2C%20effective%207%20December%202026%29.%20Quiz%20me%20on%20Integration.%20Ask%2010%20scenario-based%20multiple-choice%20questions%20like%20the%20exam%2C%20one%20at%20a%20time.%20Wait%20for%20my%20answer%20before%20you%20reveal%20the%20right%20one%2C%20explain%20it%20in%20two%20sentences%2C%20and%20keep%20score.%20Where%20Anthropic%27s%20current%20docs%20differ%20from%20the%20exam%20guide%2C%20say%20so.%0A%0AWhat%20I%20should%20know%3A%0A-%20Least%20privilege%20per%20agent.%20Give%20each%20agent%20only%20the%20tools%20its%20role%20needs%20and%20scope%20each%20tool%20narrowly%20%28read-only%2C%20one%20table%2C%20one%20repository%29.%20Remove%20unused%20connections%3A%20each%20one%20costs%20context%20and%20widens%20the%20attack%20surface.%0A-%20Credentials%20stay%20out%20of%20prompts%20and%20tool%20arguments.%20The%20tool%20server%20holds%20scoped%2C%20short-lived%20credentials.%20Use%20delegation%20per%20user%20rather%20than%20one%20shared%20powerful%20account.%0A-%20Watch%20for%20the%20confused%20deputy.%20A%20server%20with%20broad%20rights%20acts%20for%20whoever%20can%20reach%20the%20agent.%20Enforce%20the%20user%27s%20permissions%2C%20not%20only%20the%20agent%27s.%0A-%20Relieve%20the%20binding%20constraint.%20If%20accuracy%20binds%3A%20better%20retrieval%20or%20a%20stronger%20tier.%20If%20latency%20binds%3A%20caching%2C%20smaller%20context%2C%20a%20smaller%20tier%2C%20parallel%20calls.%20Choose%20the%20change%20that%20costs%20the%20other%20side%20least.%0A-%20Silent%20failures%20need%20outcome%20monitoring.%20Log%20every%20tool%20call%20and%20trace%20subagent%20steps.%20Alert%20on%20whether%20the%20effect%20happened%2C%20not%20only%20on%20HTTP%20status.%0A-%20Retrieval%20follows%20the%20corpus%20and%20the%20queries.%20Pre-built%20RAG%20for%20a%20large%2C%20stable%20corpus%20with%20predictable%20queries.%20Agentic%20search%20when%20queries%20vary%20or%20the%20data%20changes.%20Full%20corpus%20in%20context%20only%20when%20it%20fits%20and%20calls%20are%20few.%20With%20an%20index%3A%20contextual%20retrieval%2C%20hybrid%20search%2C%20reranking%20and%20a%20fallback.%0A-%20Connection%20follows%20the%20constraints.%20MCP%20for%20a%20reusable%20interface%20across%20clients.%20A%20direct%20API%20or%20CLI%20call%20when%20it%20is%20simple%2C%20fast%20and%20yours.%20Agent-to-agent%20handoff%20when%20another%20agent%20owns%20the%20work%20and%20its%20state.%0A-%20Discover%20progressively.%20Expose%20names%20and%20short%20descriptions%20first%20and%20load%20detail%20on%20demand%20%28Skills%2C%20tool%20search%29%20when%20there%20are%20many%20tools%20or%20large%20documents.%20Load%20everything%20up%20front%20only%20when%20it%20is%20small%20and%20always%20needed.%0A-%20Reliability%20controls.%20Back%20off%20with%20jitter%20on%20429%20and%205xx%20and%20honour%20retry-after.%20Give%20side-effecting%20tools%20idempotency%20keys%20so%20a%20retry%20cannot%20repeat%20the%20effect.%20Add%20fallback%20routing%20for%20sustained%20failure." target="_blank" rel="noopener">Open in Claude</a></span><textarea hidden readonly rows="6" aria-label="Quiz me prompt">I&#x27;m studying for Anthropic&#x27;s Claude Certified Architect – Professional exam (CCAR-P, exam guide v1.1, effective 7 December 2026). Quiz me on Integration. Ask 10 scenario-based multiple-choice questions like the exam, one at a time. Wait for my answer before you reveal the right one, explain it in two sentences, and keep score. Where Anthropic&#x27;s current docs differ from the exam guide, say so.
+
+What I should know:
+- Least privilege per agent. Give each agent only the tools its role needs and scope each tool narrowly (read-only, one table, one repository). Remove unused connections: each one costs context and widens the attack surface.
+- Credentials stay out of prompts and tool arguments. The tool server holds scoped, short-lived credentials. Use delegation per user rather than one shared powerful account.
+- Watch for the confused deputy. A server with broad rights acts for whoever can reach the agent. Enforce the user&#x27;s permissions, not only the agent&#x27;s.
+- Relieve the binding constraint. If accuracy binds: better retrieval or a stronger tier. If latency binds: caching, smaller context, a smaller tier, parallel calls. Choose the change that costs the other side least.
+- Silent failures need outcome monitoring. Log every tool call and trace subagent steps. Alert on whether the effect happened, not only on HTTP status.
+- Retrieval follows the corpus and the queries. Pre-built RAG for a large, stable corpus with predictable queries. Agentic search when queries vary or the data changes. Full corpus in context only when it fits and calls are few. With an index: contextual retrieval, hybrid search, reranking and a fallback.
+- Connection follows the constraints. MCP for a reusable interface across clients. A direct API or CLI call when it is simple, fast and yours. Agent-to-agent handoff when another agent owns the work and its state.
+- Discover progressively. Expose names and short descriptions first and load detail on demand (Skills, tool search) when there are many tools or large documents. Load everything up front only when it is small and always needed.
+- Reliability controls. Back off with jitter on 429 and 5xx and honour retry-after. Give side-effecting tools idempotency keys so a retry cannot repeat the effect. Add fallback routing for sustained failure.</textarea></li><li><span class="what"><b>Explain the differences</b><span>Each pair with an example and a way to remember it.</span></span><span class="act"><button type="button" data-copy>Copy prompt</button><a href="https://claude.ai/new?q=I%27m%20studying%20for%20Anthropic%27s%20Claude%20Certified%20Architect%20%E2%80%93%20Professional%20exam%20%28CCAR-P%2C%20exam%20guide%20v1.1%2C%20effective%207%20December%202026%29.%20Explain%20the%20difference%20in%20each%20pair%20below%2C%20with%20one%20concrete%20example%20and%20a%20one-line%20way%20to%20remember%20it.%20Then%20test%20me%20on%20two%20of%20them.%0A%0A-%20Retry%20with%20backoff%3A%20handles%20transient%20errors.%20vs%20Idempotency%20key%3A%20makes%20the%20retry%20safe%20for%20side%20effects.%0A-%20Pre-built%20RAG%3A%20indexed%20ahead%20of%20time.%20vs%20Agentic%20search%3A%20the%20agent%20explores%20at%20query%20time.%0A-%20MCP%3A%20one%20interface%20for%20many%20clients.%20vs%20Direct%20API%20or%20CLI%3A%20simplest%20for%20one%20caller.%0A-%20Progressive%20discovery%3A%20load%20on%20demand.%20vs%20Up-front%20loading%3A%20everything%20in%20context.%0A-%20429%3A%20slow%20down%20and%20wait.%20vs%205xx%3A%20retry%2C%20then%20fall%20back." target="_blank" rel="noopener">Open in Claude</a></span><textarea hidden readonly rows="6" aria-label="Explain the differences prompt">I&#x27;m studying for Anthropic&#x27;s Claude Certified Architect – Professional exam (CCAR-P, exam guide v1.1, effective 7 December 2026). Explain the difference in each pair below, with one concrete example and a one-line way to remember it. Then test me on two of them.
+
+- Retry with backoff: handles transient errors. vs Idempotency key: makes the retry safe for side effects.
+- Pre-built RAG: indexed ahead of time. vs Agentic search: the agent explores at query time.
+- MCP: one interface for many clients. vs Direct API or CLI: simplest for one caller.
+- Progressive discovery: load on demand. vs Up-front loading: everything in context.
+- 429: slow down and wait. vs 5xx: retry, then fall back.</textarea></li><li><span class="what"><b>Give me a case</b><span>A realistic scenario to solve, then feedback.</span></span><span class="act"><button type="button" data-copy>Copy prompt</button><a href="https://claude.ai/new?q=I%27m%20studying%20for%20Anthropic%27s%20Claude%20Certified%20Architect%20%E2%80%93%20Professional%20exam%20%28CCAR-P%2C%20exam%20guide%20v1.1%2C%20effective%207%20December%202026%29.%20Give%20me%20a%20realistic%20architecture%20scenario%20like%20the%20exam%27s%2C%20with%20an%20artifact%20to%20reason%20from%20%28a%20design%2C%20a%20log%2C%20a%20trace%2C%20a%20config%20or%20eval%20results%29%2C%20that%20tests%20Integration.%20Let%20me%20propose%20an%20answer%2C%20then%20assess%20it%20against%20Anthropic%27s%20guidance%20and%20tell%20me%20what%20I%20missed." target="_blank" rel="noopener">Open in Claude</a></span><textarea hidden readonly rows="6" aria-label="Give me a case prompt">I&#x27;m studying for Anthropic&#x27;s Claude Certified Architect – Professional exam (CCAR-P, exam guide v1.1, effective 7 December 2026). Give me a realistic architecture scenario like the exam&#x27;s, with an artifact to reason from (a design, a log, a trace, a config or eval results), that tests Integration. Let me propose an answer, then assess it against Anthropic&#x27;s guidance and tell me what I missed.</textarea></li></ul></section>
+    <div class="cta"><a class="btn" href="/playground/cca/pro/#integration">Practise this area</a><span class="lead" style="margin:0">All Integration questions in the test</span></div>
+    <nav class="pn" aria-label="Previous and next"><a href="/playground/cca/pro/guide/prompting-context/">← Models, prompting &amp; context</a><a href="/playground/cca/pro/guide/evaluation/">Evaluation &amp; optimization →</a></nav>
+  </main>
+  <footer>
+    <div>
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">Official exam guide</a> (PDF, CCAR-P v1.1)</li>
+        <li><a href="https://platform.claude.com/docs/en/home" target="_blank" rel="noopener">Claude</a>, <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code</a> and <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP</a> docs</li>
+        <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener">Writing tools for agents</a>, <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Multi-agent research</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About</h2>
+      <p>Unofficial. Checked against exam guide v1.1 (CCAR-P, effective 7 December 2026) and the docs on 2 December 2026.</p>
+      <p class="made">Made by <a href="https://rubberduck.no" target="_blank" rel="noopener">Rubberduck</a> ❤️ with Claude</p>
+    </div>
+  </footer>
+</div>
+<script>
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+  const text = b.closest("li").querySelector("textarea").value;
+  const done = () => { b.textContent = "Copied"; };
+  const fallback = () => { const ta = b.closest("li").querySelector("textarea"); ta.hidden = false; ta.focus(); ta.select(); b.textContent = "Select all and copy"; };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+}));
+</script>
+</body>
+</html>

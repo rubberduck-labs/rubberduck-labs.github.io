@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="What to remember about Evaluation, testing and optimization for Claude Certified Architect – Professional.">
+<title>Evaluation &amp; optimization – CCAR-P Study Guide</title>
+<script src="/t.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #fbfbfa; --panel: #f1f1ee; --opt: #ffffff; --opt-hover: #f6f6f3; --fill: #ebebe8; --line: #e2e2de;
+  --fg: #1c1c1a; --muted: #67675f; --accent: #2b50d6; --on-accent: #ffffff;
+  --good: #186638; --good-fill: #e1f0e6; --bad: #b3392d; --bad-fill: #f7e3df;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151514; --panel: #1d1d1b; --opt: #262624; --opt-hover: #2d2d2a; --fill: #2f2f2c; --line: #2c2c29;
+  --fg: #ececea; --muted: #a0a09a; --accent: #8aa2ff; --on-accent: #10131f;
+  --good: #72cf98; --good-fill: #1a2d20; --bad: #f0907f; --bad-fill: #361d19; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #151514; --panel: #1d1d1b; --opt: #262624; --opt-hover: #2d2d2a; --fill: #2f2f2c; --line: #2c2c29;
+  --fg: #ececea; --muted: #a0a09a; --accent: #8aa2ff; --on-accent: #10131f;
+  --good: #72cf98; --good-fill: #1a2d20; --bad: #f0907f; --bad-fill: #361d19; color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-padding-top: 16px }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans);
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px }
+a { color: var(--accent); text-underline-offset: 2px }
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+code { font: .9em var(--mono); background: var(--fill); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
+.brand { font-size: 1.1rem; font-weight: 600; line-height: 1.3; margin: 0; color: var(--fg); text-decoration: none }
+a.brand:hover { color: var(--accent) }
+.tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px }
+.tabs .group { display: contents }
+.tabs a, .tabs button { background: none; border: 0; padding: 4px 0; font: 500 .95rem var(--sans); color: var(--muted); cursor: pointer; text-decoration: none; border-bottom: 2px solid transparent }
+.tabs a:hover, .tabs button:hover { color: var(--fg) }
+.tabs [aria-pressed="true"], .tabs [aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent) }
+
+h1 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; margin: 0 }
+h2 { font-size: 1.05rem; font-weight: 600; margin: 0 }
+.lead { color: var(--muted); margin: 6px 0 0 }
+
+footer { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 40px; color: var(--muted); font-size: .9rem; padding-top: 20px; border-top: 1px solid var(--line) }
+footer h2 { color: var(--fg); font-size: .95rem; margin-bottom: 8px }
+footer p { margin: 0 0 8px }
+footer ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px }
+footer .made { color: var(--fg) }
+@media (max-width: 600px) { footer { grid-template-columns: 1fr } }
+@media (max-width: 480px) { body { padding-block: 20px 48px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+
+.topics { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; margin-top: -12px }
+.topics a { color: var(--muted); text-decoration: none; padding: 2px 0; border-bottom: 2px solid transparent }
+.topics a:hover { color: var(--fg) }
+.topics a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent) }
+main { display: flex; flex-direction: column; gap: 28px }
+.weight { color: var(--muted); font-weight: 500; font-size: 1rem; margin-left: 8px }
+section { display: flex; flex-direction: column; gap: 12px }
+.rules { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px }
+.rules li { background: var(--panel); border-radius: 6px; padding: 12px 16px }
+.rules b { font-weight: 600 }
+.pairs { width: 100%; border-collapse: collapse; font-size: .95rem }
+.pairs th { text-align: left; font-weight: 600; padding: 0 12px 8px 0; color: var(--muted); font-size: .85rem }
+.pairs td { padding: 10px 12px 10px 0; vertical-align: top; border-top: 1px solid var(--line) }
+.pairs td:first-child { width: 50% }
+.recall { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
+.recall details { background: var(--panel); border-radius: 6px; padding: 12px 16px }
+.recall summary { cursor: pointer; font-weight: 500 }
+.recall details p { margin: 8px 0 0; color: var(--fg) }
+.recall .reveal { color: var(--muted); font-weight: 400; font-size: .85rem; margin-left: 6px }
+.recall details[open] .reveal { display: none }
+.cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px }
+.btn { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 500; text-decoration: none; padding: 10px 18px; border-radius: 6px }
+.btn:hover { filter: brightness(1.08) }
+.pn { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .95rem }
+.overview { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
+.overview a { display: flex; justify-content: space-between; gap: 12px; background: var(--panel); border-radius: 6px; padding: 14px 16px; color: var(--fg); text-decoration: none; font-weight: 500 }
+.overview a:hover { background: var(--fill) }
+.overview span { color: var(--muted); font-weight: 400 }
+.claude { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
+.claude li { background: var(--panel); border-radius: 6px; padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 16px }
+.claude .what b { display: block; font-weight: 600 }
+.claude .what span { color: var(--muted); font-size: .9rem }
+.claude .act { display: flex; gap: 14px; align-items: center; font-size: .9rem }
+.claude button { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer }
+.claude textarea { flex-basis: 100%; width: 100%; font: .85rem var(--mono); background: var(--opt); color: var(--fg); border: 0; border-radius: 6px; padding: 10px }
+.facts { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px }
+@media print { .top, .topics, .cta, .pn { display: none } .recall details { break-inside: avoid } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/playground/cca/pro/">CCAR-P Practice Test</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="/playground/cca/pro/#quick">Quick 25</a>
+      <a href="/playground/cca/pro/#all">All questions</a>
+      <a href="/playground/cca/pro/guide/" aria-current="page">Study guide</a>
+      <a href="/playground/cca/guide/">Foundations</a>
+    </nav>
+  </header>
+  <nav class="topics" aria-label="Study guide topics"><a href="/playground/cca/pro/guide/">Overview</a><a href="/playground/cca/pro/guide/design/">Solution design</a><a href="/playground/cca/pro/guide/prompting-context/">Models, prompting &amp; context</a><a href="/playground/cca/pro/guide/integration/">Integration</a><a href="/playground/cca/pro/guide/evaluation/" aria-current="page">Evaluation &amp; optimization</a><a href="/playground/cca/pro/guide/governance/">Governance &amp; safety</a><a href="/playground/cca/pro/guide/stakeholders/">Stakeholders &amp; lifecycle</a><a href="/playground/cca/pro/guide/enablement/">Developer enablement</a></nav>
+  <main>
+    <div>
+      <h1>Evaluation &amp; optimization<span class="weight">17% of the exam</span></h1>
+    </div>
+    <section aria-labelledby="remember"><h2 id="remember">Remember</h2><ul class="rules"><li><b>An eval gap is a missing dimension.</b> Accuracy, groundedness, latency, cost, safety, security. After a production failure ask which one had no test, and add the metric that would have caught it.</li><li><b>Derive evals from the business process.</b> The success criterion comes from the outcome (the refund was right, the ticket was resolved), not from how the text looks. Mix methods to cover the deployed distribution: typical cases, edge cases, adversarial cases, production samples.</li><li><b>Match the evidence to the decision.</b> A model swap, a prompt change and a release gate need different evidence and sample sizes.</li><li><b>Know the judge's biases.</b> Position: swap the order. Verbosity: score content against a rubric. Self-preference: judge with a different model. Drift: pin the judge and re-check it against human-labelled cases.</li><li><b>Compare configurations on the same cases.</b> Several trials per case, and look at the spread. A difference smaller than run-to-run noise is not a result.</li><li><b>Isolate the root cause from the trace.</b> Prompt failure, retrieval failure, hallucination, tool or subagent error, model mismatch. Fix the stage the trace points to.</li><li><b>Optimise where the cost or latency is.</b> Look at tokens per step and cache hit rates first, and stay above the quality floor.</li><li><b>Migration is a plan.</b> Read the deprecation date, run regression on the candidate, then pin, re-tune prompts, re-baseline evals or defer.</li></ul></section>
+    <section aria-labelledby="pairs"><h2 id="pairs">Don't mix up</h2><table class="pairs"><tbody><tr><td>Groundedness: the claim is supported by the sources.</td><td>Accuracy: the answer is correct.</td></tr><tr><td>Position bias: the first or second answer wins.</td><td>Verbosity bias: the longer answer wins.</td></tr><tr><td>Prompt failure: the instruction was unclear or ignored.</td><td>Retrieval failure: the right document never arrived.</td></tr><tr><td>Pin a version: keep production stable.</td><td>Re-baseline: measure the new version afresh.</td></tr></tbody></table></section>
+    <section aria-labelledby="recall"><h2 id="recall">Test yourself</h2><p class="lead" style="margin:0">Answer in your head, then check.</p><ul class="recall"><li><details><summary>Your judge prefers longer answers and humans disagree. Fix?<span class="reveal">Show answer</span></summary><p>Score against a rubric on content, control for length, and check agreement with human labels.</p></details></li><li><details><summary>The eval suite passes at 95% but users report invented citations. What was missing?<span class="reveal">Show answer</span></summary><p>A groundedness metric that checks whether each cited source supports the claim.</p></details></li><li><details><summary>Config A beats B 54% to 46% on 50 cases, one run each. Conclusion?<span class="reveal">Show answer</span></summary><p>None yet. Run several trials per case and compare the difference with the variance.</p></details></li><li><details><summary>The trace shows the right document was never retrieved and the answer was invented. Root cause?<span class="reveal">Show answer</span></summary><p>Retrieval failure, which led to a hallucination. Fix retrieval.</p></details></li><li><details><summary>A model retires in 8 weeks and the new one regresses on three evals. Response?<span class="reveal">Show answer</span></summary><p>Pin until the deadline, re-tune prompts, re-baseline and migrate before the date.</p></details></li></ul></section>
+    <section aria-labelledby="claude"><h2 id="claude">Study with Claude</h2><p class="lead" style="margin:0">Ready-made prompts. Open one in Claude, or copy it into your own chat.</p><ul class="claude"><li><span class="what"><b>Quiz me</b><span>Ten exam-style questions, one at a time, with a score.</span></span><span class="act"><button type="button" data-copy>Copy prompt</button><a href="https://claude.ai/new?q=I%27m%20studying%20for%20Anthropic%27s%20Claude%20Certified%20Architect%20%E2%80%93%20Professional%20exam%20%28CCAR-P%2C%20exam%20guide%20v1.1%2C%20effective%207%20December%202026%29.%20Quiz%20me%20on%20Evaluation%2C%20testing%20and%20optimization.%20Ask%2010%20scenario-based%20multiple-choice%20questions%20like%20the%20exam%2C%20one%20at%20a%20time.%20Wait%20for%20my%20answer%20before%20you%20reveal%20the%20right%20one%2C%20explain%20it%20in%20two%20sentences%2C%20and%20keep%20score.%20Where%20Anthropic%27s%20current%20docs%20differ%20from%20the%20exam%20guide%2C%20say%20so.%0A%0AWhat%20I%20should%20know%3A%0A-%20An%20eval%20gap%20is%20a%20missing%20dimension.%20Accuracy%2C%20groundedness%2C%20latency%2C%20cost%2C%20safety%2C%20security.%20After%20a%20production%20failure%20ask%20which%20one%20had%20no%20test%2C%20and%20add%20the%20metric%20that%20would%20have%20caught%20it.%0A-%20Derive%20evals%20from%20the%20business%20process.%20The%20success%20criterion%20comes%20from%20the%20outcome%20%28the%20refund%20was%20right%2C%20the%20ticket%20was%20resolved%29%2C%20not%20from%20how%20the%20text%20looks.%20Mix%20methods%20to%20cover%20the%20deployed%20distribution%3A%20typical%20cases%2C%20edge%20cases%2C%20adversarial%20cases%2C%20production%20samples.%0A-%20Match%20the%20evidence%20to%20the%20decision.%20A%20model%20swap%2C%20a%20prompt%20change%20and%20a%20release%20gate%20need%20different%20evidence%20and%20sample%20sizes.%0A-%20Know%20the%20judge%27s%20biases.%20Position%3A%20swap%20the%20order.%20Verbosity%3A%20score%20content%20against%20a%20rubric.%20Self-preference%3A%20judge%20with%20a%20different%20model.%20Drift%3A%20pin%20the%20judge%20and%20re-check%20it%20against%20human-labelled%20cases.%0A-%20Compare%20configurations%20on%20the%20same%20cases.%20Several%20trials%20per%20case%2C%20and%20look%20at%20the%20spread.%20A%20difference%20smaller%20than%20run-to-run%20noise%20is%20not%20a%20result.%0A-%20Isolate%20the%20root%20cause%20from%20the%20trace.%20Prompt%20failure%2C%20retrieval%20failure%2C%20hallucination%2C%20tool%20or%20subagent%20error%2C%20model%20mismatch.%20Fix%20the%20stage%20the%20trace%20points%20to.%0A-%20Optimise%20where%20the%20cost%20or%20latency%20is.%20Look%20at%20tokens%20per%20step%20and%20cache%20hit%20rates%20first%2C%20and%20stay%20above%20the%20quality%20floor.%0A-%20Migration%20is%20a%20plan.%20Read%20the%20deprecation%20date%2C%20run%20regression%20on%20the%20candidate%2C%20then%20pin%2C%20re-tune%20prompts%2C%20re-baseline%20evals%20or%20defer." target="_blank" rel="noopener">Open in Claude</a></span><textarea hidden readonly rows="6" aria-label="Quiz me prompt">I&#x27;m studying for Anthropic&#x27;s Claude Certified Architect – Professional exam (CCAR-P, exam guide v1.1, effective 7 December 2026). Quiz me on Evaluation, testing and optimization. Ask 10 scenario-based multiple-choice questions like the exam, one at a time. Wait for my answer before you reveal the right one, explain it in two sentences, and keep score. Where Anthropic&#x27;s current docs differ from the exam guide, say so.
+
+What I should know:
+- An eval gap is a missing dimension. Accuracy, groundedness, latency, cost, safety, security. After a production failure ask which one had no test, and add the metric that would have caught it.
+- Derive evals from the business process. The success criterion comes from the outcome (the refund was right, the ticket was resolved), not from how the text looks. Mix methods to cover the deployed distribution: typical cases, edge cases, adversarial cases, production samples.
+- Match the evidence to the decision. A model swap, a prompt change and a release gate need different evidence and sample sizes.
+- Know the judge&#x27;s biases. Position: swap the order. Verbosity: score content against a rubric. Self-preference: judge with a different model. Drift: pin the judge and re-check it against human-labelled cases.
+- Compare configurations on the same cases. Several trials per case, and look at the spread. A difference smaller than run-to-run noise is not a result.
+- Isolate the root cause from the trace. Prompt failure, retrieval failure, hallucination, tool or subagent error, model mismatch. Fix the stage the trace points to.
+- Optimise where the cost or latency is. Look at tokens per step and cache hit rates first, and stay above the quality floor.
+- Migration is a plan. Read the deprecation date, run regression on the candidate, then pin, re-tune prompts, re-baseline evals or defer.</textarea></li><li><span class="what"><b>Explain the differences</b><span>Each pair with an example and a way to remember it.</span></span><span class="act"><button type="button" data-copy>Copy prompt</button><a href="https://claude.ai/new?q=I%27m%20studying%20for%20Anthropic%27s%20Claude%20Certified%20Architect%20%E2%80%93%20Professional%20exam%20%28CCAR-P%2C%20exam%20guide%20v1.1%2C%20effective%207%20December%202026%29.%20Explain%20the%20difference%20in%20each%20pair%20below%2C%20with%20one%20concrete%20example%20and%20a%20one-line%20way%20to%20remember%20it.%20Then%20test%20me%20on%20two%20of%20them.%0A%0A-%20Groundedness%3A%20the%20claim%20is%20supported%20by%20the%20sources.%20vs%20Accuracy%3A%20the%20answer%20is%20correct.%0A-%20Position%20bias%3A%20the%20first%20or%20second%20answer%20wins.%20vs%20Verbosity%20bias%3A%20the%20longer%20answer%20wins.%0A-%20Prompt%20failure%3A%20the%20instruction%20was%20unclear%20or%20ignored.%20vs%20Retrieval%20failure%3A%20the%20right%20document%20never%20arrived.%0A-%20Pin%20a%20version%3A%20keep%20production%20stable.%20vs%20Re-baseline%3A%20measure%20the%20new%20version%20afresh." target="_blank" rel="noopener">Open in Claude</a></span><textarea hidden readonly rows="6" aria-label="Explain the differences prompt">I&#x27;m studying for Anthropic&#x27;s Claude Certified Architect – Professional exam (CCAR-P, exam guide v1.1, effective 7 December 2026). Explain the difference in each pair below, with one concrete example and a one-line way to remember it. Then test me on two of them.
+
+- Groundedness: the claim is supported by the sources. vs Accuracy: the answer is correct.
+- Position bias: the first or second answer wins. vs Verbosity bias: the longer answer wins.
+- Prompt failure: the instruction was unclear or ignored. vs Retrieval failure: the right document never arrived.
+- Pin a version: keep production stable. vs Re-baseline: measure the new version afresh.</textarea></li><li><span class="what"><b>Give me a case</b><span>A realistic scenario to solve, then feedback.</span></span><span class="act"><button type="button" data-copy>Copy prompt</button><a href="https://claude.ai/new?q=I%27m%20studying%20for%20Anthropic%27s%20Claude%20Certified%20Architect%20%E2%80%93%20Professional%20exam%20%28CCAR-P%2C%20exam%20guide%20v1.1%2C%20effective%207%20December%202026%29.%20Give%20me%20a%20realistic%20architecture%20scenario%20like%20the%20exam%27s%2C%20with%20an%20artifact%20to%20reason%20from%20%28a%20design%2C%20a%20log%2C%20a%20trace%2C%20a%20config%20or%20eval%20results%29%2C%20that%20tests%20Evaluation%2C%20testing%20and%20optimization.%20Let%20me%20propose%20an%20answer%2C%20then%20assess%20it%20against%20Anthropic%27s%20guidance%20and%20tell%20me%20what%20I%20missed." target="_blank" rel="noopener">Open in Claude</a></span><textarea hidden readonly rows="6" aria-label="Give me a case prompt">I&#x27;m studying for Anthropic&#x27;s Claude Certified Architect – Professional exam (CCAR-P, exam guide v1.1, effective 7 December 2026). Give me a realistic architecture scenario like the exam&#x27;s, with an artifact to reason from (a design, a log, a trace, a config or eval results), that tests Evaluation, testing and optimization. Let me propose an answer, then assess it against Anthropic&#x27;s guidance and tell me what I missed.</textarea></li></ul></section>
+    <div class="cta"><a class="btn" href="/playground/cca/pro/#evaluation">Practise this area</a><span class="lead" style="margin:0">All Evaluation &amp; optimization questions in the test</span></div>
+    <nav class="pn" aria-label="Previous and next"><a href="/playground/cca/pro/guide/integration/">← Integration</a><a href="/playground/cca/pro/guide/governance/">Governance &amp; safety →</a></nav>
+  </main>
+  <footer>
+    <div>
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">Official exam guide</a> (PDF, CCAR-P v1.1)</li>
+        <li><a href="https://platform.claude.com/docs/en/home" target="_blank" rel="noopener">Claude</a>, <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code</a> and <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP</a> docs</li>
+        <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener">Writing tools for agents</a>, <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Multi-agent research</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About</h2>
+      <p>Unofficial. Checked against exam guide v1.1 (CCAR-P, effective 7 December 2026) and the docs on 2 December 2026.</p>
+      <p class="made">Made by <a href="https://rubberduck.no" target="_blank" rel="noopener">Rubberduck</a> ❤️ with Claude</p>
+    </div>
+  </footer>
+</div>
+<script>
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+  const text = b.closest("li").querySelector("textarea").value;
+  const done = () => { b.textContent = "Copied"; };
+  const fallback = () => { const ta = b.closest("li").querySelector("textarea"); ta.hidden = false; ta.focus(); ta.select(); b.textContent = "Select all and copy"; };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+}));
+</script>
+</body>
+</html>
