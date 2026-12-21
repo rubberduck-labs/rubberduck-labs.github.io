@@ -95,7 +95,7 @@
       .lineup-person .facewrap .dot.live { width: 20%; height: 18%; right: 0; bottom: 3%; border: 0; }
       .audience-note { color: var(--muted); font-size: 11px; margin: 0 0 4px; }
       .audience-note:empty { display: none; }
-      .pies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+      .pies { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
       .pie-card { min-width: 0; background: var(--box); border: 1px solid var(--line); padding: 8px 10px; }
       .pie-card h3 { margin: 0 0 5px; font-size: 12px; font-weight: 600; }
       .pie-content { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 10px; }
@@ -137,6 +137,7 @@
       td.dev { white-space: nowrap; }
       .applied { margin-left: 6px; vertical-align: middle; }
       .still { margin-left: 6px; vertical-align: middle; opacity: 0.45; }
+      .flag { margin-left: 6px; vertical-align: middle; }
       .ico { width: 16px; height: 16px; margin-right: 8px; vertical-align: -3px; color: var(--muted); }
       .devt { color: var(--muted); font-size: 13px; }
       .dev-ill { display: inline-block; width: 34px; height: 26px; margin-right: 12px; vertical-align: middle; }
@@ -243,6 +244,7 @@
         <section id="pie-device" class="pie-card" aria-labelledby="device-title"><h3 id="device-title">Enheter</h3><div class="pie-content"></div></section>
         <section id="pie-browser" class="pie-card" aria-labelledby="browser-title"><h3 id="browser-title">Nettlesere</h3><div class="pie-content"></div></section>
         <section id="pie-os" class="pie-card" aria-labelledby="os-title"><h3 id="os-title">Operativsystemer</h3><div class="pie-content"></div></section>
+        <section id="pie-country" class="pie-card" aria-labelledby="country-title"><h3 id="country-title">Land</h3><div class="pie-content"></div></section>
       </div>
       <div class="tabs" role="tablist">
         <button type="button" role="tab" id="tab-vis" aria-selected="true">Besøkende</button>
@@ -286,7 +288,8 @@
           if (e.event === 'pageview') return 'Besøkte' + (name ? ' ' + name : '');
           return (LABEL[e.event] || e.event) + (e.label ? ': ' + e.label : '') + (name ? ' · ' + name : '');
         }
-        var LABEL = { pageview: 'Besøkte', apply_click: 'Klikket Søk her', apply_sent: 'Sendte søknad', contact_sent: 'Sendte henvendelse', linkedin_click: 'Klikket LinkedIn', message_started: 'Begynte på beskrivelsen', calc_used: 'Brukte kalkulatoren', team_cv_open: 'Åpnet CV', hiku_open: 'Åpnet Hiku', hiku_play: 'Spilte Hiku', terminal_open: 'Åpnet terminalen', terminal_command: 'Kjørte terminalkommando', survey: 'Svarte på robotundersøkelsen', cca_start: 'Startet CCA-test', cca_score: 'Fullførte CCA-test' };
+        var LABEL = { pageview: 'Besøkte', apply_click: 'Klikket Søk her', apply_sent: 'Sendte søknad', contact_sent: 'Sendte henvendelse', linkedin_click: 'Klikket LinkedIn', message_started: 'Begynte på beskrivelsen', calc_used: 'Brukte kalkulatoren', team_cv_open: 'Åpnet CV', hiku_open: 'Åpnet Hiku', hiku_play: 'Spilte Hiku', terminal_open: 'Åpnet terminalen', terminal_command: 'Kjørte terminalkommando', survey: 'Svarte på robotundersøkelsen',
+          guestbook: 'Skrev i gjesteboken', cca_start: 'Startet CCA-test', cca_score: 'Fullførte CCA-test' };
         // Under en time: «12 min siden». Eldre enn en time: bare klokkeslettet, med dato foran hvis det er en annen dag.
         var agoClock = new Intl.DateTimeFormat('nb-NO', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Oslo' });
         var agoDay = new Intl.DateTimeFormat('nb-NO', { day: 'numeric', month: 'numeric', timeZone: 'Europe/Oslo' });
@@ -402,12 +405,16 @@
           s: 'Svarte på robotundersøkelsen med et rent HTTP-kall, uten nettleser. Har den lest llms.txt eller index.md først, ser vi ikke det.'
         };
         function robotLong(s) { return ROBOT_LONG[ROBOT_CODE(s)] || 'Ukjent grunn. Besøket ble registrert før vi lagret hvorfor.'; }
+        // Landskode fra serveren (ISO 3166). Flagg fra to regionale indikatorer, navn på norsk fra Intl; ukjent kode vises som koden.
+        var regionNames = (function () { try { return new Intl.DisplayNames(['nb'], { type: 'region' }); } catch (e) { return null; } })();
+        function countryName(c) { try { return (regionNames && regionNames.of(c)) || c; } catch (e) { return c; } }
+        function flag(c) { return /^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(0x1F1E6 + c.charCodeAt(0) - 65, 0x1F1E6 + c.charCodeAt(1) - 65) : ''; }
         function deviceCell(tr, v) {
           var td = document.createElement('td'); td.className = 'hide-s dev'; tr.appendChild(td);
           var pb = parseBrowser(v.browser), osIcon = { iOS: 'apple', macOS: 'apple', Android: 'android', Windows: 'windows', Linux: 'linux' }[pb.o];
           var bi = pb.b && icon(pb.b, BRAND[pb.b]), oi = osIcon && icon(osIcon);
           var kind = screenKind(v.screen), isRobot = kind === 'robot';
-          td.title = [isRobot ? 'Robot. ' + robotLong(v.screen) : kind, v.browser].filter(Boolean).join(' · ');
+          td.title = [isRobot ? 'Robot. ' + robotLong(v.screen) : kind, v.browser, v.country && countryName(v.country)].filter(Boolean).join(' · ');
           td.setAttribute('aria-label', td.title);
           var device = Object.prototype.hasOwnProperty.call(DEVICE, kind) ? DEVICE[kind] : null;
           if (device) { var dv = document.createElement('span'); dv.className = 'dev-ill'; dv.setAttribute('aria-hidden', 'true'); dv.innerHTML = device; td.appendChild(dv); }
@@ -418,6 +425,7 @@
           // Årsaken til at noen er en robot står i hover-teksten (title), ikke som synlig tekst.
           t.textContent = [isRobot ? null : (device ? null : kind), (!bi && !oi) ? v.browser : null].filter(Boolean).join(' · ');
           td.appendChild(t);
+          if (v.country) { var fl = document.createElement('span'); fl.className = 'flag'; fl.textContent = flag(v.country) || v.country; td.appendChild(fl); }
           // Ingen interaksjon registrert (mus, scroll, tast, berøring): kan være en robot, men bare et hint.
           if (v.stille && !isRobot) {
             var st = document.createElement('span'); st.className = 'still'; st.textContent = '🤖';
@@ -519,6 +527,7 @@
           });
           drawPie('pie-device', audienceGroups(list, function (v) { return v.screen === 'pc' ? 'PC' : v.screen === 'mobil' ? 'Mobil' : v.screen === 'nettbrett' ? 'Nettbrett' : screenKind(v.screen) === 'robot' ? 'Robot' : 'Ukjent'; }), list.length);
           drawPie('pie-browser', audienceGroups(list, function (v) { var b = parseBrowser(v.browser).b; return b ? b.charAt(0).toUpperCase() + b.slice(1) : 'Ukjent'; }), list.length);
+          drawPie('pie-country', audienceGroups(list, function (v) { return v.country ? countryName(v.country) : 'Ukjent'; }), list.length);
           drawPie('pie-os', audienceGroups(list, function (v) { return parseBrowser(v.browser).o; }), list.length);
         }
         function loadAudience() {
