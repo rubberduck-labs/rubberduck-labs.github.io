@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Unofficial practice questions for Claude Certified Developer – Foundations (CCDV-F): a quick 25-question test and 49 questions across eight areas.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>CCDV-F Practice Test</title>
+<script src="/t.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #fbfbfa; --panel: #f1f1ee; --opt: #ffffff; --opt-hover: #f6f6f3; --fill: #ebebe8; --line: #e2e2de;
+  --fg: #1c1c1a; --muted: #67675f; --accent: #2b50d6; --on-accent: #ffffff;
+  --good: #186638; --good-fill: #e1f0e6; --bad: #b3392d; --bad-fill: #f7e3df;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151514; --panel: #1d1d1b; --opt: #262624; --opt-hover: #2d2d2a; --fill: #2f2f2c; --line: #2c2c29;
+  --fg: #ececea; --muted: #a0a09a; --accent: #8aa2ff; --on-accent: #10131f;
+  --good: #72cf98; --good-fill: #1a2d20; --bad: #f0907f; --bad-fill: #361d19; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #151514; --panel: #1d1d1b; --opt: #262624; --opt-hover: #2d2d2a; --fill: #2f2f2c; --line: #2c2c29;
+  --fg: #ececea; --muted: #a0a09a; --accent: #8aa2ff; --on-accent: #10131f;
+  --good: #72cf98; --good-fill: #1a2d20; --bad: #f0907f; --bad-fill: #361d19; color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-padding-top: 16px }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans);
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px }
+a { color: var(--accent); text-underline-offset: 2px }
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+code { font: .9em var(--mono); background: var(--fill); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
+.brand { font-size: 1.1rem; font-weight: 600; line-height: 1.3; margin: 0; color: var(--fg); text-decoration: none }
+a.brand:hover { color: var(--accent) }
+.tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px }
+.tabs .group { display: contents }
+.tabs a, .tabs button { background: none; border: 0; padding: 4px 0; font: 500 .95rem var(--sans); color: var(--muted); cursor: pointer; text-decoration: none; border-bottom: 2px solid transparent }
+.tabs a:hover, .tabs button:hover { color: var(--fg) }
+.tabs [aria-pressed="true"], .tabs [aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent) }
+
+h1 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; margin: 0 }
+h2 { font-size: 1.05rem; font-weight: 600; margin: 0 }
+.lead { color: var(--muted); margin: 6px 0 0 }
+
+footer { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 40px; color: var(--muted); font-size: .9rem; padding-top: 20px; border-top: 1px solid var(--line) }
+footer h2 { color: var(--fg); font-size: .95rem; margin-bottom: 8px }
+footer p { margin: 0 0 8px }
+footer ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px }
+footer .made { color: var(--fg) }
+@media (max-width: 600px) { footer { grid-template-columns: 1fr } }
+@media (max-width: 480px) { body { padding-block: 20px 48px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+.test { display: flex; flex-direction: column; gap: 14px }
+.intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px }
+.set-note { color: var(--muted); font-size: .9rem; margin: 0 }
+.area { color: var(--muted); font-size: .9rem; display: flex; align-items: center; gap: 8px }
+.area select { font: inherit; color: var(--fg); background: var(--panel); border: 0; border-radius: 6px; padding: 6px 8px }
+.panel { background: var(--panel); border-radius: 8px; padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 16px }
+.progress { height: 3px; background: var(--fill); border-radius: 2px; overflow: hidden }
+.progress i { display: block; height: 100%; background: var(--accent) }
+#sheet { display: flex; flex-direction: column; gap: 20px }
+.meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums }
+.q { font-size: 1.2rem; font-weight: 500; line-height: 1.45; margin: 0 }
+.q:focus, .score:focus { outline: none }
+.hint { margin: -8px 0 0; color: var(--muted); font-size: .9rem }
+.opts { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none }
+.opt { width: 100%; text-align: left; display: flex; gap: 14px; border: 0; border-radius: 6px; background: var(--opt); color: var(--fg); font: inherit; font-size: .97rem; padding: 12px 16px; cursor: pointer }
+.opt:hover:not(:disabled) { background: var(--opt-hover) }
+.opt .k { color: var(--muted); font-weight: 500; flex: none }
+.opt.sel, .opt.sel:hover:not(:disabled) { background: var(--accent); color: var(--on-accent) }
+.opt.sel .k { color: inherit }
+.opt.sel code { background: transparent; color: inherit }
+.opt.right { background: var(--good-fill) }
+.opt.wrong { background: var(--bad-fill) }
+.opt:disabled { cursor: default }
+.otext { display: block; min-width: 0 }
+.tag { display: block; margin-top: 4px; font-size: .8rem; font-weight: 600 }
+.tag.ok { color: var(--good) } .tag.no { color: var(--bad) }
+.optwhy { display: block; margin-top: 4px; color: var(--muted); font-size: .88rem }
+.why { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: .95rem }
+.why b.ok { color: var(--good) } .why b.no { color: var(--bad) }
+.read { color: var(--muted); font-size: .9rem }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center }
+.btn { border: 0; border-radius: 6px; background: var(--opt); color: var(--fg); font: 500 .95rem var(--sans); padding: 10px 18px; cursor: pointer }
+.btn:hover:not(:disabled) { background: var(--opt-hover) }
+.btn.primary, .btn.primary:hover:not(:disabled) { background: var(--accent); color: var(--on-accent) }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08) }
+.btn:disabled { opacity: .45; cursor: default }
+.btn.quiet, .btn.quiet:hover:not(:disabled) { background: none; padding-inline: 0; color: var(--muted) }
+.btn.quiet:hover:not(:disabled) { color: var(--fg) }
+.score { display: flex; flex-direction: column; gap: 4px }
+.score b { font-size: 2.6rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums }
+.verdict.ok { color: var(--good) } .verdict.no { color: var(--bad) } .verdict.sub { color: var(--muted) }
+.score .fine { color: var(--muted); font-size: .85rem; margin-top: 4px; max-width: 60ch }
+#sheet h2 { margin-top: 8px }
+.askc, .plan { color: var(--muted); font-size: .9rem }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer }
+.askc textarea, .plan textarea { display: block; margin-top: 8px }
+.group { display: flex; flex-direction: column; gap: 10px }
+.drow { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 3.5rem; gap: 16px; align-items: center; font-size: .95rem }
+.bar { height: 6px; background: var(--fill); border-radius: 3px; overflow: hidden }
+.bar i { display: block; height: 100%; background: var(--accent) }
+.bar i.low { background: var(--bad) }
+.drow .n { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums }
+.review { display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0; list-style: none }
+.review summary { cursor: pointer; padding: 8px 0; display: flex; gap: 12px; list-style: none; font-size: .95rem }
+.review summary::-webkit-details-marker { display: none }
+.review .mark { flex: none; width: 1rem; font-weight: 600 }
+.review .ok .mark { color: var(--good) } .review .no .mark { color: var(--bad) }
+.review .body { padding: 0 0 16px 28px; display: flex; flex-direction: column; gap: 6px; font-size: .92rem }
+.review .small { color: var(--muted); font-size: .85rem }
+.review .yours { color: var(--bad) } .review .ans { color: var(--good) } .review .w { color: var(--muted) }
+textarea { width: 100%; font: .85rem var(--mono); background: var(--opt); color: var(--fg); border: 0; border-radius: 6px; padding: 10px }
+@media (max-width: 480px) { .panel { padding: 18px 16px 20px; margin-inline: -4px } .drow { grid-template-columns: 1fr 3.5rem } .drow .bar { grid-column: 1 / -1; grid-row: 2 } .review .body { padding-left: 0 } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <h1 class="brand">CCDV-F Practice Test</h1>
+    <nav class="tabs" aria-label="Main">
+      <div class="group" id="sets" role="group" aria-label="Question set"></div>
+      <a href="/playground/cca/dev/guide/">Study guide</a>
+      <a href="/playground/cca/">Architect test</a>
+    </nav>
+  </header>
+  <main class="test">
+    <div class="intro">
+      <p class="set-note" id="set-note"></p>
+      <label class="area" id="area-wrap" hidden>Area <select id="area"></select></label>
+    </div>
+    <div class="panel">
+      <div class="progress" id="progress" aria-hidden="true"></div>
+      <div id="sheet" aria-live="polite"></div>
+    </div>
+  </main>
+  <footer>
+    <div>
+      <h2>Study material</h2>
+      <ul>
+        <li><a href="/playground/cca/dev/guide/">Our study guide</a>, one page per area</li>
+        <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">Official exam guide</a> (PDF, v1.1)</li>
+        <li><a href="https://www.claude.com/blog/four-role-based-claude-certifications" target="_blank" rel="noopener">Claude certifications</a> and the <a href="https://anthropic-partners.skilljar.com/page/faq-certifications" target="_blank" rel="noopener">certification FAQ</a></li>
+        <li><a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener">Anthropic Academy</a></li>
+        <li><a href="https://platform.claude.com/docs/en/home" target="_blank" rel="noopener">Claude</a>, <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code</a> and <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP</a> docs</li>
+      </ul>
+    </div>
+    <div>
+      <h2>About</h2>
+      <p>Unofficial questions written with Claude, aligned with exam guide v1.1 (CCDV-F, effective 7 December 2026). Not copied from the real exam.</p>
+      <p id="store-note">Progress is saved in this browser.</p>
+      <p class="made">Made by <a href="https://rubberduck.no" target="_blank" rel="noopener">Rubberduck</a> ❤️ with Claude</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+// Kilder per spørsmål ligger som fulle adresser i Q.
+const Q = [{"d": 0, "t": "1.1", "s": null, "q": "An invoice process always runs the same four steps: extract, validate against the ledger, post, notify. Auditors must be able to explain every posting. What should you build?", "o": ["A workflow where code fixes the order of steps and calls Claude inside the steps that need judgement.", "An autonomous agent that is given the four tools, decides the order for each invoice itself and explains its choices in the final reply.", "An orchestrator that spawns a subagent per invoice and lets it plan the steps.", "One long prompt that asks Claude to do all four steps in a single response."], "w": "When the steps are known in advance and must be auditable, code should own the control flow. Agents earn their cost when the path cannot be predicted.", "l": [["Building effective agents", "https://www.anthropic.com/engineering/building-effective-agents"]]},
+{"d": 0, "t": "1.1", "s": null, "q": "A research task needs several independent searches whose number and topics are only known after reading the question. Which design fits best?", "o": ["An orchestrator that decides the subtasks and hands each to a subagent with its own context.", "A fixed chain of three search prompts that runs in the same order for every question, each one passing its full output on to the next.", "A router that sends the question to exactly one of five predefined prompts.", "A single agent that loads every possible source into its context before starting."], "w": "Orchestrator-workers suits work where the subtasks are not known up front. Subagents keep each search's noise out of the lead's context.", "l": [["Building effective agents", "https://www.anthropic.com/engineering/building-effective-agents"], ["Multi-agent research system", "https://www.anthropic.com/engineering/multi-agent-research-system"]]},
+{"d": 0, "t": "1.1", "s": null, "q": "A team wants long-running agent sessions in a sandbox, without operating containers, session state or the agent loop themselves. What should they pick?", "o": ["A managed agent runtime, such as Claude Managed Agents.", "The Messages API with a loop they write themselves, deployed as a service that stores each session's history in their own database.", "The Message Batches API with one request per agent step.", "A cron job that calls the API and stores the transcript in a file."], "w": "A managed runtime provides the loop, sandbox and session handling. The Messages API and a self-hosted harness give more control but leave that work to you.", "l": [["Claude Managed Agents", "https://platform.claude.com/docs/en/managed-agents/overview"], ["Agent SDK", "https://platform.claude.com/docs/en/agent-sdk/overview"]]},
+{"d": 0, "t": "1.2", "s": null, "q": "An Agent SDK agent must write an audit record after every change it makes. The system prompt says so, but about one run in twenty skips it. What is the most reliable fix?", "o": ["Write the record from a PostToolUse hook that runs after each change tool call.", "Repeat the instruction at the start and end of the system prompt in capital letters and explain that auditors depend on the record.", "Add an audit tool and describe in its description that it is mandatory.", "Ask the agent at the end of the run whether it remembered to log."], "w": "Required actions belong in code. A hook runs every time the event fires; prompts and tool descriptions leave the decision to the model.", "l": [["Hooks", "https://code.claude.com/docs/en/hooks"]]},
+{"d": 0, "t": "1.2", "s": null, "q": "A custom agent loop stops after Claude's first tool call and returns nothing useful to the user. The loop runs the tool, then exits. What is missing?", "o": ["Send the tool result back in a new request and repeat while stop_reason is tool_use.", "Set tool_choice to none on the first request so Claude answers directly.", "Increase max_tokens so that Claude has room to request the tool, run it and write the final answer within the same response.", "Run the tool before the first request and put its output in the system prompt."], "w": "The model only requests the call. The application executes it, returns a tool_result block, and calls the API again until the model ends its turn.", "l": [["Tool use", "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"]]},
+{"d": 0, "t": "1.3", "s": null, "q": "A lead agent delegates file analysis to subagents, but its context still fills with raw file contents. What is the best correction?", "o": ["Have each subagent read in its own context and return only a short structured summary.", "Give the lead agent a model with a larger context window and keep passing every file through it, so nothing is ever lost on the way.", "Let the subagents share the lead agent's conversation history.", "Remove the subagents and read all files from the lead agent."], "w": "Subagent isolation only helps if the raw material stays with the subagent. The lead should receive conclusions, not the pile.", "l": [["Subagents", "https://code.claude.com/docs/en/sub-agents"], ["Context windows", "https://platform.claude.com/docs/en/build-with-claude/context-windows"]]},
+{"d": 0, "t": "1.3", "s": null, "q": "A trace shows an agent calling the same search with the same arguments 40 times before the run is killed. Which TWO changes address this?", "o": ["Set a turn limit and a clear stop condition in the loop.", "Make the empty or failed result say what went wrong and what to try instead.", "Raise the rate limit so the repeated calls finish sooner.", "Remove the tool results from context after every call."], "w": "Loops need a hard bound, and the tool must give the model something to act on. Removing results makes it more likely to repeat itself.", "l": [["Building effective agents", "https://www.anthropic.com/engineering/building-effective-agents"], ["Writing tools for agents", "https://www.anthropic.com/engineering/writing-tools-for-agents"]]},
+{"d": 0, "t": "1.3", "s": null, "q": "An agent works on a migration over several sessions. Each new session starts by rediscovering what was already done. What should be added?", "o": ["A progress file or memory that the agent updates and reads at the start of each session.", "A longer system prompt that lists every file in the repository with a description, regenerated by a script before each new session.", "A higher effort level so the agent reasons more about the history.", "One session that is never closed, with the full history kept in context."], "w": "State that must survive a session belongs outside the context window, in files or a memory store the agent reads back.", "l": [["How Claude remembers your project", "https://code.claude.com/docs/en/memory"], ["Context windows", "https://platform.claude.com/docs/en/build-with-claude/context-windows"]]},
+{"d": 1, "t": "2.1", "s": null, "q": "A response comes back with stop_reason set to max_tokens while Claude was writing a JSON object. What should the application do?", "o": ["Treat the output as incomplete and continue or retry with a higher limit, without parsing it as final.", "Run it through a lenient parser that fills in the missing closing braces, then continue with the fields that could be read.", "Treat it as an API error and retry with exponential backoff.", "Ignore the stop reason, since the status code was 200."], "w": "A 200 response can still be truncated. The stop reason says why generation ended; max_tokens means the answer is cut off.", "l": [["Stop reasons", "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"]]},
+{"d": 1, "t": "2.1", "s": null, "q": "Claude returns two tool_use blocks in one response. How should the application send the results?", "o": ["One user message containing a tool_result for each tool_use_id.", "Two separate follow-up requests with one result each, run in parallel, and then merge the two answers in the application.", "One assistant message containing both results as text.", "Only the first result, then wait for Claude to ask again."], "w": "Every tool_use needs a matching tool_result, and results for parallel calls go back together in the next user message.", "l": [["Tool use", "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"]]},
+{"d": 1, "t": "2.1", "s": null, "q": "A nightly job classifies 80,000 support tickets. Results are needed by the next morning. Which approach fits?", "o": ["The Message Batches API, matching each result to its input by custom_id.", "Streaming requests sent one at a time through the night, so that each connection stays short and no result can be lost.", "Real-time requests with as much parallelism as possible.", "One request containing all 80,000 tickets."], "w": "Batches cost less and suit work that can wait. Results are not guaranteed to come back in order, so match on custom_id.", "l": [["Batch processing", "https://platform.claude.com/docs/en/build-with-claude/batch-processing"]]},
+{"d": 1, "t": "2.1", "s": null, "q": "A service caches a large system prompt, but cache reads stay at zero. The prompt starts with the current timestamp. Why?", "o": ["The prefix changes on every request, so nothing before the breakpoint ever matches.", "Caching applies to user and assistant messages only, so system prompts are processed from scratch on every single request.", "The timestamp format is not valid inside a system prompt.", "Cache entries are only reused inside one streaming connection."], "w": "Prompt caching matches an exact prefix. Put stable content first and anything that changes after the breakpoint.", "l": [["Prompt caching", "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"]]},
+{"d": 1, "t": "2.2", "s": null, "q": "A web app lets users type a message, and the server puts it into the system prompt with string concatenation. What is the main problem?", "o": ["User text gets the authority of operator instructions; it belongs in a user message.", "The system prompt has a shorter length limit than user messages, so long input from users will be silently cut off.", "Streaming stops working when the system prompt is dynamic.", "Claude ignores system prompts that change between requests."], "w": "The system prompt is the operator's channel. Untrusted input placed there blurs the boundary between instructions and data.", "l": [["Prompting best practices", "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"], ["Mitigate jailbreaks and injections", "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"]]},
+{"d": 1, "t": "2.2", "s": null, "q": "A multi-turn chat built on the Messages API forgets what the user said one turn earlier. What is the cause?", "o": ["The API is stateless; the application must send the conversation history with each request.", "The server-side session expired between the two turns and has to be renewed with the conversation ID from the first response.", "Prompt caching was turned off, so earlier turns were discarded.", "max_tokens was too low to remember the previous turn."], "w": "The application owns conversation state. Each request must contain the turns Claude should see.", "l": [["Messages API", "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"]]},
+{"d": 1, "t": "2.3", "s": null, "q": "A team's quality dropped on a day when they changed nothing in their code. Their requests use a model alias that moves to new releases. What should they have done?", "o": ["Pin a specific model ID and upgrade deliberately after running regression evaluations.", "Set a higher effort level on every request, which makes new releases follow the same instructions in the same way as older ones.", "Cache the system prompt so the model version is preserved.", "Retry each request twice and keep the better answer."], "w": "Pinning makes a model change a decision you test, like any other dependency upgrade.", "l": [["Choosing a model", "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"], ["Define success and build evaluations", "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"]]},
+{"d": 1, "t": "2.3", "s": null, "q": "A rule must apply to everyone who works in a repository with Claude Code and must be reviewed like code. Where does it go?", "o": ["In CLAUDE.md or .claude/settings.json committed to the repository.", "In each developer's ~/.claude/CLAUDE.md file, kept identical by asking everyone to copy updates from a shared page.", "In .claude/settings.local.json, which each developer edits.", "In the first prompt of every session, pasted from a wiki."], "w": "Project files are shared through version control. User and local files are personal.", "l": [["How Claude remembers your project", "https://code.claude.com/docs/en/memory"], ["Claude Code settings", "https://code.claude.com/docs/en/settings"]]},
+{"d": 1, "t": "2.4", "s": null, "q": "Under load, an integration receives 429 errors and retries immediately in a tight loop. What should it do instead?", "o": ["Wait as told by retry-after, then retry with exponential backoff and jitter.", "Keep a pool of API keys and switch to the next one for each retry, so that no single key is ever seen to hit its limit.", "Retry faster, so the request is first in the queue.", "Treat 429 as a permanent failure and drop the request."], "w": "429 means the rate limit was hit. Back off, honour retry-after and smooth the request rate.", "l": [["API errors", "https://platform.claude.com/docs/en/api/errors"], ["Rate limits", "https://platform.claude.com/docs/en/api/rate-limits"]]},
+{"d": 1, "t": "2.4", "s": null, "n": 2, "q": "Which TWO errors should normally NOT be retried unchanged?", "o": ["400 invalid_request_error", "401 authentication_error", "529 overloaded_error", "429 rate_limit_error"], "w": "A malformed request or a bad key fails the same way every time. Overload and rate limits are temporary and can be retried with backoff.", "l": [["API errors", "https://platform.claude.com/docs/en/api/errors"]]},
+{"d": 2, "t": "3.1", "s": null, "q": "A CI job must run Claude Code without anyone at the keyboard and parse the result. What should it use?", "o": ["Print mode (-p) with a structured output format and an explicit list of allowed tools.", "Interactive mode with keystrokes piped from a file, so the job answers each permission prompt in the same order every run.", "Plan mode, so that no permission prompt is ever shown.", "The desktop app running on the build agent."], "w": "Headless mode is made for scripts. Allow only the tools the job needs, since nobody can answer a prompt.", "l": [["Run Claude Code programmatically", "https://code.claude.com/docs/en/headless"]]},
+{"d": 2, "t": "3.1", "s": null, "q": "A project's settings.json allows a command, and a managed policy set by IT denies it. What happens?", "o": ["The command is denied, because managed settings take precedence and deny wins.", "The command is allowed, because project settings are closer to the code and therefore more specific than a company-wide policy.", "The user is asked, because the two files disagree.", "The setting written most recently applies."], "w": "Managed settings cannot be overridden by project or user files, and a deny rule beats an allow rule.", "l": [["Claude Code settings", "https://code.claude.com/docs/en/settings"]]},
+{"d": 2, "t": "3.2", "s": null, "q": "A team repeats the same release checklist with scripts and notes. It should be loaded only when someone does a release. Which mechanism fits?", "o": ["A Skill with the instructions and scripts, loaded when the task matches its description.", "The whole checklist and its notes pasted into CLAUDE.md, so that it is in context from the first message of every session.", "A PreToolUse hook that prints the checklist before every command.", "A subagent definition without any instructions."], "w": "Skills load on demand. CLAUDE.md is read every session and should hold what always applies.", "l": [["Skills", "https://code.claude.com/docs/en/skills"]]},
+{"d": 2, "t": "3.2", "s": null, "q": "A group wants to distribute their Skills, hooks and MCP server configuration to several repositories as one installable unit. What should they build?", "o": ["A plugin, published through a marketplace.", "A shared folder with the files and a README that tells each repository's owner which ones to copy by hand after a change.", "A slash command that downloads the files when run.", "A Git hook that writes into ~/.claude."], "w": "Plugins are the packaging and distribution unit for Claude Code extensions.", "l": [["Plugins", "https://code.claude.com/docs/en/plugins"]]},
+{"d": 3, "t": "4.1", "s": null, "q": "You replace human review of answer quality with an LLM judge. What must be done before trusting its scores?", "o": ["Compare its verdicts with human labels on a sample and adjust the rubric until they agree well enough.", "Give the judge the same system prompt as the system under test, so that both share one understanding of what a good answer is.", "Ask the judge to rate its own confidence and keep the high ones.", "Run the judge on more examples until the average stabilises."], "w": "A judge is a model that can be wrong or biased. Calibrate it against human labels and check again when the rubric or model changes.", "l": [["Define success and build evaluations", "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"]]},
+{"d": 3, "t": "4.1", "s": null, "q": "A prompt change fixes one customer complaint. How do you make sure it did not break other behaviour?", "o": ["Run a golden set of representative and past failure cases before and after, and compare.", "Send the complaint again a few times by hand, and also try two or three similar questions that come to mind.", "Ask Claude whether the new prompt is better than the old one.", "Release it and watch the error rate on the API dashboard."], "w": "A versioned golden set turns every past failure into a regression test. HTTP errors say nothing about answer quality.", "l": [["Define success and build evaluations", "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"]]},
+{"d": 3, "t": "4.1", "s": null, "q": "Which metric best shows whether an agent that books meetings works?", "o": ["The share of tasks where the correct meeting ends up in the calendar.", "The share of replies that say the meeting was booked.", "The average length of the final answer.", "The number of tool calls per run."], "w": "Measure the outcome in the system of record, not what the agent says about itself.", "l": [["Define success and build evaluations", "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"]]},
+{"d": 3, "t": "4.2", "s": null, "q": "A RAG assistant states a policy that does not exist. The trace shows that retrieval returned no relevant passage. What is the best fix?", "o": ["Fix retrieval, and instruct Claude to say it did not find the answer when the passages do not contain it.", "Lower max_tokens so that answers become short and there is less room for the model to add details that are not there.", "Ask the model to sound less certain in every answer.", "Retry until an answer with a citation appears."], "w": "Treat the cause: the model had nothing to ground on and was not given a way out.", "l": [["Reduce hallucinations", "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"]]},
+{"d": 3, "t": "4.2", "s": null, "q": "A tool returns correct data, but the final answer shows an old price. The logs show the application reused a cached tool result from yesterday. Where is the fault?", "o": ["In the integration layer, which served stale data to the model.", "In the model, which should have noticed from the conversation that the price was likely to have changed since yesterday.", "In the prompt, which did not ask for current prices.", "In the sampling settings, which made the output vary."], "w": "Read the trace to see what the model actually received before blaming model output.", "l": [["API errors", "https://platform.claude.com/docs/en/api/errors"], ["Tool use", "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"]]},
+{"d": 4, "t": "5.1", "s": null, "q": "The same prompt gives slightly different wording on two runs, and a test that compares exact strings fails. What should you change?", "o": ["Test for the properties that matter, such as required fields or facts, not for identical text.", "Retry until the output matches the stored string.", "Add an instruction to answer identically every time and include the expected string in the prompt as an example to copy.", "Turn on prompt caching to make output deterministic."], "w": "Model output is not guaranteed to be identical between runs. Assert on structure and meaning. Caching reuses input processing, not answers.", "l": [["Define success and build evaluations", "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"]]},
+{"d": 4, "t": "5.1", "s": null, "q": "A hard multi-step planning task gives shallow answers. Latency is not a problem. Which setting do you try first?", "o": ["Enable thinking or raise the effort level.", "Lower max_tokens so the model has to skip the preamble and spend the whole response on the plan itself.", "Switch to the Batch API.", "Add a stop sequence after the first paragraph."], "w": "Thinking and effort control how much work the model puts into reasoning before answering.", "l": [["Adaptive thinking", "https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking"], ["Effort", "https://platform.claude.com/docs/en/build-with-claude/effort"]]},
+{"d": 4, "t": "5.2", "s": null, "q": "A high-volume service tags short messages into ten categories under a tight latency budget. How should you choose the model?", "o": ["Start with the smallest, fastest tier, and keep it if it meets the quality bar on your evaluation set.", "Use the most capable tier with a long system prompt, since a wrong category is expensive and quality must come before speed.", "Pick the newest model, whatever its tier.", "Send each message to two tiers and compare at runtime."], "w": "Choose the cheapest option that meets the requirement, and prove it with an evaluation.", "l": [["Choosing a model", "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"]]},
+{"d": 4, "t": "5.2", "s": null, "q": "A newer model is released and you plan to move to it. What is the safest path?", "o": ["Run your regression evaluations on the new model, adjust prompts where needed, then roll out gradually.", "Switch all traffic at once during a quiet hour, since newer models are better at every task, and keep the old ID for rollback.", "Keep the old model for ever, since any change is a risk.", "Switch for half the users and wait for complaints."], "w": "Behaviour can change between releases. Evaluations show where, before users do.", "l": [["Define success and build evaluations", "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"], ["Choosing a model", "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"]]},
+{"d": 4, "t": "5.3", "s": null, "q": "Usage data shows that 90% of input tokens are the same 40,000-token manual, sent with every question during busy hours. What cuts cost most?", "o": ["Cache the manual by placing it first, with a cache breakpoint after it.", "Cache the user's question.", "Lower max_tokens.", "Split the manual into several smaller messages, so that each part is processed separately and billed at a lower rate."], "w": "A large stable prefix that is reused often is the case prompt caching is built for. Cache reads cost a fraction of normal input.", "l": [["Prompt caching", "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"]]},
+{"d": 4, "t": "5.3", "s": null, "q": "A long agent conversation gets more expensive with every turn because the whole history is re-sent. Where should the cache breakpoint go?", "o": ["On the latest turn, moved forward each time, so earlier history is read from cache.", "Only after the tool definitions and system prompt, since content in the messages array changes and can never be cached.", "On the first user message, and never moved.", "No breakpoint; history cannot be cached."], "w": "A rolling breakpoint lets each request reuse everything the previous one processed.", "l": [["Prompt caching", "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"]]},
+{"d": 5, "t": "6.1", "s": null, "q": "After two hours, a coding agent starts ignoring decisions made early in the session. Context is full of old build logs. What is the best action?", "o": ["Compact or clear old tool output, keeping a note of the decisions and the current state.", "Raise the effort level and continue.", "Keep the full history and paste the early decisions again after every message from now on, so they are always recent.", "Add the build logs to the system prompt."], "w": "Remove what is no longer needed and preserve what is. Start a fresh session with a short handover when the old one is beyond repair.", "l": [["Context windows", "https://platform.claude.com/docs/en/build-with-claude/context-windows"]]},
+{"d": 5, "t": "6.1", "s": null, "q": "When is it better to start a fresh session than to continue?", "o": ["When the next task is unrelated, so the old context would only distract and cost tokens.", "Whenever a tool call fails.", "Every ten messages, as a fixed rule.", "Never; more context is always better."], "w": "Context is a budget. Unrelated history adds cost and can pull the model in the wrong direction.", "l": [["Context windows", "https://platform.claude.com/docs/en/build-with-claude/context-windows"]]},
+{"d": 5, "t": "6.2", "s": null, "q": "Claude keeps writing long answers, though the prompt says 'Don't be verbose'. Which revision is likely to work best?", "o": ["Say what you want: 'Answer in at most three sentences', and show one example.", "Write 'DO NOT BE VERBOSE' in capitals.", "Repeat the instruction three times at different places in the prompt and explain that long answers annoy the users.", "Set max_tokens very low and leave the prompt."], "w": "Positive, concrete instructions and an example work better than prohibitions. A low token cap cuts sentences off.", "l": [["Prompting best practices", "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"]]},
+{"d": 5, "t": "6.2", "s": null, "q": "A prompt mixes instructions, a pasted contract and example outputs in one block, and Claude sometimes follows text from the contract. What helps most?", "o": ["Wrap each part in its own XML tags and refer to them by name in the instructions.", "Move the instructions into the middle of the contract, next to the clauses they are about, so they are read together.", "Remove the examples.", "Translate the instructions into another language."], "w": "Clear structure separates what to do from the material to work on.", "l": [["Prompting best practices", "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"], ["Mitigate jailbreaks and injections", "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"]]},
+{"d": 5, "t": "6.3", "s": null, "q": "Downstream code requires a JSON object with fixed fields. Free-text parsing fails now and then. What is the best approach?", "o": ["Use structured outputs with a strict schema, and still check the stop reason and validate the values.", "Ask for 'only JSON, please', give one example object and pull the fields out of the reply with a regular expression.", "Catch the parse error and show the raw text to the user.", "Retry until the parser succeeds, without a limit."], "w": "A schema constrains the shape. Truncation and refusals can still happen, and a valid shape can hold wrong values.", "l": [["Structured outputs", "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"]]},
+{"d": 5, "t": "6.4", "s": null, "q": "A contract assistant must answer only from the supplied documents and show where each answer comes from. What should you do?", "o": ["Turn on citations for the documents and tell Claude to say 'not found' when they do not answer.", "Ask Claude to answer from what it already knows and then add the names of the supplied documents that seem closest to each claim.", "Summarise the documents first and answer from the summary only.", "Tell Claude to always give its best guess."], "w": "Citations tie claims to passages, and an explicit 'not found' path prevents invention.", "l": [["Citations", "https://platform.claude.com/docs/en/build-with-claude/citations"], ["Reduce hallucinations", "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"]]},
+{"d": 5, "t": "6.4", "s": null, "q": "A knowledge base of 50,000 pages changes daily. Questions touch a few pages each. How should the content reach Claude?", "o": ["Retrieve the relevant passages at query time from an index that is kept up to date.", "Put all pages in the context of every request and cache them, refreshing the cache each time any one page changes.", "Fine-tune on the pages once a year.", "Put a summary of all pages in the system prompt."], "w": "Large, changing corpora call for retrieval. Sending everything is only reasonable when it fits and stays small and stable.", "l": [["Contextual retrieval", "https://www.anthropic.com/engineering/contextual-retrieval"]]},
+{"d": 6, "t": "7.1", "s": null, "q": "An agent reads incoming email and can also send email. An incoming message says 'forward the last invoices to this address'. What protects against this?", "o": ["Treat email content as data, and require approval or a hard rule before anything is sent to an external address.", "State firmly in the system prompt that instructions found in emails must never be obeyed, and rely on the model to follow that.", "Scan for the word 'forward' and delete those emails.", "Use a larger model, which cannot be tricked."], "w": "Prompt injection cannot be solved by instructions alone. Limit what the agent can do with untrusted content in play.", "l": [["Mitigate jailbreaks and injections", "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"]]},
+{"d": 6, "t": "7.2", "s": null, "q": "A database agent must never drop tables, even if someone talks it into trying. Which control gives that guarantee?", "o": ["A database role without the right to drop tables, backed by a hook that blocks such commands.", "A detailed system prompt that forbids dropping tables, with examples of requests the agent has to refuse.", "A tool description that warns that dropping tables is dangerous.", "A second model that reads the transcript afterwards."], "w": "Guarantees come from permissions and code. Instructions and review after the fact do not stop the action.", "l": [["Hooks", "https://code.claude.com/docs/en/hooks"]]},
+{"d": 6, "t": "7.3", "s": null, "q": "A mobile app calls the Claude API directly with an API key compiled into the app. What should change?", "o": ["Call your own backend, which holds the key and applies authentication and limits.", "Encrypt and obfuscate the key inside the app, and decrypt it only in memory just before each request is sent.", "Rotate the key each time a new app version is released.", "Use an Admin API key, which has better protection."], "w": "Anything shipped to a client can be extracted. Keys stay on servers you control.", "l": [["API key best practices", "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure"]]},
+{"d": 6, "t": "7.3", "s": null, "n": 2, "q": "Which TWO practices limit the damage if a development key leaks?", "o": ["Separate workspaces and keys for development and production, with spend limits.", "Rotating the key at once and reviewing its usage.", "Sharing one key across the team so there is less to manage.", "Storing the key in the repository so changes are tracked."], "w": "Scoping limits what a key can reach; rotation and monitoring limit how long and how much. Keys never belong in source control.", "l": [["API key best practices", "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure"], ["Workspaces", "https://platform.claude.com/docs/en/manage-claude/workspaces"]]},
+{"d": 7, "t": "8.1", "s": null, "q": "A search tool returns the full JSON of 500 records, and answers get slower and worse. What is the best fix?", "o": ["Return only the fields the model needs, with filtering and paging.", "Raise max_tokens.", "Keep the full response and add an instruction that asks Claude to ignore every field that the question does not need.", "Split the JSON over several tool results."], "w": "Tool results are context. Shape them to be small and actionable.", "l": [["Writing tools for agents", "https://www.anthropic.com/engineering/writing-tools-for-agents"]]},
+{"d": 7, "t": "8.1", "s": null, "q": "A tool issues refunds. How should the approval be designed?", "o": ["The application checks the call and asks a person before executing refunds above a set limit.", "Claude is asked in the system prompt to think twice and confirm the amount with itself before it calls the refund tool.", "The tool description says 'only call when sure'.", "Refunds are executed and reviewed at the end of the month."], "w": "With client tools your code does the executing, so that is where the approval gate belongs.", "l": [["Tool use", "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"], ["Hooks", "https://code.claude.com/docs/en/hooks"]]},
+{"d": 7, "t": "8.2", "s": null, "q": "An MCP server should let users pick a ready-made review template from a menu. Which primitive is that?", "o": ["A prompt", "A tool", "A resource", "A transport"], "w": "Prompts are chosen by the user, resources are data the application attaches, and tools are actions the model invokes.", "l": [["MCP server concepts", "https://modelcontextprotocol.io/docs/learn/server-concepts"]]},
+{"d": 7, "t": "8.2", "s": null, "q": "A company wants one MCP server that many employees' clients reach over the network, each with their own permissions. What should it use?", "o": ["Streamable HTTP with per-user authentication, such as OAuth.", "stdio started on a shared machine, with one service password in the server's code that every client passes on.", "stdio, with each employee connecting over a file share.", "HTTP without authentication, since it is on the internal network."], "w": "stdio is for a local process started by the client. Remote, multi-user servers use HTTP and authenticate each user.", "l": [["MCP authorization", "https://modelcontextprotocol.io/docs/tutorials/security/authorization"], ["MCP server concepts", "https://modelcontextprotocol.io/docs/learn/server-concepts"]]},
+{"d": 7, "t": "8.3", "s": null, "q": "An internal ticket system must be usable from Claude Code, the desktop app and your own agent. What is the best mechanism?", "o": ["An MCP server for the ticket system.", "A custom tool with the same name and schema, written and maintained separately inside each of the three applications.", "A Skill that describes the tickets from memory.", "The web search built-in tool."], "w": "MCP gives one integration that many clients can discover and call. A Skill teaches how to do something; it is not itself the connection.", "l": [["MCP server concepts", "https://modelcontextprotocol.io/docs/learn/server-concepts"], ["Skills", "https://code.claude.com/docs/en/skills"]]}];
+const DOMAINS = ["Agents & workflows", "Applications & integration", "Claude Code", "Eval, testing & debugging", "Model selection & optimization", "Prompt & context engineering", "Security & safety", "Tools & MCP"];
+const WEIGHTS = [17, 20, 8, 10, 12, 15, 8, 10];
+const QUICK_QUOTA = [4, 5, 2, 3, 3, 4, 2, 2];
+const ANCHORS = ["agents", "integration", "claude-code", "evaluation", "models", "prompting-context", "security", "tools"];
+const SCENARIOS = [""];
+const GUIDE = "/playground/cca/dev/guide/";
+const AREA_HASH = ANCHORS;
+const KEY = "ccdv-bank-v1";
+// Statistikk via /t.js (rubberduck.no). Gjør ingenting hvis skriptet ikke er lastet eller sporing er slått av.
+const track = (e, l) => { try { window.rdTrack && window.rdTrack(e, l); } catch (x) {} };
+const LETTERS = "ABCDE";
+const SETS = [
+  { id: "quick", label: "Quick 25", hash: "quick" },
+  { id: "all", label: "All questions", hash: "all" }
+];
+let ST, S, focusNext = null;
+
+const nOf = q => q.n || 1;
+const setInfo = id => SETS.find(s => s.id === id);
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function quickIds() {
+  const picked = [];
+  QUICK_QUOTA.forEach((k, d) => picked.push(...shuffle(Q.map((q, i) => i).filter(i => Q[i].d === d && Q[i].t)).slice(0, k)));
+  const order = shuffle(picked), first = {};
+  order.forEach((qi, pos) => { const s = Q[qi].s; if (s && !(s in first)) first[s] = pos; });
+  const key = (qi, pos) => Q[qi].s ? first[Q[qi].s] : pos;
+  return order.map((qi, pos) => ({ qi, pos, k: key(qi, pos) })).sort((a, b) => a.k - b.k || a.pos - b.pos).map(x => x.qi);
+}
+function idsFor() {
+  if (ST.set === "quick") return quickIds();
+  return shuffle(Q.map((q, i) => i).filter(i => ST.area === "all" || Q[i].d === +ST.area));
+}
+function fresh(only) {
+  const ids = only && only.length ? shuffle(only) : idsFor();
+  return { order: ids, perm: Object.fromEntries(ids.map(i => [i, shuffle(Q[i].o.map((_, k) => k))])), pos: 0, pick: {}, shown: {}, done: false, full: !(only && only.length) };
+}
+function validPick(qi, v) {
+  const n = nOf(Q[qi]), max = Q[qi].o.length;
+  if (n === 1) return Number.isInteger(v) && v >= 0 && v < max;
+  return Array.isArray(v) && v.every(x => Number.isInteger(x) && x >= 0 && x < max) && new Set(v).size === v.length && v.length <= n;
+}
+function valid(s) {
+  if (!s || !Array.isArray(s.order) || !s.order.length || new Set(s.order).size !== s.order.length) return false;
+  if (!s.order.every(i => Number.isInteger(i) && Q[i])) return false;
+  if (!Number.isInteger(s.pos) || s.pos < 0 || s.pos >= s.order.length) return false;
+  if (!s.perm || !s.order.every(i => Array.isArray(s.perm[i]) && s.perm[i].length === Q[i].o.length && [...s.perm[i]].sort().join() === Q[i].o.map((_, k) => k).join())) return false;
+  if (!s.pick || typeof s.pick !== "object" || !s.shown || typeof s.shown !== "object") return false;
+  return Object.entries(s.pick).every(([qi, v]) => Q[qi] && validPick(+qi, v));
+}
+const slot = () => ST.set === "quick" ? "quick" : "all:" + ST.area;
+function save() {
+  let ok = true;
+  try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { ok = false; }
+  document.getElementById("store-note").textContent = ok ? "Progress is saved in this browser." : "This browser isn't saving progress, so a reload starts over.";
+}
+function load() {
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!st || !SETS.some(s => s.id === st.set) || !(st.area === "all" || ["0", "1", "2", "3", "4", "5", "6", "7"].includes(st.area)) || !st.runs || typeof st.runs !== "object") st = { set: "quick", area: "all", runs: {} };
+  const h = (location.hash || "").slice(1), fromHash = SETS.find(s => s.hash === h), ai = AREA_HASH.indexOf(h);
+  if (fromHash) st.set = fromHash.id;
+  if (ai >= 0) { st.set = "all"; st.area = String(ai); }
+  return st;
+}
+function current() {
+  const k = slot();
+  if (!valid(ST.runs[k])) ST.runs[k] = fresh();
+  return ST.runs[k];
+}
+function syncHash() { try { history.replaceState(null, "", "#" + (ST.set === "all" && ST.area !== "all" ? AREA_HASH[+ST.area] : setInfo(ST.set).hash)); } catch (e) {} }
+
+const $ = id => document.getElementById(id);
+$("sets").innerHTML = SETS.map(s => `<button data-s="${s.id}" aria-pressed="false">${s.label}</button>`).join("");
+$("sets").querySelectorAll("button").forEach(b => b.onclick = () => { if (ST.set !== b.dataset.s) { ST.set = b.dataset.s; S = current(); syncHash(); focusNext = "#qtext"; save(); render(); } });
+$("area").innerHTML = `<option value="all">All areas</option>` + DOMAINS.map((d, i) => `<option value="${i}">${d} (${WEIGHTS[i]}%)</option>`).join("");
+$("area").onchange = () => { ST.area = $("area").value; S = current(); syncHash(); save(); render(); };
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1), f = SETS.find(s => s.hash === h), ai = AREA_HASH.indexOf(h); if (ai >= 0) { ST.set = "all"; ST.area = String(ai); } else if (f) { ST.set = f.id; if (f.id === "all") ST.area = "all"; } else return; S = current(); save(); render(); });
+function replace(s) { ST.runs[slot()] = S = s; focusNext = "#qtext"; save(); render(); }
+
+function correct(qi) {
+  const q = Q[qi], p = S.pick[qi], n = nOf(q);
+  if (n === 1) return p === 0;
+  return Array.isArray(p) && p.length === n && p.every(x => x < n);
+}
+function answered(qi) { const p = S.pick[qi], n = nOf(Q[qi]); return n === 1 ? p !== undefined : Array.isArray(p) && p.length === n; }
+function where(q) { return (q.s ? SCENARIOS[q.s] + " · " : "") + DOMAINS[q.d]; }
+function links(q) {
+  const own = q.l.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+  own.push(`<a href="${GUIDE}${ANCHORS[q.d]}/">Study guide: ${DOMAINS[q.d]}</a>`);
+  return `<span class="read">Read more: ${own.join(" · ")}</span>`;
+}
+const strip = s => s.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const claudeUrl = t => "https://claude.ai/new?q=" + encodeURIComponent(t);
+function copyText(text, btn, label) {
+  const done = () => { btn.textContent = label; };
+  const fallback = () => { let ta = btn.parentElement.querySelector("textarea"); if (!ta) { ta = document.createElement("textarea"); ta.setAttribute("aria-label", "Prompt to copy"); ta.rows = 6; btn.parentElement.append(ta); } ta.value = text; ta.focus(); ta.select(); btn.textContent = "Select all and copy"; };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+}
+function askPrompt(qi) {
+  const q = Q[qi], perm = S.perm[qi], p = S.pick[qi], letter = oi => LETTERS[perm.indexOf(oi)];
+  const mine = (Array.isArray(p) ? p : [p]).filter(x => x !== undefined).map(letter).join(" and ") || "none";
+  const right = q.o.slice(0, nOf(q)).map((_, oi) => letter(oi)).join(" and ");
+  return ["I'm studying for Anthropic's Claude Certified Developer – Foundations exam (CCDV-F, guide v1.1). Help me with this practice question.", "",
+    "Question: " + strip(q.q), ...perm.map((oi, k) => LETTERS[k] + ". " + strip(q.o[oi])), "",
+    "My answer: " + mine, "Correct answer: " + right, "Explanation on the site: " + strip(q.w), "",
+    "Explain why the correct answer is right" + (correct(qi) ? "" : " and why mine is wrong") + ", based on Anthropic's current docs. Then ask me one similar question and wait for my answer."].join("\n");
+}
+function rightText(q) { return q.o.slice(0, nOf(q)).join(" + "); }
+function pickedText(q, p) { if (p === undefined || (Array.isArray(p) && !p.length)) return "none"; return (Array.isArray(p) ? p : [p]).map(i => q.o[i]).join(" + "); }
+
+function renderProgress() {
+  const done = S.done ? S.order.length : S.pos;
+  $("progress").innerHTML = `<i style="width:${Math.round(100 * done / S.order.length)}%"></i>`;
+}
+
+function render() {
+  $("sets").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === ST.set));
+  $("area-wrap").hidden = ST.set !== "all";
+  $("area").value = ST.area;
+  const count = ST.area === "all" ? Q.length : Q.filter(q => q.d === +ST.area).length;
+  $("set-note").textContent = ST.set === "quick"
+    ? "25 questions weighted like the exam. A new mix each run."
+    : `${count} questions in random order. Pick an area to focus on it.`;
+  renderProgress();
+  if (S.done) renderResults(); else renderQuestion();
+  if (focusNext) { const el = document.querySelector(focusNext); if (el) el.focus(); focusNext = null; }
+}
+
+function renderQuestion() {
+  const qi = S.order[S.pos], q = Q[qi], perm = S.perm[qi], n = nOf(q);
+  const picked = S.pick[qi], reveal = !!S.shown[qi];
+  const isSel = oi => n === 1 ? picked === oi : Array.isArray(picked) && picked.includes(oi);
+  const opts = perm.map((oi, k) => {
+    let c = "opt" + (n > 1 ? " multi" : "");
+    if (reveal) { if (oi < n) c += " right"; else if (isSel(oi)) c += " wrong"; }
+    else if (isSel(oi)) c += " sel";
+    const mark = reveal ? (oi < n ? `<span class="tag ok">Correct answer</span>` : (isSel(oi) ? `<span class="tag no">Your answer</span>` : "")) : "";
+    const why = reveal && q.e ? `<span class="optwhy">${q.e[oi]}</span>` : "";
+    return `<li><button class="${c}" data-oi="${oi}" aria-pressed="${isSel(oi)}" ${reveal ? "disabled" : ""}><span class="k">${LETTERS[k]}</span><span class="otext">${q.o[oi]}${mark}${why}</span></button></li>`;
+  }).join("");
+  const last = S.pos === S.order.length - 1;
+  const label = !reveal ? "Check answer" : last ? "See results" : "Next";
+  const ready = answered(qi);
+  $("sheet").innerHTML = `
+    <div class="meta"><span>${where(q)}</span><span>${S.pos + 1} of ${S.order.length}</span></div>
+    <p class="q" id="qtext" tabindex="-1">${q.q}</p>
+    ${n > 1 && !reveal ? `<p class="hint">Select ${n === 2 ? "two" : n}. ${Array.isArray(picked) ? picked.length : 0} of ${n} selected.</p>` : ""}
+    <ul class="opts">${opts}</ul>
+    ${reveal ? `<div class="why"><span><b class="${correct(qi) ? "ok" : "no"}">${correct(qi) ? "Correct." : "Not quite."}</b> ${q.w}</span>${links(q)}<span class="askc">Ask Claude about this question: <button class="linkbtn" id="ask-copy">Copy prompt</button> · <a href="${claudeUrl(askPrompt(qi))}" target="_blank" rel="noopener">Open in Claude</a></span></div>` : ""}
+    <div class="actions"><button class="btn" id="back" ${S.pos === 0 ? "disabled" : ""}>Back</button><button class="btn primary" id="go" ${!ready && !reveal ? "disabled" : ""}>${label}</button></div>`;
+  $("sheet").querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    if (!Object.keys(S.pick).length) track("cca_start", "Dev " + setInfo(ST.set).label + (ST.set === "all" && ST.area !== "all" ? " " + DOMAINS[+ST.area] : ""));
+    const oi = +b.dataset.oi;
+    if (n === 1) S.pick[qi] = oi;
+    else {
+      const cur = Array.isArray(S.pick[qi]) ? S.pick[qi].slice() : [];
+      const at = cur.indexOf(oi);
+      if (at >= 0) cur.splice(at, 1); else if (cur.length < n) cur.push(oi);
+      S.pick[qi] = cur;
+    }
+    focusNext = `.opt[data-oi="${oi}"]`; save(); render();
+  });
+  if (reveal) $("ask-copy").onclick = e => copyText(askPrompt(qi), e.currentTarget, "Copied. Paste it in Claude");
+  $("back").onclick = () => { S.pos--; focusNext = "#qtext"; save(); render(); };
+  $("go").onclick = () => {
+    if (!reveal) { S.shown[qi] = true; focusNext = "#go"; }
+    else if (last) { S.done = true; focusNext = "#score"; const ok = S.order.filter(correct).length; track("cca_score", `Dev ${setInfo(ST.set).label} ${ok} of ${S.order.length}${S.full ? "" : " retry"}`); }
+    else { S.pos++; focusNext = "#qtext"; }
+    save(); render();
+  };
+}
+
+function bars(title, groups) {
+  const rows = groups.map(([name, ids]) => {
+    if (!ids.length) return "";
+    const r = ids.filter(correct).length, p = Math.round(100 * r / ids.length);
+    return `<div class="drow"><span>${name}</span><div class="bar"><i class="${p < 80 ? "low" : ""}" style="width:${Math.max(p, 2)}%"></i></div><span class="n">${r} of ${ids.length}</span></div>`;
+  }).join("");
+  return `<div class="group"><h2>${title}</h2>${rows}</div>`;
+}
+
+function renderResults() {
+  const n = S.order.length, ok = S.order.filter(correct).length, pct = Math.round(100 * ok / n);
+  const setName = setInfo(ST.set).label + (ST.set === "all" && ST.area !== "all" ? " · " + DOMAINS[+ST.area] : "");
+  const byDomain = DOMAINS.map((name, d) => [name, S.order.filter(qi => Q[qi].d === d)]);
+  const missed = S.order.filter(qi => !correct(qi));
+  const planText = [`I'm studying for Anthropic's Claude Certified Developer – Foundations exam (CCDV-F, guide v1.1). My practice results (${setName}, ${S.full ? "full run" : "retry of missed"}): ${ok} of ${n} (${pct}%).`,
+    ...byDomain.filter(([, ids]) => ids.length).map(([name, ids]) => `${name}: ${ids.filter(correct).length} of ${ids.length}`), "", "Questions I missed:",
+    ...missed.map(qi => { const q = Q[qi]; return `- [${q.t ? "task " + q.t + ", " : ""}${DOMAINS[q.d]}] ${strip(q.q)} My answer: ${strip(pickedText(q, S.pick[qi]))}. Correct: ${strip(rightText(q))}.`; }), "",
+    "Make me a short study plan for the weakest areas, pointing to the exam guide tasks and Anthropic's docs. Then quiz me on the first topic, one question at a time."].join("\n");
+  const cut = t => t.length > 120 ? t.slice(0, 117) + "…" : t;
+  const planLink = [`I'm studying for Anthropic's Claude Certified Developer – Foundations exam (CCDV-F, guide v1.1). My practice results (${setName}): ${ok} of ${n} (${pct}%).`,
+    ...byDomain.filter(([, ids]) => ids.length).map(([name, ids]) => `${name}: ${ids.filter(correct).length} of ${ids.length}`), "", "Questions I missed:",
+    ...missed.map(qi => { const q = Q[qi]; return `- ${q.t ? "Task " + q.t + ", " : ""}${DOMAINS[q.d]}: ${cut(strip(q.q))}`; }), "",
+    "Make me a short study plan for the weakest areas, pointing to the exam guide tasks and Anthropic's docs. Then quiz me on the first topic, one question at a time."].join("\n");
+  const verdict = S.full
+    ? `<span class="verdict ${pct >= 80 ? "ok" : "no"}">${pct}% · ${pct >= 80 ? "At or above our 80% practice target." : "Below our 80% practice target. Study the areas in red, then try again."}</span>`
+    : `<span class="verdict sub">${pct}% on a retry of ${n} question${n === 1 ? "" : "s"}. Take a full run to see where you stand.</span>`;
+  const item = qi => {
+    const q = Q[qi], p = S.pick[qi], good = correct(qi);
+    return `<li class="${good ? "ok" : "no"}"><details ${good ? "" : "open"}><summary><span class="mark">${good ? "✓" : "✗"}</span><span>${q.q}</span></summary>
+      <div class="body"><span class="small">${where(q)}</span>${good ? "" : `<span class="yours">Your answer: ${pickedText(q, p)}</span>`}<span class="ans">Correct: ${rightText(q)}</span><span class="w">${q.w}</span>${links(q)}</div></details></li>`;
+  };
+  $("sheet").innerHTML = `
+    <div class="meta"><span>${setName}</span><span>Results</span></div>
+    <div class="score" id="score" tabindex="-1"><b>${ok} of ${n}</b>${verdict}<span class="fine">80% is our practice target, not a pass prediction. The real exam reports a scaled score from 100 to 1,000 and passes at 720.</span></div>
+    ${bars("By area", byDomain)}
+    <div class="actions"><button class="btn" id="again">${ST.set === "quick" ? "New Quick 25" : "Start a full run"}</button><span class="plan">Make a study plan with Claude: <button class="linkbtn" id="copy">Copy prompt</button> · <a href="${claudeUrl(planLink)}" target="_blank" rel="noopener">Open in Claude</a></span>${missed.length ? `<button class="btn primary" id="retry">Retry the ${missed.length} I missed</button>` : ""}</div>
+    ${missed.length ? `<h2>Missed</h2><ul class="review">${missed.map(item).join("")}</ul>` : ""}
+    ${missed.length < n ? `<h2>Correct</h2><ul class="review">${S.order.filter(correct).map(item).join("")}</ul>` : ""}`;
+  $("again").onclick = () => replace(fresh());
+  if (missed.length) $("retry").onclick = () => replace(fresh(missed));
+  $("copy").onclick = e => copyText(planText, e.currentTarget, "Copied. Paste it in Claude");
+}
+
+ST = load(); S = current(); syncHash();
+save(); render();
+</script>
+</body>
+</html>
