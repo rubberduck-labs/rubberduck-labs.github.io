@@ -91,15 +91,20 @@ section { display: flex; flex-direction: column; gap: 12px }
 .claude textarea { flex-basis: 100%; width: 100%; font: .85rem var(--mono); background: var(--opt); color: var(--fg); border: 0; border-radius: 6px; padding: 10px }
 .facts { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px }
 @media print { .top, .topics, .cta, .pn { display: none } .recall details { break-inside: avoid } }
+header.top .up { display:block; font-size:.8rem; color:var(--muted); text-decoration:none }
+header.top .up:hover { color:var(--accent) }
+header.top .tabs { display:flex; gap:2px; background:var(--panel,#f1f1ee); border:1px solid var(--line); border-radius:8px; padding:3px }
+header.top .tabs a { padding:6px 14px; border:0; border-radius:6px; text-decoration:none; color:var(--muted); font-weight:500 }
+header.top .tabs a[aria-current="page"] { background:var(--accent); color:var(--on-accent,#fff); border:0 }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="/playground/cca/">CCA Practice Test</a>
+    <div><a class="up" href="/playground/cca/">← All certifications</a><span class="brand">Architect Foundations</span></div>
     <nav class="tabs" aria-label="Main">
-      <a href="/playground/cca/">Practice exam</a>
       <a href="/playground/cca/guide/" aria-current="page">Study guide</a>
+      <a href="/playground/cca/foundations/">Practice exam</a>
     </nav>
   </header>
   <nav class="topics" aria-label="Study guide topics"><a href="/playground/cca/guide/">Overview</a><a href="/playground/cca/guide/agents/">Agents</a><a href="/playground/cca/guide/tools/">Tools &amp; MCP</a><a href="/playground/cca/guide/claude-code/" aria-current="page">Claude Code</a><a href="/playground/cca/guide/prompting/">Prompting</a><a href="/playground/cca/guide/context/">Context</a></nav>
@@ -127,7 +132,7 @@ What I should know:
 - allowed-tools: runs without asking. vs disallowed-tools: can&#x27;t run at all.
 - /clear: new, unrelated task. vs /compact: same task, less context.
 - Plan mode: several ways to do it. vs Direct execution: one obvious fix.</textarea></li><li><span class="what"><b>Give me a case</b><span>A realistic scenario to solve, then feedback.</span></span><span class="act"><button type="button" data-copy>Copy prompt</button><a href="https://claude.ai/new?q=I%27m%20studying%20for%20Anthropic%27s%20Claude%20Certified%20Architect%20%E2%80%93%20Foundations%20exam%20%28exam%20guide%20v1.1%29.%20Give%20me%20a%20realistic%20scenario%20like%20the%20exam%27s%2C%20based%20on%20Claude%20Code%20for%20a%20team%20or%20Claude%20Code%20in%20CI%2C%20that%20tests%20Claude%20Code.%20Let%20me%20propose%20a%20design%2C%20then%20assess%20it%20against%20Anthropic%27s%20guidance%20and%20tell%20me%20what%20I%20missed." target="_blank" rel="noopener">Open in Claude</a></span><textarea hidden readonly rows="6" aria-label="Give me a case prompt">I&#x27;m studying for Anthropic&#x27;s Claude Certified Architect – Foundations exam (exam guide v1.1). Give me a realistic scenario like the exam&#x27;s, based on Claude Code for a team or Claude Code in CI, that tests Claude Code. Let me propose a design, then assess it against Anthropic&#x27;s guidance and tell me what I missed.</textarea></li></ul></section>
-    <div class="cta"><a class="btn" href="/playground/cca/#claude-code">Practise this area</a><span class="lead" style="margin:0">All Claude Code questions in the test</span></div>
+    <div class="cta"><a class="btn" href="/playground/cca/foundations/#claude-code">Practise this area</a><span class="lead" style="margin:0">All Claude Code questions in the test</span></div>
     <nav class="pn" aria-label="Previous and next"><a href="/playground/cca/guide/tools/">← Tools &amp; MCP</a><a href="/playground/cca/guide/prompting/">Prompting &amp; structured output →</a></nav>
   </main>
   <footer>

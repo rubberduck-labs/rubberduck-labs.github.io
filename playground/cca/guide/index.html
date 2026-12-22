@@ -91,15 +91,20 @@ section { display: flex; flex-direction: column; gap: 12px }
 .claude textarea { flex-basis: 100%; width: 100%; font: .85rem var(--mono); background: var(--opt); color: var(--fg); border: 0; border-radius: 6px; padding: 10px }
 .facts { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px }
 @media print { .top, .topics, .cta, .pn { display: none } .recall details { break-inside: avoid } }
+header.top .up { display:block; font-size:.8rem; color:var(--muted); text-decoration:none }
+header.top .up:hover { color:var(--accent) }
+header.top .tabs { display:flex; gap:2px; background:var(--panel,#f1f1ee); border:1px solid var(--line); border-radius:8px; padding:3px }
+header.top .tabs a { padding:6px 14px; border:0; border-radius:6px; text-decoration:none; color:var(--muted); font-weight:500 }
+header.top .tabs a[aria-current="page"] { background:var(--accent); color:var(--on-accent,#fff); border:0 }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="/playground/cca/">CCA Practice Test</a>
+    <div><a class="up" href="/playground/cca/">← All certifications</a><span class="brand">Architect Foundations</span></div>
     <nav class="tabs" aria-label="Main">
-      <a href="/playground/cca/">Practice exam</a>
       <a href="/playground/cca/guide/" aria-current="page">Study guide</a>
+      <a href="/playground/cca/foundations/">Practice exam</a>
     </nav>
   </header>
   <nav class="topics" aria-label="Study guide topics"><a href="/playground/cca/guide/" aria-current="page">Overview</a><a href="/playground/cca/guide/agents/">Agents</a><a href="/playground/cca/guide/tools/">Tools &amp; MCP</a><a href="/playground/cca/guide/claude-code/">Claude Code</a><a href="/playground/cca/guide/prompting/">Prompting</a><a href="/playground/cca/guide/context/">Context</a></nav>
@@ -115,9 +120,6 @@ section { display: flex; flex-direction: column; gap: 12px }
         <li>When you get something wrong in the test, use "Ask Claude about this" to get it explained in your own context.</li>
         <li>Each topic page has ready-made prompts: a quiz, the pairs explained, and a case to solve. Open <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> next to the guide while you study.</li>
       </ul>
-    </section>
-    <section aria-labelledby="pro"><h2 id="pro">Taking the Professional exam?</h2>
-      <p class="lead" style="margin:0">The guide above covers Foundations (CCAR-F). The Professional exam (CCAR-P) has new content from 7 December 2026: <a href="/playground/cca/pro/guide/">Professional study guide</a> and <a href="/playground/cca/pro/">practice test</a>. Taking the Developer exam (CCDV-F)? See the <a href="/playground/cca/dev/guide/">Developer study guide</a>.</p>
     </section>
     <section aria-labelledby="exam"><h2 id="exam">The exam in four lines</h2>
       <ul class="facts">

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Unofficial practice exam for CCDV-F: 70 questions, 120 minutes.">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>CCDV-F Practice Test</title>
+<title>Developer Foundations practice exam</title>
 <script src="/t.js" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -34,6 +34,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 code { font: .9em var(--mono); background: var(--fill); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
+a.brand { color:inherit; text-decoration:none }
 .brand { font-size: 1.1rem; font-weight: 600; line-height: 1.3; margin: 0; color: var(--fg); text-decoration: none }
 a.brand:hover { color: var(--accent) }
 .tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px }
@@ -116,16 +117,22 @@ footer .made { color: var(--fg) }
 .review .yours { color: var(--bad) } .review .ans { color: var(--good) } .review .w { color: var(--muted) }
 textarea { width: 100%; font: .85rem var(--mono); background: var(--opt); color: var(--fg); border: 0; border-radius: 6px; padding: 10px }
 @media (max-width: 480px) { .panel { padding: 18px 16px 20px; margin-inline: -4px } .drow { grid-template-columns: 1fr 3.5rem } .drow .bar { grid-column: 1 / -1; grid-row: 2 } .review .body { padding-left: 0 } }
+footer { display:block }
+header.top .up { display:block; font-size:.8rem; color:var(--muted); text-decoration:none }
+header.top .up:hover { color:var(--accent) }
+header.top .tabs { display:flex; gap:2px; background:var(--panel,#f1f1ee); border:1px solid var(--line); border-radius:8px; padding:3px }
+header.top .tabs a { padding:6px 14px; border:0; border-radius:6px; text-decoration:none; color:var(--muted); font-weight:500 }
+header.top .tabs a[aria-current="page"] { background:var(--accent); color:var(--on-accent,#fff); border:0 }
 </style>
 </head>
 <body>
 
 <div class="wrap">
   <header class="top">
-    <h1 class="brand">CCDV-F Practice Test</h1>
+    <div><a class="up" href="/playground/cca/">← All certifications</a><span class="brand">Developer Foundations</span></div>
     <nav class="tabs" aria-label="Main">
       <a href="/playground/cca/dev/guide/">Study guide</a>
-      <a href="/playground/cca/">Architect test</a>
+      <a href="/playground/cca/dev/" aria-current="page">Practice exam</a>
     </nav>
   </header>
   <main class="test">
@@ -135,22 +142,9 @@ textarea { width: 100%; font: .85rem var(--mono); background: var(--opt); color:
     </div>
   </main>
   <footer>
-    <div>
-      <h2>Study material</h2>
-      <ul>
-        <li><a href="/playground/cca/dev/guide/">Our study guide</a>, one page per area</li>
-        <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">Official exam guide</a> (PDF, v1.1)</li>
-        <li><a href="https://www.claude.com/blog/four-role-based-claude-certifications" target="_blank" rel="noopener">Claude certifications</a> and the <a href="https://anthropic-partners.skilljar.com/page/faq-certifications" target="_blank" rel="noopener">certification FAQ</a></li>
-        <li><a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener">Anthropic Academy</a></li>
-        <li><a href="https://platform.claude.com/docs/en/home" target="_blank" rel="noopener">Claude</a>, <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code</a> and <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP</a> docs</li>
-      </ul>
-    </div>
-    <div>
-      <h2>About</h2>
-      <p>Unofficial questions written with Claude, aligned with exam guide v1.1 (CCDV-F, effective 7 December 2026). Not copied from the real exam.</p>
-      <p id="store-note">Progress is saved in this browser.</p>
-      <p class="made">Made by <a href="https://rubberduck.no" target="_blank" rel="noopener">Rubberduck</a> ❤️ with Claude</p>
-    </div>
+    <p>Unofficial practice questions. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">Official exam guide</a> (PDF).</p>
+    <p id="store-note">Progress is saved in this browser.</p>
+    <p class="made">Made by <a href="https://rubberduck.no" target="_blank" rel="noopener">Rubberduck</a> ❤️ with Claude</p>
   </footer>
 </div>
 
