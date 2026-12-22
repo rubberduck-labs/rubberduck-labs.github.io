@@ -116,4 +116,10 @@ main:not(.test) section, .more, .pick li { background:var(--panel); border-radiu
 .pick { gap:12px }
 @media (max-width:480px) { main:not(.test) section, .more, .pick li { padding:16px } body { padding-top:20px } .panel { padding:18px 16px 20px; margin-inline:-4px } .drow { grid-template-columns:1fr 4rem } .drow .bar { grid-column:1/-1; grid-row:2 } .review .body { padding-left:0 } }
 main:not(.test) section code, .more code, main:not(.test) section textarea, .more textarea { background:var(--opt) }
+.points { margin:0; display:flex; flex-direction:column }
+.points div { display:grid; grid-template-columns:9.5rem 1fr; gap:4px 20px; padding:12px 0; border-top:1px solid var(--line) }
+.points div:first-child { border-top:0; padding-top:0 }
+.points dt { color:var(--muted) }
+.points dd { margin:0 }
+@media (max-width:520px) { .points div { grid-template-columns:1fr } }
 @media print { .top, .topics, .cta, .pn { display:none } }
