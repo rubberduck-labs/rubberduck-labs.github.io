@@ -1,9 +1,9 @@
 // Stiplet strek under fagord i studieguiden, med forklaring ved peker, fokus eller trykk.
 (() => {
   const G = {
-    "agent": "A model that decides its own next step, using tools, until the job is done.",
+    "agent": "The model chooses the next step itself, and keeps going until the job is done.",
     "subagent": "A helper agent that gets one task, works in its own context and reports back.",
-    "workflow": "Steps fixed in your code. The model does one job in each step.",
+    "workflow": "A fixed recipe: your code runs step 1, then step 2, and so on. The model only does the steps.",
     "Agent SDK": "Anthropic's library with the agent loop and tools built in. You run it yourself.",
     "Messages API": "The basic API: you send messages and get a reply. Any loop is your own code.",
     "Managed Agents": "A service where Anthropic runs the agent for you.",
@@ -147,7 +147,7 @@
   // Hvert ord markeres bare første gang i hver boks, ellers blir siden full av streker.
   main.querySelectorAll("section, .more").forEach(box => {
     const seen = new Set();
-    const skip = "a,button,summary,textarea,h1,h2,.term";
+    const skip = "a,button,summary,textarea,h1,h2,dt,.term";
     const nodes = [];
     const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) nodes.push(walk.currentNode);
@@ -189,6 +189,6 @@
   document.addEventListener("mouseout", e => { const t = term(e); if (t && t !== document.activeElement) hide(); });
   document.addEventListener("focusin", e => { const t = term(e); if (t) show(t); });
   document.addEventListener("focusout", hide);
-  document.addEventListener("click", e => { const t = term(e); if (t) { t.focus(); show(t); } else hide(); });
+  document.addEventListener("click", e => { const t = term(e); if (t) show(t); else hide(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
 })();
