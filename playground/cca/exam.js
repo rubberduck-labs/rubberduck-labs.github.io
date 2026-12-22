@@ -8,21 +8,6 @@
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const all = Q.map((q, i) => i);
 
-  const css = document.createElement("style");
-  css.textContent = `
-  .exam-head { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:.9rem; color:var(--muted) }
-  .clock { font:600 1.05rem var(--mono); color:var(--fg); font-variant-numeric:tabular-nums }
-  .clock.low { color:var(--bad) }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(36px,1fr)); gap:4px; margin:18px 0 0 }
-  .grid button { font:500 .8rem var(--mono); height:32px; border:1px solid var(--line); border-radius:4px; background:var(--opt); color:var(--muted); cursor:pointer }
-  .grid button.done { background:var(--fill); color:var(--fg) }
-  .grid button.flag { border-color:var(--bad); box-shadow:inset 0 -3px 0 var(--bad) }
-  .grid button.cur { outline:2px solid var(--accent); outline-offset:1px; color:var(--fg) }
-  .legend { font-size:.82rem; color:var(--muted); margin:8px 0 0 }
-  .actions { flex-wrap:wrap }
-  .art { font:.82rem/1.5 var(--mono); background:var(--opt); border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin:10px 0; white-space:pre-wrap; overflow-wrap:anywhere; font-weight:400 }`;
-  document.head.append(css);
-
   // ---- valg av spørsmål
   function examIds() {
     const picked = [];
@@ -98,9 +83,7 @@
   function renderStart() {
     progress(0);
     $("sheet").innerHTML = `
-      <div class="meta"><span>${C.code}</span><span>Practice exam</span></div>
-      <p class="q" id="qtext" tabindex="-1">Sit it like the real exam.</p>
-      <p>${C.counts.reduce((a, b) => a + b, 0)} questions in 120 minutes. No answers until you submit. Pass mark ${C.pass}%.</p>
+      <p id="qtext" tabindex="-1">${C.counts.reduce((a, b) => a + b, 0)} questions in 120 minutes. No answers until you submit. Pass mark ${C.pass}%.</p>
       <div class="actions"><button class="btn primary" id="start">Start practice exam</button></div>`;
     $("start").onclick = () => { exam = newRun(examIds()); exam.end = Date.now() + 120 * 60_000; focusSel = "#qtext"; track("cca_start", C.track + "Exam"); save(); render(); };
   }
