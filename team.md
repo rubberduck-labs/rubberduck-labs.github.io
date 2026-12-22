@@ -64,4 +64,4 @@ Johannes er en fullstack-utvikler med spesiell lidenskap for frontend. Han har e
 
 ---
 
-[hjem](https://rubberduck.no/index.md) · [team](https://rubberduck.no/team.md) · [jobb](https://rubberduck.no/jobb.md) · [kunder](https://rubberduck.no/kunder.md) · [kontakt](https://rubberduck.no/kontakt.md)
+[hjem](https://rubberduck.no/index.md) · [team](https://rubberduck.no/team.md) · [jobb](https://rubberduck.no/jobb.md) · [kunder](https://rubberduck.no/kunder.md) · [kontakt](https://rubberduck.no/kontakt.md) · [agenter](https://rubberduck.no/agenter.md)
