@@ -6,97 +6,7 @@
 <meta name="description" content="A to-the-point study guide for Claude Certified Architect – Foundations, one page per area.">
 <title>CCA Study Guide</title>
 <script src="/t.js" defer></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-:root {
-  --bg: #fbfbfa; --panel: #f1f1ee; --opt: #ffffff; --opt-hover: #f6f6f3; --fill: #ebebe8; --line: #e2e2de;
-  --fg: #1c1c1a; --muted: #67675f; --accent: #2b50d6; --on-accent: #ffffff;
-  --good: #186638; --good-fill: #e1f0e6; --bad: #b3392d; --bad-fill: #f7e3df;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #151514; --panel: #1d1d1b; --opt: #262624; --opt-hover: #2d2d2a; --fill: #2f2f2c; --line: #2c2c29;
-  --fg: #ececea; --muted: #a0a09a; --accent: #8aa2ff; --on-accent: #10131f;
-  --good: #72cf98; --good-fill: #1a2d20; --bad: #f0907f; --bad-fill: #361d19; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #151514; --panel: #1d1d1b; --opt: #262624; --opt-hover: #2d2d2a; --fill: #2f2f2c; --line: #2c2c29;
-  --fg: #ececea; --muted: #a0a09a; --accent: #8aa2ff; --on-accent: #10131f;
-  --good: #72cf98; --good-fill: #1a2d20; --bad: #f0907f; --bad-fill: #361d19; color-scheme: dark }
-* { box-sizing: border-box }
-html { scroll-padding-top: 16px }
-body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans);
-  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px }
-.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px }
-a { color: var(--accent); text-underline-offset: 2px }
-a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
-code { font: .9em var(--mono); background: var(--fill); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere }
-
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
-.brand { font-size: 1.1rem; font-weight: 600; line-height: 1.3; margin: 0; color: var(--fg); text-decoration: none }
-a.brand:hover { color: var(--accent) }
-.tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px }
-.tabs .group { display: contents }
-.tabs a, .tabs button { background: none; border: 0; padding: 4px 0; font: 500 .95rem var(--sans); color: var(--muted); cursor: pointer; text-decoration: none; border-bottom: 2px solid transparent }
-.tabs a:hover, .tabs button:hover { color: var(--fg) }
-.tabs [aria-pressed="true"], .tabs [aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent) }
-
-h1 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; margin: 0 }
-h2 { font-size: 1.05rem; font-weight: 600; margin: 0 }
-.lead { color: var(--muted); margin: 6px 0 0 }
-
-footer { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 40px; color: var(--muted); font-size: .9rem; padding-top: 20px; border-top: 1px solid var(--line) }
-footer h2 { color: var(--fg); font-size: .95rem; margin-bottom: 8px }
-footer p { margin: 0 0 8px }
-footer ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px }
-footer .made { color: var(--fg) }
-@media (max-width: 600px) { footer { grid-template-columns: 1fr } }
-@media (max-width: 480px) { body { padding-block: 20px 48px } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
-
-.topics { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; margin-top: -12px }
-.topics a { color: var(--muted); text-decoration: none; padding: 2px 0; border-bottom: 2px solid transparent }
-.topics a:hover { color: var(--fg) }
-.topics a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent) }
-main { display: flex; flex-direction: column; gap: 28px }
-.weight { color: var(--muted); font-weight: 500; font-size: 1rem; margin-left: 8px }
-section { display: flex; flex-direction: column; gap: 12px }
-.rules { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px }
-.rules li { background: var(--panel); border-radius: 6px; padding: 12px 16px }
-.rules b { font-weight: 600 }
-.pairs { width: 100%; border-collapse: collapse; font-size: .95rem }
-.pairs th { text-align: left; font-weight: 600; padding: 0 12px 8px 0; color: var(--muted); font-size: .85rem }
-.pairs td { padding: 10px 12px 10px 0; vertical-align: top; border-top: 1px solid var(--line) }
-.pairs td:first-child { width: 50% }
-.recall { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
-.recall details { background: var(--panel); border-radius: 6px; padding: 12px 16px }
-.recall summary { cursor: pointer; font-weight: 500 }
-.recall details p { margin: 8px 0 0; color: var(--fg) }
-.recall .reveal { color: var(--muted); font-weight: 400; font-size: .85rem; margin-left: 6px }
-.recall details[open] .reveal { display: none }
-.cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px }
-.btn { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 500; text-decoration: none; padding: 10px 18px; border-radius: 6px }
-.btn:hover { filter: brightness(1.08) }
-.pn { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .95rem }
-.overview { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
-.overview a { display: flex; justify-content: space-between; gap: 12px; background: var(--panel); border-radius: 6px; padding: 14px 16px; color: var(--fg); text-decoration: none; font-weight: 500 }
-.overview a:hover { background: var(--fill) }
-.overview span { color: var(--muted); font-weight: 400 }
-.claude { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
-.claude li { background: var(--panel); border-radius: 6px; padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 16px }
-.claude .what b { display: block; font-weight: 600 }
-.claude .what span { color: var(--muted); font-size: .9rem }
-.claude .act { display: flex; gap: 14px; align-items: center; font-size: .9rem }
-.claude button { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer }
-.claude textarea { flex-basis: 100%; width: 100%; font: .85rem var(--mono); background: var(--opt); color: var(--fg); border: 0; border-radius: 6px; padding: 10px }
-.facts { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px }
-@media print { .top, .topics, .cta, .pn { display: none } .recall details { break-inside: avoid } }
-header.top .up { display:block; font-size:.8rem; color:var(--muted); text-decoration:none }
-header.top .up:hover { color:var(--accent) }
-header.top .tabs { display:flex; gap:2px; background:var(--panel,#f1f1ee); border:1px solid var(--line); border-radius:8px; padding:3px }
-header.top .tabs a { padding:6px 14px; border:0; border-radius:6px; text-decoration:none; color:var(--muted); font-weight:500 }
-header.top .tabs a[aria-current="page"] { background:var(--accent); color:var(--on-accent,#fff); border:0 }
-</style>
+<link rel="stylesheet" href="/playground/cca/cca.css">
 </head>
 <body>
 <div class="wrap">
@@ -111,47 +21,21 @@ header.top .tabs a[aria-current="page"] { background:var(--accent); color:var(--
   <main>
     <div>
       <h1>Study guide</h1>
-      <p class="lead">One page per area: the rules to remember, the pairs people mix up, and questions to test yourself.</p>
+      <p class="lead">One page per area.</p>
     </div>
     <section aria-labelledby="areas"><h2 id="areas">Areas</h2><ul class="overview"><li><a href="/playground/cca/guide/agents/">Agent architecture <span>27%</span></a></li><li><a href="/playground/cca/guide/tools/">Tools &amp; MCP <span>18%</span></a></li><li><a href="/playground/cca/guide/claude-code/">Claude Code <span>20%</span></a></li><li><a href="/playground/cca/guide/prompting/">Prompting &amp; structured output <span>20%</span></a></li><li><a href="/playground/cca/guide/context/">Context &amp; reliability <span>15%</span></a></li></ul></section>
-    <section aria-labelledby="claude"><h2 id="claude">Study with Claude</h2>
+    <section aria-labelledby="exam"><h2 id="exam">The exam</h2>
       <ul class="facts">
-        <li>Let Claude quiz you. Answering from memory makes it stick better than rereading.</li>
-        <li>When you get something wrong in the test, use "Ask Claude about this" to get it explained in your own context.</li>
-        <li>Each topic page has ready-made prompts: a quiz, the pairs explained, and a case to solve. Open <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> next to the guide while you study.</li>
-      </ul>
-    </section>
-    <section aria-labelledby="exam"><h2 id="exam">The exam in four lines</h2>
-      <ul class="facts">
-        <li>60 questions, 120 minutes. Some ask for one answer, some for several.</li>
-        <li>4 scenarios out of 6: support agent, Claude Code for a team, multi-agent research, developer tools, Claude Code in CI, data extraction.</li>
-        <li>Pass at a scaled 720 of 1,000.</li>
-        <li>Unofficial site: practise here, but check the official guide.</li>
-      </ul>
-    </section>
-    <section aria-labelledby="diff"><h2 id="diff">Where the exam guide and today's models differ</h2>
-      <ul class="facts">
-        <li>The guide teaches <code>tool_choice</code> <code>any</code> and forced tools. Claude Opus 5.5 and Sonnet 5.5 reject both; use <code>auto</code> with clear instructions, or structured outputs.</li>
-        <li>The guide says <code>Task</code>; current SDKs call the subagent tool <code>Agent</code>.</li>
-        <li>The guide treats a skill's <code>allowed-tools</code> as a restriction. Today it pre-approves tools; <code>disallowed-tools</code> removes them.</li>
-        <li>Assistant prefill is rejected on current models; use structured outputs.</li>
+        <li>60 questions, 120 minutes.</li>
+        <li>4 of 6 scenarios: support agent, Claude Code for a team, multi-agent research, developer tools, Claude Code in CI, data extraction.</li>
+        <li>Pass at 720 of 1,000.</li>
+        <li>The exam may use older behaviour: the <code>Task</code> tool, forced <code>tool_choice</code>, <code>allowed-tools</code> as a restriction.</li>
       </ul>
     </section>
   </main>
   <footer>
-    <div>
-      <h2>Sources</h2>
-      <ul>
-        <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf" target="_blank" rel="noopener">Official exam guide</a> (PDF, v1.1)</li>
-        <li><a href="https://platform.claude.com/docs/en/home" target="_blank" rel="noopener">Claude</a>, <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code</a> and <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP</a> docs</li>
-        <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener">Writing tools for agents</a>, <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Multi-agent research</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>About</h2>
-      <p>Unofficial. Checked against exam guide v1.1 and the docs on 26 November 2026.</p>
-      <p class="made">Made by <a href="https://rubberduck.no" target="_blank" rel="noopener">Rubberduck</a> ❤️ with Claude</p>
-    </div>
+    <p>Unofficial. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf" target="_blank" rel="noopener">Official exam guide</a> (PDF), checked 26 November 2026.</p>
+    <p class="made">Made by <a href="https://rubberduck.no" target="_blank" rel="noopener">Rubberduck</a> ❤️ with Claude</p>
   </footer>
 </div>
 <script>
