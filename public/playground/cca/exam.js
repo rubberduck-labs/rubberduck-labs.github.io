@@ -18,7 +18,6 @@
   .grid button.done { background:var(--fill); color:var(--fg) }
   .grid button.flag { border-color:var(--bad); box-shadow:inset 0 -3px 0 var(--bad) }
   .grid button.cur { outline:2px solid var(--accent); outline-offset:1px; color:var(--fg) }
-  .rules-list { margin:14px 0 20px; padding-left:20px; display:flex; flex-direction:column; gap:4px }
   .legend { font-size:.82rem; color:var(--muted); margin:8px 0 0 }
   .actions { flex-wrap:wrap }
   .art { font:.82rem/1.5 var(--mono); background:var(--opt); border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin:10px 0; white-space:pre-wrap; overflow-wrap:anywhere; font-weight:400 }`;
@@ -101,13 +100,7 @@
     $("sheet").innerHTML = `
       <div class="meta"><span>${C.code}</span><span>Practice exam</span></div>
       <p class="q" id="qtext" tabindex="-1">Sit it like the real exam.</p>
-      <ul class="rules-list">
-        <li>${C.counts.reduce((a, b) => a + b, 0)} questions, weighted by area like the exam.</li>
-        <li>120 minutes. The clock keeps running if you close the page.</li>
-        <li>No answers until you submit. Flag questions and go back to them.</li>
-        <li>Pass mark here: ${C.pass}%. The real exam reports a scaled score and passes at 720 of 1,000.</li>
-        ${C.scenarios ? `<li>Questions are grouped by scenario, as on the exam.</li>` : ""}
-      </ul>
+      <p>${C.counts.reduce((a, b) => a + b, 0)} questions in 120 minutes. No answers until you submit. Pass mark ${C.pass}%.</p>
       <div class="actions"><button class="btn primary" id="start">Start practice exam</button></div>`;
     $("start").onclick = () => { exam = newRun(examIds()); exam.end = Date.now() + 120 * 60_000; focusSel = "#qtext"; track("cca_start", C.track + "Exam"); save(); render(); };
   }
